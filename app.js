@@ -213,8 +213,75 @@ function majEtoile(y, max) {
   }
 
   var secCour=null;
+  /* ---------- page récit : une section qui raconte une histoire (sections.json → "type":"recit", "chapitres") ---------- */
+  function rondsRecit(s,bulles){
+    var h='';
+    s.chapitres.forEach(function(c,i){
+      if(c.x==null) return;
+      h+='<a class="rond recit" href="#'+s.id+'" data-chap="'+(i+1)+'" style="left:'+c.x+'%;top:'+c.y+'%" aria-label="'+(i+1)+' – '+esc(c.titre)+'">'+(i+1)+(bulles?'<span class="bulle" aria-hidden="true">'+esc(c.titre)+'</span>':'')+'</a>';
+    });
+    (s.bonus||[]).forEach(function(c,i){
+      if(c.x==null) return;
+      h+='<a class="rond recit ambiance" href="#'+s.id+'" data-chap="b'+(i+1)+'" style="left:'+c.x+'%;top:'+c.y+'%" aria-label="'+esc(c.titre)+'">✦'+(bulles?'<span class="bulle" aria-hidden="true">'+esc(c.titre)+'</span>':'')+'</a>';
+    });
+    return h;
+  }
+  function versetRecit(v){
+    if(!v) return '';
+    if(!v.texte) return '<p class="a-lire">À lire dans la Bible : '+esc(v.ref)+'</p>';
+    return '<blockquote>«&nbsp;'+esc(v.texte)+'&nbsp;»<cite>'+esc(v.ref)+'</cite></blockquote>';
+  }
+  function recit(s){
+    var n=s.chapitres.length, souris=matchMedia('(hover:hover)').matches;
+    var h=retour('carte','Carte de l\'église');
+    h+='<h1 class="titre-section">'+esc(s.titre)+'</h1><div class="sous-titre">'+esc(s.sousTitre||'Section')+'</div>';
+    if(s.intro) h+='<p class="intro recit-intro">'+esc(s.intro)+'</p>';
+    h+='<div class="visionneuse" id="visio"><div class="plan" id="plan"><img src="/'+s.photo+'" alt="Vue d\'ensemble : '+esc(s.titre)+'">'+rondsRecit(s,true)+'</div></div>';
+    h+='<div class="zoom"><button type="button" class="voir-tout" data-z="reset">Voir toute la photo</button></div>';
+    h+='<p class="agrandir-p"><button type="button" class="bouton agrandir" id="agrandir">Agrandir la photo</button></p>';
+    var quoi=s.libre?'un numéro pour découvrir ce coin du décor':'un numéro pour lire cette étape de l\'histoire';
+    h+='<p class="aide">'+(s.libre?'':'Suivez les numéros dans l\'ordre. ')+(souris?'Cliquez sur '+quoi+'.':'Touchez la photo pour l\'agrandir, puis '+quoi+'.')+'</p>';
+    h+='<ol class="recit">';
+    s.chapitres.forEach(function(c,i){
+      if(c.partie) h+='<li class="partie" aria-hidden="false"><span>'+esc(c.partie)+'</span></li>';
+      h+='<li class="carte chapitre" id="chap-'+(i+1)+'" tabindex="-1">';
+      if(c.photo) h+='<img class="photo" src="/'+c.photo+'" alt="'+esc(c.alt||c.titre)+'" width="1000" height="1000" loading="lazy" decoding="async">';
+      h+='<div class="contenu"><div class="etape"><i>'+(i+1)+'</i><span>'+(s.libre?'À découvrir':'Étape '+(i+1)+' sur '+n)+'</span></div><h2>'+esc(c.titre)+'</h2>';
+      (c.texte||[]).forEach(function(p){h+='<p>'+esc(p)+'</p>'});
+      if(c.regard) h+='<div class="encart"><h2>✦ Regardez bien</h2><p>'+esc(c.regard)+'</p></div>';
+      h+=versetRecit(c.verset)+'</div></li>';
+    });
+    h+='</ol>';
+    if(s.jeu){
+      h+='<div class="carte jeu"><div class="contenu"><h2>'+esc(s.jeu.titre)+'</h2><p>'+esc(s.jeu.texte)+'</p><details><summary class="bouton">'+esc(s.jeu.bouton||'Voir les réponses')+'</summary><div class="bonus-grille">';
+      s.jeu.reponses.forEach(function(r){h+='<div class="bonus-carte"><img src="/'+r.photo+'" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div><b>'+esc(r.titre)+'</b><p>'+esc(r.texte)+'</p></div></div>'});
+      h+='</div></details></div></div>';
+    }
+    if(s.bonus&&s.bonus.length){
+      h+='<div class="sous-titre bonus-titre">'+esc(s.bonusTitre||'Et aussi dans le décor')+'</div>';
+      if(s.bonusIntro) h+='<p class="intro recit-intro">'+esc(s.bonusIntro)+'</p>';
+      h+='<div class="bonus-grille large">';
+      s.bonus.forEach(function(c,i){h+='<div class="bonus-carte chapitre" id="chap-b'+(i+1)+'" tabindex="-1"><img src="/'+c.photo+'" alt="'+esc(c.alt||'')+'" width="1000" height="1000" loading="lazy" decoding="async"><div><b>'+esc(c.titre)+'</b><p>'+esc(c.texte)+'</p></div></div>'});
+      h+='</div>';
+    }
+    if(s.fin) h+='<p class="intro recit-fin">'+esc(s.fin)+'</p>';
+    return h+'<p style="text-align:center"><a class="bouton" href="#carte">Continuer la visite</a></p>';
+  }
+  /* un numéro de la photo mène à son étape, plus bas dans la page */
+  document.addEventListener('click',function(e){
+    var r=e.target.closest&&e.target.closest('[data-chap]'); if(!r) return;
+    e.preventDefault(); fermerPlein();
+    var c=document.getElementById('chap-'+r.dataset.chap); if(!c) return;
+    var doux=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+    c.scrollIntoView({behavior:doux?'smooth':'auto',block:'start'});
+    document.querySelectorAll('.chapitre.vise').forEach(function(x){x.classList.remove('vise')});
+    c.classList.add('vise'); c.focus({preventScroll:true});
+  });
+
   function section(s){
     secCour=s;
+    titre(s.titre);
+    if(s.type==='recit') return recit(s);
     titre(s.titre);
     var h=retour('carte','Carte de l\'église');
     h+='<h1 class="titre-section">'+esc(s.titre)+'</h1><div class="sous-titre">'+esc(s.sousTitre||'Section')+'</div>';
@@ -231,7 +298,8 @@ function majEtoile(y, max) {
     });
     h+='</div></div><div class="zoom"><button type="button" class="voir-tout" data-z="reset">Voir toute la photo</button></div>';
     h+='<p class="agrandir-p"><button type="button" class="bouton agrandir" id="agrandir">Agrandir la photo</button></p>';
-    h+='<p class="aide">'+(matchMedia('(hover:hover)').matches?'Cliquez sur un point pour ouvrir la fiche. Molette pour zoomer, puis faites glisser.':'Touchez la photo pour l\'agrandir, puis touchez un numéro pour ouvrir la fiche.')+'</p>';
+    h+='<p class="aide">'+(!s.points.length?'Touchez la photo pour l\'agrandir.':matchMedia('(hover:hover)').matches?'Cliquez sur un point pour ouvrir la fiche. Molette pour zoomer, puis faites glisser.':'Touchez la photo pour l\'agrandir, puis touchez un numéro pour ouvrir la fiche.')+'</p>';
+    if(s.texte) h+=carte(s.texte.map(function(p){return '<p>'+esc(p)+'</p>'}).join(''));
     return h+'<div class="liste grille">'+l+'</div>';
   }
 
@@ -347,7 +415,8 @@ function majEtoile(y, max) {
     var s=secCour; if(!s) return; fermerPlein();
     var h='<div class="plein-tete"><span>'+esc(s.titre)+'</span><button type="button" class="plein-fermer" id="pleinFermer">Fermer <span aria-hidden="true">✕</span></button></div>';
     h+='<div class="plein-defile" id="pleinDefile"><div class="plein-plan"><img src="/'+s.photo+'" alt="Vue d\'ensemble de la section '+esc(s.titre)+'">';
-    s.points.forEach(function(p,i){
+    if(s.type==='recit') h+=rondsRecit(s,false);
+    (s.type==='recit'?[]:s.points).forEach(function(p,i){
       var c=trouve(p.id), n=(c&&c.numero)?c.numero:(i+1);
       if(c) h+='<a class="rond'+(c.type==='ambiance'?' ambiance':'')+'" href="#'+c.id+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+n+' – '+esc(c.titre)+'">'+n+'</a>';
       else h+='<span class="rond attente" style="left:'+p.x+'%;top:'+p.y+'%" role="img" aria-label="'+n+' – fiche en préparation">'+n+'</span>';
