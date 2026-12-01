@@ -173,41 +173,176 @@ function majEtoile(y, max) {
     return h;
   }
 
+  /* ---------- mémoire des vues zoomées (carte et sections), pour les retrouver au retour ---------- */
+  function lireMem(k){try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}}
+  function ecrireMem(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  var MEM={carte:lireMem('vue-carte'),sec:lireMem('vue-sections')||{}};
+  function garderCarte(v){MEM.carte=v;ecrireMem('vue-carte',v)}
+  function garderSection(id,v){if(v)MEM.sec[id]=v;else delete MEM.sec[id];ecrireMem('vue-sections',MEM.sec)}
+
+  /* ---------- zoom de la page : bloqué quand le site gère lui-même le zoom (carte, photo en grand) ---------- */
+  var meta=document.querySelector('meta[name=viewport]'), metaBase=meta?meta.content:'', verrous={}, zoomBloque=false;
+  function bloqueGeste(e){e.preventDefault()}
+  function verrouZoom(nom,on){
+    if(on) verrous[nom]=1; else delete verrous[nom];
+    var actif=Object.keys(verrous).length>0;
+    if(actif===zoomBloque) return; zoomBloque=actif;
+    if(meta) meta.content=actif?metaBase+', maximum-scale=1, user-scalable=no':metaBase;
+    ['gesturestart','gesturechange'].forEach(function(t){
+      if(actif) document.addEventListener(t,bloqueGeste,{passive:false}); else document.removeEventListener(t,bloqueGeste);
+    });
+  }
+  /* si la page a été agrandie avec les doigts, on la remet à sa taille normale en changeant de page */
+  function dezoomerPage(){
+    if(!meta||zoomBloque||!window.visualViewport||visualViewport.scale<1.02) return;
+    meta.content=metaBase+', maximum-scale=1';
+    setTimeout(function(){if(!zoomBloque)meta.content=metaBase},400);
+  }
+
+  /* ---------- carte de l'église : tout l'écran, sauf les onglets ---------- */
   function carteEglise(){
     titre('Carte de l\'église');
-    var h='<h1 class="titre-section">La carte de l\'église</h1><div class="sous-titre">Touchez une section</div>';
-    h+='<div class="carte-eglise" id="carteEglise" aria-busy="true"></div>';
-    h+='<p class="carte-info" id="carteInfo" aria-live="polite">Choisissez une section dorée pour voir ses crèches.</p>';
-    h+='<p class="carte-legende"><span class="pt ouverte"></span>section en ligne <span class="pt bientot"></span>bientôt en ligne</p>';
-    var autres=sections.filter(function(s){return !/^s-\d+$/.test(s.id)});
-    if(autres.length){
-      h+='<div class="sous-titre" style="margin-top:22px">Autres ensembles</div><div class="liste grille">';
-      autres.forEach(function(s){h+='<a class="vignette" href="#'+s.id+'"><img src="/mini/'+s.photo+'" alt="" width="92" height="92" decoding="async"><div><b>'+esc(s.titre)+'</b><span>'+s.points.length+' crèches</span></div></a>'});
-      h+='</div>';
-    }
-    return h;
+    var souris=matchMedia('(hover:hover)').matches;
+    var h='<div class="carte-plein" id="cartePlein">';
+    h+='<div class="carte-tete"><h1>La carte de l\'église</h1><p class="carte-legende"><span class="pt ouverte"></span>en ligne<span class="pt bientot"></span>bientôt</p></div>';
+    h+='<div class="carte-zone" id="carteZone"><div class="carte-plan" id="carteEglise" aria-busy="true"></div>';
+    h+='<div class="carte-outils"><button type="button" class="cz" data-cz="in" aria-label="Agrandir le plan">+</button><button type="button" class="cz" data-cz="out" aria-label="Réduire le plan">−</button></div>';
+    h+='<button type="button" class="carte-tout" id="carteTout" hidden>Voir tout le plan</button></div>';
+    h+='<p class="carte-info" id="carteInfo" aria-live="polite">'+(souris?'Cliquez sur un numéro doré pour voir ses crèches.':'Touchez un numéro doré pour voir ses crèches. Le bouton + agrandit le plan.')+'</p>';
+    return h+'</div>';
   }
   var svgCarte=null;
   function brancherCarte(){
-    var box=document.getElementById('carteEglise'); if(!box) return;
+    var box=document.getElementById('carteEglise');
+    document.documentElement.classList.toggle('carte-ouverte',!!box);
+    verrouZoom('carte',!!box);
+    if(!box) return;
+    var cadre=document.getElementById('cartePlein'), zone=document.getElementById('carteZone'), info=document.getElementById('carteInfo'), tout=document.getElementById('carteTout');
+    var aide=info.textContent, svg=null, MAX=5;
+    /* au retour d'une section ou d'une fiche, on retrouve le plan comme on l'avait laissé */
+    var etat0=(precedent&&/^(s-|C-)/i.test(precedent))?MEM.carte:null;
+    var z={s:1,x:0,y:0,W:0,H:0}, pts={}, g=null, bouge=false, dernierTap=0;
+    function placer(){ /* la barre d'onglets reste visible : en bas sur téléphone, en haut sur ordinateur */
+      var b=document.querySelector('.barre').getBoundingClientRect(), enBas=b.top>innerHeight/2;
+      cadre.style.top=enBas?'0px':Math.max(0,b.bottom-16)+'px';
+      cadre.style.bottom=enBas?Math.max(0,innerHeight-b.top)+'px':'0px';
+    }
+    function vue(){return {s:z.s,fx:(zone.clientWidth/2-z.x)/(z.W*z.s),fy:(zone.clientHeight/2-z.y)/(z.H*z.s)}}
+    function borne(){
+      var dw=zone.clientWidth, dh=zone.clientHeight, w=z.W*z.s, hh=z.H*z.s;
+      z.x=w<=dw?(dw-w)/2:Math.min(0,Math.max(dw-w,z.x));
+      z.y=hh<=dh?(dh-hh)/2:Math.min(0,Math.max(dh-hh,z.y));
+    }
+    function pose(anime,sansMemo){
+      borne();
+      box.style.transition=anime?'transform .25s ease, width .25s ease, height .25s ease':'none';
+      box.style.width=(z.W*z.s)+'px'; box.style.height=(z.H*z.s)+'px';
+      box.style.transform='translate('+z.x+'px,'+z.y+'px)';
+      tout.hidden=z.s<1.05;
+      if(!sansMemo) garderCarte(vue());
+    }
+    function taille(etat){
+      if(!svg||!document.body.contains(box)) return;
+      placer();
+      var vb=svg.viewBox.baseVal, r=vb.width/vb.height, dw=zone.clientWidth-12, dh=zone.clientHeight-12;
+      if(dw/dh>r){z.H=dh;z.W=dh*r}else{z.W=dw;z.H=dw/r}
+      if(etat&&etat.s>1.01){z.s=Math.min(MAX,etat.s);z.x=zone.clientWidth/2-etat.fx*z.W*z.s;z.y=zone.clientHeight/2-etat.fy*z.H*z.s}
+      else{z.s=1;z.x=0;z.y=0}
+      pose(false,true);
+    }
+    function zoome(n,cx,cy,anime){n=Math.max(1,Math.min(MAX,n));var k=n/z.s;z.x=cx-(cx-z.x)*k;z.y=cy-(cy-z.y)*k;z.s=n;pose(anime)}
+    function loc(e){var r=zone.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+    function li(){return Object.keys(pts).map(function(k){return pts[k]})}
+    /* un doigt qui tremble tombe souvent à côté du numéro : on prend le numéro le plus proche */
+    function cible(cx,cy){
+      var el=document.elementFromPoint(cx,cy), a=el&&el.closest&&el.closest('.zone');
+      if(a&&box.contains(a)) return a;
+      var mieux=null, dmin=26;
+      box.querySelectorAll('.zone .pastille').forEach(function(c){
+        var r=c.getBoundingClientRect(), d=Math.hypot(cx-(r.left+r.width/2),cy-(r.top+r.height/2))-r.width/2;
+        if(d<dmin){dmin=d;mieux=c.parentNode}
+      });
+      return mieux;
+    }
+    function activer(a){
+      var id=a.getAttribute('data-s'), s=sections.filter(function(x){return x.id===id})[0];
+      box.querySelectorAll('.zone.choisie').forEach(function(x){x.classList.remove('choisie')});
+      a.classList.add('choisie');
+      if(s){garderCarte(vue());location.hash='#'+id;return}
+      info.textContent='Section '+id.slice(2)+' : ses crèches arrivent bientôt sur le site.';
+      clearTimeout(activer.t);
+      activer.t=setTimeout(function(){if(document.body.contains(info)){info.textContent=aide;a.classList.remove('choisie')}},6000);
+    }
     function poser(txt){
       if(!document.body.contains(box)) return;
-      box.innerHTML=txt; box.removeAttribute('aria-busy');
-      var info=document.getElementById('carteInfo');
-      box.querySelectorAll('.zone').forEach(function(z){
-        var id=z.getAttribute('data-s'), s=sections.filter(function(x){return x.id===id})[0], num=id.slice(2);
-        z.classList.add(s?'ouverte':'bientot');
-        var lib=s?('Section '+num+' – '+s.titre+' ('+s.points.length+' crèches)'):('Section '+num+' – bientôt en ligne');
-        z.setAttribute('aria-label',lib); var t=z.querySelector('title'); if(t) t.textContent=lib;
-        z.addEventListener('click',function(e){
-          if(s) return;
-          e.preventDefault();
-          box.querySelectorAll('.zone.choisie').forEach(function(x){x.classList.remove('choisie')});
-          z.classList.add('choisie');
-          info.textContent='Section '+num+' : la photo et les fiches de cette section arrivent bientôt.';
+      box.innerHTML=txt; box.removeAttribute('aria-busy'); svg=box.querySelector('svg');
+      /* recadre le plan sur l'église (moins de marges vides = numéros plus grands) */
+      try{
+        var bb=null;
+        [].forEach.call(svg.children,function(el){
+          if(/^(style|defs|title)$/i.test(el.tagName)||el.getAttribute('width')==='100%') return;
+          var b=el.getBBox(); if(!b.width&&!b.height) return;
+          bb=bb?{x1:Math.min(bb.x1,b.x),y1:Math.min(bb.y1,b.y),x2:Math.max(bb.x2,b.x+b.width),y2:Math.max(bb.y2,b.y+b.height)}:{x1:b.x,y1:b.y,x2:b.x+b.width,y2:b.y+b.height};
         });
+        if(bb){
+          svg.setAttribute('viewBox',(bb.x1-6)+' '+(bb.y1-6)+' '+(bb.x2-bb.x1+12)+' '+(bb.y2-bb.y1+12));
+          var fond=svg.querySelector('rect[width="100%"]');
+          if(fond){fond.setAttribute('x',bb.x1-20);fond.setAttribute('y',bb.y1-20);fond.setAttribute('width',bb.x2-bb.x1+40);fond.setAttribute('height',bb.y2-bb.y1+40)}
+        }
+      }catch(e){}
+      svg.removeAttribute('width'); svg.removeAttribute('height');
+      box.querySelectorAll('.zone').forEach(function(a){
+        var id=a.getAttribute('data-s'), s=sections.filter(function(x){return x.id===id})[0], num=id.slice(2);
+        a.classList.add(s?'ouverte':'bientot');
+        var lib=s?('Section '+num+' – '+s.titre):('Section '+num+' – bientôt en ligne');
+        a.setAttribute('aria-label',lib); var t=a.querySelector('title'); if(t) t.textContent=lib;
       });
+      taille(etat0);
     }
+    zone.addEventListener('pointerdown',function(e){
+      if(e.target.closest('button')||(e.pointerType==='mouse'&&e.button!==0)) return;
+      pts[e.pointerId]=loc(e); var l=li();
+      if(l.length===1){bouge=false;g={t:'g',px:l[0].x,py:l[0].y,x:z.x,y:z.y}}
+      else if(l.length===2){bouge=true;g={t:'p',d:Math.hypot(l[0].x-l[1].x,l[0].y-l[1].y)||1,s:z.s,cx:(l[0].x+l[1].x)/2,cy:(l[0].y+l[1].y)/2,x:z.x,y:z.y}}
+    });
+    zone.addEventListener('pointermove',function(e){
+      if(!pts[e.pointerId]||!g) return; pts[e.pointerId]=loc(e); var l=li();
+      if(g.t==='p'&&l.length===2){
+        var dd=Math.hypot(l[0].x-l[1].x,l[0].y-l[1].y), cx=(l[0].x+l[1].x)/2, cy=(l[0].y+l[1].y)/2;
+        var n=Math.max(1,Math.min(MAX,g.s*dd/g.d)), k=n/g.s;
+        z.s=n; z.x=cx-(g.cx-g.x)*k; z.y=cy-(g.cy-g.y)*k; pose(false);
+      } else if(g.t==='g'&&l.length===1){
+        var dx=l[0].x-g.px, dy=l[0].y-g.py;
+        if(!bouge&&Math.abs(dx)+Math.abs(dy)>12){bouge=true;try{zone.setPointerCapture(e.pointerId)}catch(_){}}
+        if(bouge){z.x=g.x+dx;z.y=g.y+dy;pose(false)}
+      }
+    });
+    function lache(e){delete pts[e.pointerId];var l=li();if(l.length===1)g={t:'g',px:l[0].x,py:l[0].y,x:z.x,y:z.y};else if(!l.length)g=null}
+    zone.addEventListener('pointerup',function(e){
+      if(!pts[e.pointerId]) return;
+      var p=pts[e.pointerId], tap=!bouge&&li().length===1;
+      lache(e);
+      if(!tap) return;
+      var a=cible(e.clientX,e.clientY), t=Date.now();
+      if(a){dernierTap=0;activer(a)}
+      else if(t-dernierTap<350){dernierTap=0;zoome(z.s<1.9?z.s*2:1,p.x,p.y,true)} /* double toucher à côté des numéros : zoom */
+      else dernierTap=t;
+    });
+    zone.addEventListener('pointercancel',lache);
+    /* les liens du plan ne s'ouvrent qu'au clavier (Entrée) : au doigt et à la souris, c'est « pointerup » qui décide */
+    zone.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('.zone'); if(!a) return;
+      e.preventDefault(); if(e.detail===0) activer(a);
+    },true);
+    zone.addEventListener('wheel',function(e){
+      e.preventDefault(); var p=loc(e), dy=e.deltaMode===1?e.deltaY*16:e.deltaY;
+      zoome(z.s*Math.exp(-Math.max(-120,Math.min(120,dy))*(e.ctrlKey?0.01:0.0025)),p.x,p.y,false);
+    },{passive:false});
+    cadre.querySelectorAll('[data-cz]').forEach(function(b){
+      b.addEventListener('click',function(){zoome(z.s*(b.dataset.cz==='in'?1.8:1/1.8),zone.clientWidth/2,zone.clientHeight/2,true)});
+    });
+    tout.addEventListener('click',function(){z.s=1;pose(true)});
+    addEventListener('resize',function rz(){if(!document.body.contains(box)){removeEventListener('resize',rz);return}taille(vue())});
     if(svgCarte) poser(svgCarte);
     else fetch('/carte.svg',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){svgCarte=t;poser(t)}).catch(function(){box.innerHTML='<p class="aide">Le plan n\'a pas pu être chargé.</p>'});
   }
@@ -403,15 +538,15 @@ function majEtoile(y, max) {
     img.dataset.hd='1'; var i=new Image(); i.onload=function(){img.src=i.src}; i.src='/'+s.photoHD;
   }
   /* ---------- photo de section en plein écran (lecture facile au téléphone) ---------- */
-  function bloqueGeste(e){ e.preventDefault(); }
-  function fermerPlein(){
+  /* volontaire : fermée avec le bouton Fermer (on oublie alors le zoom) ; sinon on la ferme pour ouvrir une fiche */
+  function fermerPlein(volontaire){
     var o=document.getElementById('plein'); if(!o) return;
     o.remove(); document.documentElement.classList.remove('plein-ouvert');
-    document.removeEventListener('gesturestart',bloqueGeste); document.removeEventListener('gesturechange',bloqueGeste);
-    var m=document.querySelector('meta[name=viewport]'); if(m&&m.dataset.avant){ m.content=m.dataset.avant; }
+    verrouZoom('plein',false);
+    if(volontaire===true&&secCour) garderSection(secCour.id,null);
     var b=document.getElementById('agrandir'); if(b) b.focus({preventScroll:true});
   }
-  function ouvrirPlein(fx){
+  function ouvrirPlein(fx,etat){
     var s=secCour; if(!s) return; fermerPlein();
     var h='<div class="plein-tete"><span>'+esc(s.titre)+'</span><button type="button" class="plein-fermer" id="pleinFermer">Fermer <span aria-hidden="true">✕</span></button></div>';
     h+='<div class="plein-defile" id="pleinDefile"><div class="plein-plan"><img src="/'+s.photo+'" alt="Vue d\'ensemble de la section '+esc(s.titre)+'">';
@@ -421,35 +556,39 @@ function majEtoile(y, max) {
       if(c) h+='<a class="rond'+(c.type==='ambiance'?' ambiance':'')+'" href="#'+c.id+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+n+' – '+esc(c.titre)+'">'+n+'</a>';
       else h+='<span class="rond attente" style="left:'+p.x+'%;top:'+p.y+'%" role="img" aria-label="'+n+' – fiche en préparation">'+n+'</span>';
     });
-    h+='</div></div><button type="button" class="plein-fermer-flottant" id="pleinFermer2" aria-label="Fermer la photo">✕</button><p class="plein-aide">Glissez pour parcourir · pincez pour zoomer · touchez un numéro</p>';
+    h+='</div><div class="carte-outils plein-outils"><button type="button" class="cz" data-pz="in" aria-label="Agrandir la photo">+</button><button type="button" class="cz" data-pz="out" aria-label="Réduire la photo">−</button></div></div>';
+    h+='<button type="button" class="plein-fermer-flottant" id="pleinFermer2" aria-label="Fermer la photo">✕</button><p class="plein-aide">Touchez + pour agrandir · faites glisser la photo · touchez un numéro</p>';
     var o=document.createElement('div'); o.id='plein'; o.className='plein'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Photo de la section en grand');
     o.innerHTML=h; document.body.appendChild(o); document.documentElement.classList.add('plein-ouvert');
-    document.addEventListener('gesturestart',bloqueGeste,{passive:false}); document.addEventListener('gesturechange',bloqueGeste,{passive:false});
-    var m=document.querySelector('meta[name=viewport]'); if(m){ if(!m.dataset.avant) m.dataset.avant=m.content; m.content=m.dataset.avant+', maximum-scale=1, user-scalable=no'; }
+    verrouZoom('plein',true);
     var d=document.getElementById('pleinDefile'), im=o.querySelector('img'), pl=o.querySelector('.plein-plan');
     /* zoom et déplacement gérés ici (pas le zoom de la page) */
-    var z={s:1,x:0,y:0,W:0,H:0,min:1,max:3}, pts={}, g=null, bouge=false;
+    var z={s:1,x:0,y:0,W:0,H:0,min:1,max:3}, pts={}, g=null, bouge=false, dernierTap=0, sec=s;
+    function vue(){return {plein:true,s:z.s,fx:(d.clientWidth/2-z.x)/(z.W*z.s),fy:(d.clientHeight/2-z.y)/(z.H*z.s)}}
     function borne(){
       var dw=d.clientWidth, dh=d.clientHeight, w=z.W*z.s, hh=z.H*z.s;
       z.x = w<=dw ? (dw-w)/2 : Math.min(0,Math.max(dw-w,z.x));
       z.y = hh<=dh ? (dh-hh)/2 : Math.min(0,Math.max(dh-hh,z.y));
     }
-    function pose(anime){
+    function pose(anime,sansMemo){
       borne();
       pl.style.transition=anime?'transform .25s ease, width .25s ease, height .25s ease':'none';
       pl.style.width=(z.W*z.s)+'px'; pl.style.height=(z.H*z.s)+'px';
       pl.style.transform='translate('+z.x+'px,'+z.y+'px)';
       if(z.W*z.s>2600||z.s>1.4) hd(im);
+      if(!sansMemo&&z.W) garderSection(sec.id,vue());
     }
-    function taille(){
+    function taille(et){
       if(!im.naturalWidth) return;
       var r=im.naturalWidth/im.naturalHeight, dh=d.clientHeight, dw=d.clientWidth;
       z.H=dh; z.W=Math.round(dh*r);
       z.min=Math.min(1,dw/z.W); z.max=3;
-      z.s=1; z.x=dw/2-(typeof fx==='number'?fx:0.5)*z.W; z.y=0; pose(false);
+      if(et){ z.s=Math.max(z.min,Math.min(z.max,et.s)); z.x=dw/2-et.fx*z.W*z.s; z.y=dh/2-et.fy*z.H*z.s; }
+      else { z.s=1; z.x=dw/2-(typeof fx==='number'?fx:0.5)*z.W; z.y=0; }
+      pose(false);
     }
-    if(im.complete) taille(); else im.addEventListener('load',taille);
-    addEventListener('resize',function rz(){ if(!document.body.contains(o)){removeEventListener('resize',rz);return} taille(); });
+    if(im.complete) taille(etat); else im.addEventListener('load',function(){taille(etat)});
+    addEventListener('resize',function rz(){ if(!document.body.contains(o)){removeEventListener('resize',rz);return} taille(z.W?vue():null); });
     function loc(e){var r=d.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
     function li(){return Object.keys(pts).map(function(k){return pts[k]})}
     function zoome(n,cx,cy,anime){ n=Math.max(z.min,Math.min(z.max,n)); var k=n/z.s; z.x=cx-(cx-z.x)*k; z.y=cy-(cy-z.y)*k; z.s=n; pose(anime); }
@@ -466,28 +605,46 @@ function majEtoile(y, max) {
         z.s=n; z.x=cx-(g.cx-g.x)*k; z.y=cy-(g.cy-g.y)*k; pose(false);
       } else if(g.t==='g'&&l.length===1){
         var dx=l[0].x-g.px, dy=l[0].y-g.py;
-        if(!bouge&&Math.abs(dx)+Math.abs(dy)>8){ bouge=true; try{d.setPointerCapture(e.pointerId)}catch(_){} }
+        if(!bouge&&Math.abs(dx)+Math.abs(dy)>12){ bouge=true; try{d.setPointerCapture(e.pointerId)}catch(_){} }
         if(bouge){ z.x=g.x+dx; z.y=g.y+dy; pose(false); }
       }
     });
     function lache(e){ delete pts[e.pointerId]; var l=li(); if(l.length===1) g={t:'g',px:l[0].x,py:l[0].y,x:z.x,y:z.y}; else if(!l.length) g=null; }
-    d.addEventListener('pointerup',lache); d.addEventListener('pointercancel',lache);
+    /* toucher à côté d'un numéro (doigt qui tremble) : on ouvre le numéro le plus proche ; double toucher ailleurs : zoom */
+    d.addEventListener('pointerup',function(e){
+      var p=pts[e.pointerId], tap=p&&!bouge&&li().length===1; lache(e);
+      if(!tap||(e.target.closest&&e.target.closest('.rond,button'))) return;
+      var mieux=null, dmin=26;
+      pl.querySelectorAll('a.rond').forEach(function(a){
+        var r=a.getBoundingClientRect(), dd=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))-r.width/2;
+        if(dd<dmin){dmin=dd;mieux=a}
+      });
+      var t=Date.now();
+      if(mieux){ dernierTap=0; mieux.click(); }
+      else if(t-dernierTap<350){ dernierTap=0; zoome(z.s<1.5?2:1,p.x,p.y,true); }
+      else dernierTap=t;
+    });
+    d.addEventListener('pointercancel',lache);
+    o.querySelectorAll('[data-pz]').forEach(function(b){
+      b.addEventListener('pointerdown',function(e){e.stopPropagation()});
+      b.addEventListener('click',function(){zoome(z.s*(b.dataset.pz==='in'?1.6:1/1.6),d.clientWidth/2,d.clientHeight/2,true)});
+    });
     d.addEventListener('click',function(e){ if(bouge){e.preventDefault();e.stopPropagation();bouge=false} },true);
     d.addEventListener('dblclick',function(e){ if(e.target.closest&&e.target.closest('.rond')) return; var p=loc(e); zoome(z.s<1.5?2:1,p.x,p.y,true); });
     d.addEventListener('wheel',function(e){ e.preventDefault(); var p=loc(e), dy=e.deltaMode===1?e.deltaY*16:e.deltaY; zoome(z.s*Math.exp(-Math.max(-120,Math.min(120,dy))*(e.ctrlKey?0.01:0.0025)),p.x,p.y,false); },{passive:false});
-    document.getElementById('pleinFermer').addEventListener('click',fermerPlein);
-    document.getElementById('pleinFermer2').addEventListener('click',fermerPlein);
+    document.getElementById('pleinFermer').addEventListener('click',function(){fermerPlein(true)});
+    document.getElementById('pleinFermer2').addEventListener('click',function(){fermerPlein(true)});
     o.querySelectorAll('a.rond').forEach(function(a){a.addEventListener('click',function(){fermerPlein()})});
     document.getElementById('pleinFermer').focus({preventScroll:true});
   }
-  addEventListener('keydown',function(e){if(e.key==='Escape')fermerPlein()});
+  addEventListener('keydown',function(e){if(e.key==='Escape')fermerPlein(true)});
   addEventListener('hashchange',fermerPlein);
 
   function visionneuse(){
     var visio=document.getElementById('visio'), plan=document.getElementById('plan'); V=null;
     if(!visio) return;
     var img=plan.querySelector('img');
-    var st={s:1,x:0,y:0,w:0,h:0}, MAX=4, pts={}, geste=null, bouge=false, dernierTap=0;
+    var st={s:1,x:0,y:0,w:0,h:0}, MAX=4, pts={}, geste=null, bouge=false, dernierTap=0, aRestaurer=null;
     function dims(){
       if(!img.naturalWidth) return;
       var dispo=visio.parentNode.clientWidth, ratio=img.naturalHeight/img.naturalWidth;
@@ -495,14 +652,15 @@ function majEtoile(y, max) {
       st.w=Math.round(w); st.h=Math.round(w*ratio);
       visio.style.width=st.w+'px'; visio.style.height=st.h+'px';
       plan.style.width=st.w+'px'; plan.style.height=st.h+'px';
-      appliquer(false);
+      if(aRestaurer){ var m=aRestaurer; aRestaurer=null; st.s=Math.max(1,Math.min(MAX,m.s)); st.x=st.w/2-m.fx*st.w*st.s; st.y=st.h/2-m.fy*st.h*st.s; }
+      appliquer(false,true);
     }
     function borner(){
       st.s=Math.max(1,Math.min(MAX,st.s));
       st.x=Math.min(0,Math.max(st.w-st.w*st.s,st.x));
       st.y=Math.min(0,Math.max(st.h-st.h*st.s,st.y));
     }
-    function appliquer(anime){
+    function appliquer(anime,sansMemo){
       borner();
       plan.style.transition=anime?'transform .25s ease, width .25s ease, height .25s ease':'none';
       plan.style.width=(st.w*st.s)+'px'; plan.style.height=(st.h*st.s)+'px';
@@ -514,6 +672,7 @@ function majEtoile(y, max) {
       visio.classList.toggle('ronds-petits',petit);
       visio.classList.toggle('zoome',st.s>1.01);
       visio.style.touchAction=st.s>1.01?'none':'pan-y';
+      if(!sansMemo&&st.w&&secCour&&!document.getElementById('plein')) garderSection(secCour.id,st.s>1.01?{plein:false,s:st.s,fx:(st.w/2-st.x)/(st.w*st.s),fy:(st.h/2-st.y)/(st.h*st.s)}:null);
     }
     function zoomer(f,cx,cy,anime){ // cx,cy : point fixe, en px dans la visionneuse
       var n=Math.max(1,Math.min(MAX,st.s*f)), k=n/st.s;
@@ -588,7 +747,7 @@ function majEtoile(y, max) {
       });
     });
     if(img.complete) dims(); else img.addEventListener('load',dims);
-    V={dims:dims};
+    V={dims:dims,restaurer:function(m){aRestaurer=m;if(img.complete&&img.naturalWidth)dims()}};
   }
   addEventListener('resize',function(){if(V)V.dims()});
   function brancher(){
@@ -650,6 +809,12 @@ function majEtoile(y, max) {
       if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
     brancher();
+    /* retour d'une fiche vers sa section : on retrouve la photo comme on l'avait laissée (plein écran, zoom) */
+    if(s&&remonter!==false&&precedent){
+      var cp=trouve(precedent), m=MEM.sec[s.id];
+      if(m&&cp&&sectionDe(cp.id)===s){ if(m.plein) ouvrirPlein(m.fx,m); else if(V&&V.restaurer) V.restaurer(m); }
+    }
+    dezoomerPage();
     if(remonter!==false){
       var y=history.state&&typeof history.state.y==='number'?history.state.y:0;
       window.scrollTo(0,y);
