@@ -1,0 +1,27 @@
+/* Version de relecture (relecture.html) : bandeau et case des remarques sous chaque fiche */
+.bandeau-relecture{position:relative;z-index:2;margin:44px 0 -20px;padding:12px 16px;border:1px dashed var(--or);border-radius:3px;background:rgba(15,26,46,.85);color:var(--or-doux);font-size:.95rem;line-height:1.5;text-align:center}
+.bandeau-relecture b{color:#fbf0cc;letter-spacing:.08em;text-transform:uppercase;font-weight:700;font-size:.85rem}
+@media (max-width:720px){.bandeau-relecture{margin-top:0}}
+
+.relecture{margin-top:26px;border-top-style:dashed}
+.relecture h2{text-align:left}
+.rq-liste{list-style:none;margin:6px 0 22px}
+.rq{padding:14px 16px;margin-top:12px;background:#efe6d1;border-left:3px solid var(--or);border-radius:2px}
+.rq-tete{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem;color:var(--gris)}
+.rq-tete b{color:var(--nuit);font-weight:700}
+.rq-texte{margin-top:6px;white-space:pre-wrap}
+.rq-etat{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:12px;font-size:.78rem;letter-spacing:.05em;background:#e2d6b8;color:var(--or-encre)}
+.rq-corrige .rq-etat,.rq-en_ligne .rq-etat{background:#d9e7d3;color:#2f5a2a}
+.rq-non_retenu .rq-etat{background:#e6e1da;color:var(--gris)}
+.rq-question .rq-etat{background:#f3dccb;color:#8a4316}
+.rq-reponse{margin-top:8px;font-size:.98rem;color:var(--encre)}
+.rq-vide{color:var(--gris);font-style:italic;padding:6px 0}
+.rq-form label{display:block;margin:14px 0 6px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--or-encre);font-weight:400}
+.rq-form input,.rq-form textarea{display:block;width:100%;padding:12px 14px;border:1px solid #cdbf9c;border-radius:3px;background:#fffdf8;color:var(--encre);font:400 1.0625rem/1.5 'Lato',sans-serif}
+.rq-form input:focus,.rq-form textarea:focus{outline:2px solid var(--or);outline-offset:1px;border-color:var(--or)}
+.rq-form textarea{min-height:130px;resize:vertical}
+.rq-aide{margin-top:8px;font-size:.92rem;color:var(--gris)}
+.rq-form .bouton{margin-top:16px;width:100%}
+.rq-form .bouton:disabled{opacity:.6;cursor:wait}
+.rq-msg{margin-top:10px;font-size:.98rem;color:var(--nuit);min-height:1.4em}
+.rq-alerte{color:#8a4316}
