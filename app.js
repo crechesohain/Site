@@ -103,7 +103,13 @@ function majEtoile(y, max) {
 
   /* ---------- outils ---------- */
   var SEP='<div class="sep"><svg viewBox="0 0 10 10"><path fill="currentColor" d="M5 0L6 4L10 5L6 6L5 10L4 6L0 5L4 4Z"/></svg></div>';
-  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  // Typographie française : espace insécable avant : ; ! ? » et après «, pour qu'ils ne partent jamais seuls à la ligne.
+  function typo(racine){
+    if(!racine) return;
+    var w=document.createTreeWalker(racine,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return /^(SCRIPT|STYLE|TEXTAREA)$/.test(p)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}), n;
+    while((n=w.nextNode())){var t=n.nodeValue, u=t.replace(/[ \t]+([:;!?»])/g,'\u00a0$1').replace(/«[ \t]+/g,'«\u00a0'); if(u!==t) n.nodeValue=u;}
+  }
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}).replace(/ +([:;!?»])/g,'\u00a0$1').replace(/« +/g,'«\u00a0')}
   var creches=[], sections=[], site={};
   function trouve(id){return creches.filter(function(x){return x.id===id})[0]}
   function sectionDe(id){return sections.filter(function(s){return s.points.some(function(p){return p.id===id})})[0]}
@@ -560,7 +566,7 @@ function majEtoile(y, max) {
     h+='</div><div class="carte-outils plein-outils"><button type="button" class="cz" data-pz="in" aria-label="Agrandir la photo">+</button><button type="button" class="cz" data-pz="out" aria-label="Réduire la photo">−</button></div></div>';
     h+='<button type="button" class="plein-fermer-flottant" id="pleinFermer2" aria-label="Fermer la photo">✕</button><p class="plein-aide">Touchez + pour agrandir · faites glisser la photo · touchez un numéro</p>';
     var o=document.createElement('div'); o.id='plein'; o.className='plein'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Photo de la section en grand');
-    o.innerHTML=h; document.body.appendChild(o); document.documentElement.classList.add('plein-ouvert');
+    o.innerHTML=h; typo(o); document.body.appendChild(o); document.documentElement.classList.add('plein-ouvert');
     verrouZoom('plein',true);
     var d=document.getElementById('pleinDefile'), im=o.querySelector('img'), pl=o.querySelector('.plein-plan');
     /* zoom et déplacement gérés ici (pas le zoom de la page) */
@@ -801,6 +807,7 @@ function majEtoile(y, max) {
     var vue=document.getElementById('vue');
     if(remonter!==false){precedent=courant;courant=id}
     vue.innerHTML=c?fiche(c):(s?section(s):(tous?window.TOUS.page(id):(pages[id]?pages[id]():(/^(C-|s-)/i.test(id)?introuvable(id):accueil()))));
+    typo(vue);
     if(tous) titre(base==='creer'?'Crée ton personnage':(base==='etoile'?'Allume une étoile':'La crèche de tous'));
     /* onglet actif : la fiche appartient aux « crèches », une section à la « carte », la création à « la crèche de tous » */
     var rub=c?'creches':((s||/^s-/i.test(id))?'carte':(tous?'creche-de-tous':id));
@@ -833,7 +840,7 @@ function majEtoile(y, max) {
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href^="#"],a[href^="/#"]'))memoriser()},true);
   function json(u,def){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():def}).catch(function(){return def})}
   Promise.all([json('/creches.json',[]),json('/sections.json',[]),json('/site.json',{})]).then(function(d){
-    creches=d[0];sections=d[1];site=d[2];rendre();
+    creches=d[0];sections=d[1];site=d[2];typo(document.body);rendre();
     (window.requestIdleCallback||setTimeout)(precharger);
   });
   addEventListener('hashchange',function(){rendre()});
