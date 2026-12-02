@@ -383,6 +383,7 @@ function majEtoile(y, max) {
       if(c.photo) h+='<img class="photo" src="/'+c.photo+'" alt="'+esc(c.alt||c.titre)+'" width="1000" height="1000" loading="lazy" decoding="async">';
       h+='<div class="contenu"><div class="etape"><i>'+(i+1)+'</i><span>'+(s.libre?'À découvrir':'Étape '+(i+1)+' sur '+n)+'</span></div><h2>'+esc(c.titre)+'</h2>';
       (c.texte||[]).forEach(function(p){h+='<p>'+esc(p)+'</p>'});
+      if(c.saviez) h+='<div class="encart"><h2>✦ Le saviez-vous&nbsp;?</h2><p>'+esc(c.saviez)+'</p></div>';
       if(c.regard) h+='<div class="encart"><h2>✦ Regardez bien</h2><p>'+esc(c.regard)+'</p></div>';
       h+=versetRecit(c.verset)+'</div></li>';
     });
