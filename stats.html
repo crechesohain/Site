@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Statistiques de visite · Bethléem à Ohain</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=2026120201">
+<style>
+body{background:var(--nuit);color:var(--encre);min-height:100vh;padding:0}
+.t-tete{background:var(--nuit);color:var(--ivoire);padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,165,76,.35)}
+.t-tete h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;color:var(--ivoire);margin:0}
+.t-droite{display:flex;gap:12px;align-items:center;color:var(--or-doux);font-size:.95rem}
+.t-corps{background:var(--ivoire);min-height:calc(100vh - 70px);padding:20px}
+.t-zone{max-width:1100px;margin:0 auto}
+.t-btn{min-height:44px;padding:0 16px;border-radius:999px;font:700 .9rem 'Lato',sans-serif;cursor:pointer;border:0;background:var(--nuit);color:var(--ivoire)}
+.t-btn.second{background:transparent;border:1px solid var(--gris);color:var(--encre);font-weight:400}
+.t-periode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.t-periode button{min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--gris);background:transparent;color:var(--encre);font:400 1.05rem 'Lato',sans-serif;cursor:pointer}
+.t-periode button[aria-pressed="true"]{background:var(--nuit);color:var(--ivoire);border-color:var(--nuit);font-weight:700}
+.t-maj{color:var(--gris);font-size:1rem;margin:0 0 18px}
+.t-chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.t-chiffre{background:#fff;border-radius:6px;border-top:3px solid var(--or-doux);padding:14px 16px}
+.t-chiffre b{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.8rem;line-height:1.1;color:var(--nuit)}
+.t-chiffre span{font-size:1.05rem;color:var(--encre)}
+.t-chiffre b{white-space:nowrap}
+.t-bloc{margin:0}
+@media(max-width:600px){.t-chiffre b{font-size:2.2rem}}
+.t-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:12px}
+.t-bloc{background:#fff;border-radius:6px;padding:16px 18px;min-width:0}
+.t-bloc.large{grid-column:1/-1}
+.t-bloc h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.6rem;margin:0 0 4px;color:var(--nuit)}
+.t-bloc .t-aide{color:var(--gris);font-size:1rem;margin:0 0 12px}
+.t-vide{color:var(--gris);padding:8px 0}
+.t-colonnes{display:flex;align-items:flex-end;gap:3px;height:180px;border-bottom:1px solid var(--gris);padding-top:18px}
+.t-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.t-col i{display:block;width:100%;max-width:38px;background:var(--nuit);border-radius:3px 3px 0 0;min-height:1px}
+.t-col.zero i{background:var(--gris);opacity:.35}
+.t-col em{font-style:normal;font-size:.85rem;color:var(--encre);line-height:1.3}
+.t-axe{display:flex;gap:3px;font-size:.85rem;color:var(--gris);margin-top:4px}
+.t-axe span{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:visible}
+.t-barres{list-style:none;margin:0;padding:0}
+.t-barres li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0;font-size:1.05rem}
+.t-barres li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-barres li b{font-weight:700;font-variant-numeric:tabular-nums}
+.t-barres li i{grid-column:1/-1;display:block;height:8px;border-radius:3px;background:var(--or)}
+table.t-table{width:100%;border-collapse:collapse;font-size:1.05rem}
+.t-table th{text-align:left;font-size:.9rem;font-weight:700;color:var(--gris);padding:6px 8px;border-bottom:1px solid var(--gris)}
+.t-table td{padding:8px;border-bottom:1px solid #ece5d4;vertical-align:top}
+.t-table td.n,.t-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-table td small{display:block;color:var(--gris);font-size:.9rem}
+@media(max-width:600px){.t-table .v2{display:none}.t-corps{padding:14px 10px}.t-bloc{padding:14px 12px}}
+.t-table a{color:inherit}
+.t-defile{overflow-x:auto}
+.t-plus{margin-top:10px}
+.t-login{max-width:380px;margin:60px auto;background:var(--ivoire);border-top:3px solid var(--or);border-radius:6px;padding:28px}
+.t-login h2{margin:0 0 8px}
+.t-login label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:700;margin-top:14px}
+.t-login input{min-height:44px;border:1px solid var(--gris);border-radius:6px;padding:0 12px;font:400 1rem 'Lato',sans-serif}
+.t-login .t-btn{width:100%;margin-top:18px}
+.t-erreur{color:#8a3b2e;margin-top:12px;font-weight:700}
+.t-note{color:var(--gris);font-size:.95rem;margin-top:18px}
+.t-login label.t-case{flex-direction:row;align-items:center;gap:10px;font-weight:400;font-size:1rem}
+.t-login label.t-case input{min-height:0;width:22px;height:22px;flex:none}
+</style>
+</head>
+<body>
+<header class="t-tete"><h1>Statistiques de visite · Bethléem à Ohain</h1><div class="t-droite" id="droite"></div></header>
+<main class="t-corps" id="corps"><p class="t-vide">Chargement…</p></main>
+<script src="/tous-config.js?v=2026112003"></script>
+<script>
+/* Page privée : chiffres de visite du site. Connexion par compte personnel (e-mail + mot de passe) ;
+   la base ne répond qu'aux comptes inscrits dans creches_stats.lecteurs (fonction creches.stats_lire). */
+(function(){
+  var CFG=window.TOUS_CONFIG||{}, DEMO=window.STATS_DEMO||null;
+  var corps=document.getElementById('corps'), droite=document.getElementById('droite');
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  /* session : gardée sur l'appareil seulement si la personne coche « Rester connecté » (sinon elle s'efface à la fermeture de l'onglet) */
+  var S=null, DURABLE=false;
+  try{var l=localStorage.getItem('stats-session'); if(l){S=JSON.parse(l);DURABLE=true} else S=JSON.parse(sessionStorage.getItem('stats-session')||'null')}catch(e){}
+  function garder(j){S={a:j.access_token,r:j.refresh_token,e:Date.now()+(j.expires_in-60)*1000};try{(DURABLE?localStorage:sessionStorage).setItem('stats-session',JSON.stringify(S))}catch(e){}}
+  function auth(type,body){
+    return fetch(CFG.url+'/auth/v1/token?grant_type='+type,{method:'POST',headers:{apikey:CFG.cle,'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error('refus');garder(j);return j})});
+  }
+  function jeton(){ if(S&&Date.now()>S.e) return auth('refresh_token',{refresh_token:S.r}).then(function(){return S.a}); return Promise.resolve(S&&S.a); }
+  function lire(du,au){
+    if(DEMO) return Promise.resolve(DEMO.lire(du,au));
+    return jeton().then(function(t){
+      return fetch(CFG.url+'/rest/v1/rpc/stats_lire',{method:'POST',cache:'no-store',
+        headers:{apikey:CFG.cle,Authorization:'Bearer '+t,'Content-Type':'application/json','Content-Profile':'creches'},
+        body:JSON.stringify({p_du:du,p_au:au})});
+    }).then(function(r){
+      if(r.status===401) throw new Error('session');
+      if(r.status===403) throw new Error('acces');
+      if(!r.ok) throw new Error('erreur');
+      return r.json();
+    });
+  }
+  function oublier(){S=null;try{sessionStorage.removeItem('stats-session');localStorage.removeItem('stats-session')}catch(e){}}
+  function sortir(){
+    var t=S&&S.a; oublier();
+    if(t) fetch(CFG.url+'/auth/v1/logout',{method:'POST',headers:{apikey:CFG.cle,Authorization:'Bearer '+t}}).catch(function(){});
+    connexion();
+  }
+
+  function connexion(msg){
+    droite.innerHTML='';
+    corps.innerHTML='<form class="t-login" id="login"><h2>Accès réservé</h2><p class="note">Connectez-vous avec votre adresse e-mail et votre mot de passe personnels.</p>'+
+      '<label>Adresse e-mail<input id="id" type="email" autocomplete="username" required></label>'+
+      '<label>Mot de passe<input id="mdp" type="password" autocomplete="current-password" required></label>'+
+      '<label class="t-case"><input id="rester" type="checkbox" checked>Rester connecté sur cet appareil</label>'+
+      '<button class="t-btn" type="submit">Entrer</button>'+(msg?'<p class="t-erreur" role="alert">'+esc(msg)+'</p>':'')+'</form>';
+    document.getElementById('id').focus();
+    document.getElementById('login').addEventListener('submit',function(e){
+      e.preventDefault();
+      var b=e.target.querySelector('button'); b.disabled=true; DURABLE=document.getElementById('rester').checked;
+      auth('password',{email:document.getElementById('id').value.trim(),password:document.getElementById('mdp').value})
+        .then(function(){periode='tout';charger()})
+        .catch(function(){connexion('Adresse e-mail ou mot de passe incorrect.')});
+    });
+  }
+
+  /* ---------- données annexes : noms des crèches et des sections ---------- */
+  var NOMS={}, PRET=null;
+  function noms(){
+    if(PRET) return PRET;
+    if(DEMO){NOMS=DEMO.noms;return PRET=Promise.resolve()}
+    function j(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return []})}
+    return PRET=Promise.all([j('/creches.json'),j('/sections.json')]).then(function(d){
+      d[0].forEach(function(c){NOMS[c.id]={t:c.titre,s:c.pays}});
+      d[1].forEach(function(s){NOMS[s.id]={t:s.titre,s:'Section '+s.id.slice(2)}});
+    });
+  }
+  var PAGES={accueil:'Accueil',creches:'Liste des crèches',carte:'Carte de l\'église',don:'Faire un don',contact:'Contact','a-propos':'À propos','mentions-legales':'Mentions légales','creche-de-tous':'La crèche de tous',creer:'Créer son personnage',etoile:'Allumer une étoile'};
+  function nomPage(p){return NOMS[p]?NOMS[p].t:(PAGES[p]||p)}
+  var PAYS={'Europe/Brussels':'Belgique','Europe/Paris':'France','Europe/Amsterdam':'Pays-Bas','Europe/Luxembourg':'Luxembourg','Europe/Berlin':'Allemagne','Europe/Busingen':'Allemagne','Europe/London':'Royaume-Uni','Europe/Dublin':'Irlande','Europe/Madrid':'Espagne','Atlantic/Canary':'Espagne','Europe/Lisbon':'Portugal','Europe/Rome':'Italie','Europe/Vatican':'Vatican','Europe/Zurich':'Suisse','Europe/Vienna':'Autriche','Europe/Warsaw':'Pologne','Europe/Prague':'Tchéquie','Europe/Budapest':'Hongrie','Europe/Bucharest':'Roumanie','Europe/Athens':'Grèce','Europe/Stockholm':'Suède','Europe/Oslo':'Norvège','Europe/Copenhagen':'Danemark','Europe/Helsinki':'Finlande','Europe/Kyiv':'Ukraine','Europe/Kiev':'Ukraine','Europe/Istanbul':'Turquie','Europe/Monaco':'Monaco','Africa/Kinshasa':'RD Congo','Africa/Lubumbashi':'RD Congo','Africa/Kigali':'Rwanda','Africa/Bujumbura':'Burundi','Africa/Casablanca':'Maroc','Africa/Algiers':'Algérie','Africa/Tunis':'Tunisie','Africa/Dakar':'Sénégal','Africa/Abidjan':'Côte d\'Ivoire','Africa/Douala':'Cameroun','Africa/Kampala':'Ouganda','Africa/Nairobi':'Kenya','Africa/Johannesburg':'Afrique du Sud','Asia/Ho_Chi_Minh':'Vietnam','Asia/Saigon':'Vietnam','Asia/Manila':'Philippines','Asia/Tokyo':'Japon','Asia/Seoul':'Corée du Sud','Asia/Shanghai':'Chine','Asia/Kolkata':'Inde','Asia/Calcutta':'Inde','Asia/Jerusalem':'Israël','Asia/Beirut':'Liban','Asia/Dubai':'Émirats arabes unis','Asia/Singapore':'Singapour','Asia/Bangkok':'Thaïlande','Australia/Sydney':'Australie','Australia/Melbourne':'Australie','Pacific/Auckland':'Nouvelle-Zélande','America/Toronto':'Canada','America/Montreal':'Canada','America/Vancouver':'Canada','America/Edmonton':'Canada','America/Winnipeg':'Canada','America/Halifax':'Canada','America/New_York':'États-Unis','America/Chicago':'États-Unis','America/Denver':'États-Unis','America/Phoenix':'États-Unis','America/Los_Angeles':'États-Unis','America/Mexico_City':'Mexique','America/Bogota':'Colombie','America/Lima':'Pérou','America/Santiago':'Chili','America/Sao_Paulo':'Brésil','America/Argentina/Buenos_Aires':'Argentine','America/Guatemala':'Guatemala','America/La_Paz':'Bolivie','America/Guayaquil':'Équateur'};
+  function nomPays(f){ if(f==='inconnu') return 'Inconnu'; return PAYS[f]||f.split('/').pop().replace(/_/g,' ')+' (fuseau horaire)'; }
+  var LANGUES={fr:'Français',nl:'Néerlandais',en:'Anglais',de:'Allemand',es:'Espagnol',it:'Italien',pt:'Portugais',pl:'Polonais',vi:'Vietnamien',ro:'Roumain',ar:'Arabe',inconnu:'Inconnue'};
+  var APPAREILS={telephone:'Téléphone',tablette:'Tablette',ordinateur:'Ordinateur',inconnu:'Inconnu'};
+  function nomSource(k){return k==='qr'?'QR code d\'une section ou d\'une fiche':(k==='direct'?'Adresse tapée, QR d\'accueil ou lien sans origine':k)}
+
+  /* ---------- dates (heure de Bruxelles) ---------- */
+  function jour(d){return d.toLocaleDateString('sv-SE',{timeZone:'Europe/Brussels'})}
+  function decale(iso,n){var d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+  function court(iso){var p=iso.split('-');return (+p[2])+'/'+(+p[1])}
+  function long(iso){return new Date(iso+'T12:00:00Z').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}
+  function duree(s){ if(!s&&s!==0) return '–'; s=Math.round(s); if(s<60) return s+' s'; var m=Math.floor(s/60), r=s%60; if(m<60) return m+' min'+(r?' '+(r<10?'0':'')+r:''); return Math.floor(m/60)+' h '+(m%60<10?'0':'')+(m%60); }
+  function nb(n){return Number(n||0).toLocaleString('fr-BE')}
+
+  /* ---------- affichage ---------- */
+  var periode='tout', tout={};
+  function bornes(){
+    var a=DEMO?DEMO.aujourdhui:jour(new Date());
+    if(periode==='jour') return [a,a];
+    if(periode==='semaine') return [decale(a,-6),a];
+    return [null,null];
+  }
+  function charger(){
+    droite.innerHTML=DEMO?'<span>Maquette : données d\'essai</span>':'<button type="button" class="t-btn second" id="sortir" style="color:var(--or-doux);border-color:rgba(201,165,76,.6)">Se déconnecter</button>';
+    if(!DEMO) document.getElementById('sortir').addEventListener('click',sortir);
+    var b=bornes();
+    return Promise.all([lire(b[0],b[1]),noms()]).then(function(d){dessiner(d[0],b)})
+      .catch(function(e){
+        if(e.message==='session'){oublier();connexion('Votre session a expiré. Reconnectez-vous.');return}
+        if(e.message==='acces'){oublier();connexion('Ce compte n\'a pas accès aux statistiques.');return}
+        corps.innerHTML='<div class="t-zone"><p class="t-vide">Impossible de charger les chiffres. Rechargez la page.</p></div>';
+      });
+  }
+  function colonnes(serie,etiquette){
+    /* serie : [{k, n, titre}] ; un bâton par élément, la valeur écrite au-dessus quand il y a la place */
+    var max=Math.max.apply(null,serie.map(function(x){return x.n}).concat([1])), dense=serie.length>16;
+    var h='<div class="t-colonnes" role="img" aria-label="'+esc(etiquette)+'">';
+    serie.forEach(function(x){
+      h+='<div class="t-col'+(x.n?'':' zero')+'" title="'+esc(x.titre+' : '+nb(x.n))+'">'+((!dense||x.n===max)&&x.n?'<em>'+nb(x.n)+'</em>':'')+'<i style="height:'+Math.max(x.n/max*100,0.8).toFixed(1)+'%"></i></div>';
+    });
+    h+='</div><div class="t-axe" aria-hidden="true">';
+    var pas=Math.ceil(serie.length/8);
+    serie.forEach(function(x,i){h+='<span>'+(i%pas===0?esc(x.k):'')+'</span>'});
+    return h+'</div>';
+  }
+  function barres(liste,nom,max){
+    if(!liste||!liste.length) return '<p class="t-vide">Pas encore de données.</p>';
+    var tot=liste.reduce(function(s,x){return s+ +x.n},0), top=+liste[0].n||1, vus=liste.slice(0,max||8), reste=liste.slice(max||8).reduce(function(s,x){return s+ +x.n},0);
+    var h='<ul class="t-barres">';
+    vus.forEach(function(x){h+='<li><span>'+esc(nom(x.k))+'</span><b>'+nb(x.n)+' <small style="font-weight:400;color:var(--gris)">'+Math.round(x.n/tot*100)+' %</small></b><i style="width:'+Math.max(x.n/top*100,1).toFixed(1)+'%"></i></li>'});
+    if(reste) h+='<li><span>Autres</span><b>'+nb(reste)+'</b></li>';
+    return h+'</ul>';
+  }
+  function tableau(lignes,cle,limite){
+    if(!lignes.length) return '<p class="t-vide">Pas encore de données.</p>';
+    var vus=limite&&!tout[cle]?lignes.slice(0,limite):lignes;
+    var h='<div class="t-defile"><table class="t-table"><thead><tr><th>Page</th><th class="n">Vues</th><th class="n v2">Visites</th><th class="n">Temps moyen</th></tr></thead><tbody>';
+    vus.forEach(function(x){
+      var lien=/^(C-|s-)/.test(x.page)?'<a href="/#'+esc(x.page)+'" target="_blank" rel="noopener">'+esc(nomPage(x.page))+'</a>':esc(nomPage(x.page));
+      var sous=NOMS[x.page]?(/^C-/.test(x.page)?x.page+' · '+NOMS[x.page].s:NOMS[x.page].s):'';
+      h+='<tr><td>'+lien+(sous?'<small>'+esc(sous)+'</small>':'')+'</td><td class="n">'+nb(x.vues)+'</td><td class="n v2">'+nb(x.visites)+'</td><td class="n">'+(x.m>0?duree(x.d/x.m):'–')+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+    if(limite&&lignes.length>limite) h+='<button type="button" class="t-btn second t-plus" data-tout="'+cle+'">'+(tout[cle]?'Montrer seulement les '+limite+' premières':'Voir toute la liste ('+lignes.length+')')+'</button>';
+    return h;
+  }
+  function dessiner(d,b){
+    var r=d.resume||{}, dims=d.dims||{}, pages=d.pages||[];
+    var fiches=pages.filter(function(x){return /^C-/.test(x.page)}), secs=pages.filter(function(x){return /^s-/.test(x.page)}), autres=pages.filter(function(x){return !/^(C-|s-)/.test(x.page)});
+    var h='<div class="t-zone"><div class="t-periode">';
+    [['jour','Aujourd\'hui'],['semaine','7 derniers jours'],['tout','Toute l\'exposition']].forEach(function(x){h+='<button type="button" data-p="'+x[0]+'" aria-pressed="'+(periode===x[0])+'">'+x[1]+'</button>'});
+    h+='<button type="button" class="t-btn second" id="actualiser">Actualiser</button></div>';
+    h+='<p class="t-maj">'+(b[0]?(b[0]===b[1]?long(b[0]):'Du '+long(b[0])+' au '+long(b[1])):(d.premier?'Depuis le '+long(d.premier):'Aucune visite mesurée pour l\'instant'))+' · mis à jour à '+new Date(d.maj).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})+'</p>';
+    h+='<div class="t-chiffres">'+
+      '<div class="t-chiffre"><b>'+nb(r.visites)+'</b><span>visites (ouvertures du site)</span></div>'+
+      '<div class="t-chiffre"><b>'+nb(r.pages)+'</b><span>pages vues</span></div>'+
+      '<div class="t-chiffre"><b>'+(r.mesurees>0?duree(r.duree_s/r.mesurees):'–')+'</b><span>temps moyen par visite</span></div>'+
+      '<div class="t-chiffre"><b>'+(r.visites>0?(r.pages/r.visites).toLocaleString('fr-BE',{maximumFractionDigits:1}):'–')+'</b><span>pages par visite</span></div>'+
+      '<div class="t-chiffre"><b>'+nb(fiches.length)+'</b><span>crèches différentes consultées</span></div></div>';
+    h+='<div class="t-grille">';
+    /* visites par jour (période de plusieurs jours) */
+    if(periode!=='jour'){
+      var parJour={}, serie=[]; (d.jours||[]).forEach(function(x){parJour[x.j]=+x.v});
+      var debut=b[0]||(d.jours&&d.jours.length?d.jours[0].j:null), fin=b[1]||(DEMO?DEMO.aujourdhui:jour(new Date()));
+      if(debut){ for(var j=debut,g=0;j<=fin&&g<120;j=decale(j,1),g++) serie.push({k:court(j),n:parJour[j]||0,titre:long(j)}); }
+      h+='<section class="t-bloc large"><h2>Visites par jour</h2>'+(serie.length?colonnes(serie,'Visites par jour'):'<p class="t-vide">Pas encore de données.</p>')+'</section>';
+    }
+    var parHeure={}; (dims.heure||[]).forEach(function(x){parHeure[+x.k]=+x.n});
+    var hs=[]; for(var i=7;i<=23;i++) hs.push({k:i+' h',n:parHeure[i]||0,titre:'De '+i+' h à '+(i+1)+' h'});
+    h+='<section class="t-bloc large"><h2>Heures de visite</h2><p class="t-aide">Nombre de visites commencées à chaque heure (heure belge).</p>'+colonnes(hs,'Visites par heure')+'</section>';
+    h+='<section class="t-bloc large"><h2>Les crèches les plus regardées</h2><p class="t-aide">Le temps moyen est celui où la fiche est restée à l\'écran.</p>'+tableau(fiches,'creches',15)+'</section>';
+    h+='<section class="t-bloc large"><h2>Les sections les plus regardées</h2>'+tableau(secs,'sections',10)+'</section>';
+    h+='<section class="t-bloc"><h2>Les autres pages</h2>'+tableau(autres,'autres')+'</section>';
+    h+='<section class="t-bloc"><h2>Comment les visiteurs arrivent</h2>'+barres(dims.source,nomSource)+'</section>';
+    h+='<section class="t-bloc"><h2>Première page ouverte</h2><p class="t-aide">Pour un QR de section, c\'est la section scannée.</p>'+barres(dims.entree,nomPage)+'</section>';
+    h+='<section class="t-bloc"><h2>Pays</h2><p class="t-aide">D\'après le fuseau horaire de l\'appareil.</p>'+barres(dims.fuseau,nomPays,10)+'</section>';
+    h+='<section class="t-bloc"><h2>Appareil</h2>'+barres(dims.appareil,function(k){return APPAREILS[k]||k})+'<h2 style="margin-top:18px">Langue du navigateur</h2>'+barres(dims.langue,function(k){return LANGUES[k]||k})+'</section>';
+    h+='</div><p class="t-note">Mesure anonyme, sans cookie : une « visite » est une ouverture du site. Une personne qui scanne plusieurs QR codes compte pour plusieurs visites, et rien ne permet de reconnaître quelqu\'un.</p></div>';
+    corps.innerHTML=h;
+    corps.querySelectorAll('[data-p]').forEach(function(x){x.addEventListener('click',function(){periode=x.dataset.p;charger()})});
+    corps.querySelectorAll('[data-tout]').forEach(function(x){x.addEventListener('click',function(){tout[x.dataset.tout]=!tout[x.dataset.tout];dessiner(d,b)})});
+    document.getElementById('actualiser').addEventListener('click',charger);
+  }
+  if(DEMO||S) charger(); else connexion();
+})();
+</script>
+</body>
+</html>
