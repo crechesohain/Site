@@ -1,0 +1,840 @@
+{
+"s-01": {
+"titre": "Het leven van Jezus",
+"sousTitre": "Onder het orgel, tegenover de ingang",
+"intro": "Waarom vieren we Kerstmis? Om dat te begrijpen, moet u weten hoe het verhaal verdergaat. Deze opstelling vertelt het hele leven van Jezus in vierentwintig taferelen: onderaan van de Boodschap aan Maria tot de laatste maaltijd, bovenaan van het lijden tot de paasmorgen.",
+"chapitres": [
+{
+"titre": "De Boodschap aan Maria",
+"texte": [
+"Alles begint in een klein huis in Nazaret. De engel Gabriël komt bij een jong meisje, Maria, en zegt haar dat ze een zoon zal krijgen: Jezus, de Zoon van God.",
+"Maria begrijpt niet alles, maar ze heeft vertrouwen. Haar “ja” opent de deur naar het hele verhaal dat volgt."
+],
+"alt": "Een geknielde engel voor de verlichte deur van een wit huis",
+"regard": "De open deur en het licht binnenin: de engel knielt op de drempel, Maria staat in het licht.",
+"verset": {
+"texte": "Zie de dienstmaagd van de Heer; laat met mij gebeuren wat u gezegd hebt.",
+"ref": "Evangelie volgens Lucas 1,38"
+},
+"partie": "Het wachten en de geboorte"
+},
+{
+"titre": "De geboorte in Betlehem",
+"texte": [
+"Negen maanden later, in Betlehem, brengt Maria haar zoon ter wereld in een stal, omdat er nergens anders plaats is. God maakt zich heel klein: een baby, die iedereen in zijn armen kan nemen.",
+"De herders komen als eersten aangelopen. Daarna komen de Drie Koningen, geleerden die van heel ver zijn vertrokken en een ster hebben gevolgd. Ze brengen hun geschenken mee: goud, wierook en mirre."
+],
+"alt": "De geboorte van Jezus onder een boog, omringd door herders en de Drie Koningen",
+"regard": "Zoek voor de stal de karavaan van de Drie Koningen: een olifant en kamelen, beladen met kisten.",
+"verset": {
+"texte": "En het Woord is vlees geworden en heeft onder ons gewoond.",
+"ref": "Evangelie volgens Johannes 1,14"
+}
+},
+{
+"titre": "De werkplaats in Nazaret",
+"texte": [
+"Jezus groeit op in Nazaret, zoals alle kinderen. Hij leert lopen, praten en bidden, en later ook met hout werken bij Jozef, die timmerman is.",
+"Bijna dertig jaar lang leidt hij een heel eenvoudig leven, met zijn gezin. God wilde ons gewone, dagelijkse leven leren kennen."
+],
+"alt": "Jozef, Maria en het Kindje Jezus onder een afdak",
+"regard": "Onder het gestreepte afdak: Jozef met zijn plank, Maria, en tussen hen in het Kind dat een handje helpt.",
+"verset": {
+"texte": "En Jezus nam toe in wijsheid, in gestalte en in genade, bij God en bij de mensen.",
+"ref": "Evangelie volgens Lucas 2,52"
+},
+"partie": "De kindertijd"
+},
+{
+"titre": "Jezus teruggevonden in de Tempel",
+"texte": [
+"Als Jezus twaalf is, gaat hij met zijn ouders naar Jeruzalem voor het grote feest. Op de terugweg is hij verdwenen! Maria en Jozef zoeken hem drie dagen lang, doodongerust.",
+"Ze vinden hem terug in de Tempel, waar hij tussen de leraars zit: hij luistert naar hen en stelt hun vragen, en iedereen staat versteld van zijn verstand."
+],
+"alt": "Een kind staat voor zittende wetgeleerden",
+"regard": "Op het dak van het huis: een jongen in een witte tuniek, die rechtop staat voor zittende geleerden.",
+"verset": {
+"texte": "Wisten jullie dan niet dat ik bij mijn Vader moet zijn?",
+"ref": "Evangelie volgens Lucas 2,49"
+}
+},
+{
+"titre": "Het doopsel in de Jordaan",
+"texte": [
+"Jezus is ongeveer dertig jaar. Hij gaat naar zijn neef Johannes, die grote menigten doopt in het water van de Jordaan, en vraagt hem om het doopsel.",
+"Wanneer hij uit het water komt, klinkt er een stem uit de hemel. Dat is het begin van zijn zending: drie jaar lang zal hij door het land trekken."
+],
+"alt": "Johannes de Doper giet water over het hoofd van Jezus",
+"regard": "Johannes de Doper, gekleed in een dierenvel, giet het water over het hoofd van Jezus.",
+"verset": {
+"texte": "Jij bent mijn geliefde Zoon; in jou vind ik vreugde.",
+"ref": "Evangelie volgens Marcus 1,11"
+},
+"partie": "Op de wegen van Galilea"
+},
+{
+"titre": "De bruiloft in Kana",
+"texte": [
+"Jezus is samen met zijn moeder en zijn vrienden uitgenodigd op een bruiloft. Midden in het feest gebeurt er een ramp: de wijn is op. Maria merkt het en zegt het tegen haar zoon.",
+"Jezus laat zes grote kruiken met water vullen, en het water wordt een uitstekende wijn. Het is zijn eerste wonder: hij doet het zodat het feest kan doorgaan."
+],
+"alt": "Een bruidspaar aan tafel en grote aarden kruiken op de voorgrond",
+"regard": "De dikke aarden kruiken op de voorgrond, en de dienaar die zich vooroverbuigt om ze te vullen.",
+"verset": {
+"texte": "Doe alles wat hij u zegt.",
+"ref": "Evangelie volgens Johannes 2,5"
+}
+},
+{
+"titre": "De Zaligsprekingen",
+"texte": [
+"Grote menigten volgen Jezus overal. Op een dag gaat hij een heuvel op, gaat zitten en begint tot hen te spreken. Hij vertelt hun wie in Gods ogen echt gelukkig is: wie een arm hart heeft, de zachtmoedigen, wie treurt, wie vergeeft, wie vrede brengt.",
+"Die woorden heten de Zaligsprekingen: “zalig” betekent “gelukkig”. Ze zetten de wereld op zijn kop: voor God komen de kleinen eerst."
+],
+"alt": "Jezus verkondigt met opgeheven armen de Zaligsprekingen aan zijn leerlingen",
+"regard": "Jezus heeft zijn armen opgeheven, alsof hij zegent. Zijn leerlingen zijn rond hem verzameld, onder de palmbomen.",
+"verset": {
+"texte": "Zalig de armen van hart, want van hen is het Rijk der hemelen.",
+"ref": "Evangelie volgens Matteüs 5,3"
+}
+},
+{
+"titre": "De Samaritaanse vrouw bij de put",
+"texte": [
+"Op het middaguur gaat Jezus, moe van de tocht, bij een put zitten. Een vrouw uit Samaria komt water halen, en hij vraagt haar om iets te drinken. Ze is stomverbaasd: normaal praten hun twee volken niet met elkaar.",
+"Jezus belooft haar ander water, dat voor altijd leven geeft. Ze loopt het meteen aan heel haar dorp vertellen."
+],
+"alt": "Een houten put, zittende leerlingen, Jezus en een geknielde vrouw",
+"regard": "De put, met zijn touw en zijn emmer. Rondom rusten de leerlingen uit.",
+"verset": {
+"texte": "Wie drinkt van het water dat ik hem zal geven, zal nooit meer dorst hebben.",
+"ref": "Evangelie volgens Johannes 4,14"
+}
+},
+{
+"titre": "Jezus richt de zieken op",
+"texte": [
+"Overal waar hij komt, worden zieken bij Jezus gebracht: verlamden, mensen die door iedereen gemeden worden. Hij blijft staan, kijkt naar hen, spreekt met hen en geneest hen.",
+"Die genezingen zijn tekenen: God wil het kwaad niet, hij wil dat iedereen weer opstaat."
+],
+"alt": "Jezus steekt zijn hand uit naar een liggende man",
+"regard": "De man die op zijn gele laken ligt, en het gebaar van Jezus naar hem toe.",
+"verset": {
+"ref": "Evangelie volgens Marcus 2,1-12"
+}
+},
+{
+"titre": "De blinde ziet weer",
+"texte": [
+"Aan de kant van de weg roept een blinde zo hard hij kan: “Jezus, heb medelijden met mij!” De mensen willen hem doen zwijgen. Maar Jezus blijft staan en vraagt hem: “Wat wil je dat ik voor je doe?”",
+"De man kan weer zien, en hij volgt Jezus op de weg."
+],
+"alt": "Een geknielde man voor Jezus, met uitgestoken handen",
+"regard": "De geknielde man met uitgestoken handen, en de leerlingen die toekijken.",
+"verset": {
+"texte": "Ga, je geloof heeft je gered.",
+"ref": "Evangelie volgens Marcus 10,52"
+}
+},
+{
+"titre": "De intocht in Jeruzalem",
+"texte": [
+"Jezus gaat naar Jeruzalem voor het Pesachfeest. Hij rijdt de stad niet binnen op een strijdros, zoals een koning, maar op een ezeltje.",
+"De menigte juicht hem toe en zwaait met takken: dat vieren we elk jaar op Palmzondag. Enkele dagen later zal diezelfde menigte tegen hem schreeuwen."
+],
+"regard": "Zoek op de grote foto Jezus, op zijn ezel, bij de stenen boog.",
+"verset": {
+"texte": "Hosanna de Zoon van David! Gezegend hij die komt in de naam van de Heer!",
+"ref": "Evangelie volgens Matteüs 21,9"
+},
+"partie": "De laatste dagen"
+},
+{
+"titre": "De voetwassing",
+"texte": [
+"Op de avond van de laatste maaltijd staat Jezus op, neemt een doek en een kom, en begint de voeten van zijn vrienden te wassen. Dat was het werk van de dienaars.",
+"Petrus wil dat niet: zoiets doet de meester toch niet! Maar Jezus wil hun tonen wat liefhebben betekent: de anderen dienen."
+],
+"alt": "Jezus wast geknield de voeten van een leerling",
+"regard": "Jezus knielt voor zijn leerling. De grootste heeft zich de kleinste gemaakt.",
+"verset": {
+"texte": "Ik heb u een voorbeeld gegeven, opdat ook u zou doen zoals ik voor u gedaan heb.",
+"ref": "Evangelie volgens Johannes 13,15"
+}
+},
+{
+"titre": "Het Laatste Avondmaal",
+"texte": [
+"Tijdens die laatste maaltijd neemt Jezus het brood, deelt het en geeft het aan zijn vrienden; daarna doet hij hetzelfde met de beker wijn. Hij zegt hun dat het zijn lichaam en zijn bloed is: zijn leven, gegeven voor hen.",
+"Sinds die avond herhalen de christenen die gebaren in elke mis."
+],
+"alt": "Jezus en zijn leerlingen aan tafel onder een afdak",
+"regard": "Onder het afdak zitten de leerlingen dicht tegen elkaar rond de tafel, met Jezus in het midden.",
+"verset": {
+"texte": "Dit is mijn lichaam, dat voor u gegeven wordt. Doe dit tot mijn gedachtenis.",
+"ref": "Evangelie volgens Lucas 22,19"
+}
+},
+{
+"titre": "De Olijfhof",
+"texte": [
+"Na de maaltijd gaat Jezus bidden in een tuin met olijfbomen. Hij weet wat hem te wachten staat, en hij is bang, zoals elk mens. Zijn vrienden zijn in slaap gevallen.",
+"Daar komt Judas aan met de soldaten, en hij verraadt hem met een kus. Jezus laat zich gevangennemen zonder zich te verdedigen."
+],
+"alt": "Jezus bidt onder een olijfboom, leerlingen slapen, soldaten komen eraan",
+"regard": "De oude, kromme olijfboom. Jezus bidt terwijl de leerlingen slapen; onderaan komen de soldaten eraan.",
+"verset": {
+"texte": "Vader, als U het wilt, neem deze beker van mij weg; maar laat niet mijn wil geschieden, maar de uwe.",
+"ref": "Evangelie volgens Lucas 22,42"
+}
+},
+{
+"titre": "Petrus zegt dat hij hem niet kent",
+"texte": [
+"Petrus is hem op een afstand gevolgd. Op de binnenplaats warmt hij zich bij het vuur, wanneer een dienstmeid hem herkent: “Jij was ook bij hem!” Tot driemaal toe zweert Petrus dat hij Jezus niet kent.",
+"Dan kraait er een haan, en Petrus huilt. Jezus zal hem vergeven en hem zijn Kerk toevertrouwen."
+],
+"alt": "Een man zit bij een vuur, met een dienstmeid en een soldaat",
+"regard": "Het vuur midden op de binnenplaats. Kijk op de grote foto naar boven: er zit een haan op het dak.",
+"verset": {
+"ref": "Evangelie volgens Lucas 22,54-62"
+}
+},
+{
+"titre": "Jezus wordt veroordeeld",
+"texte": [
+"Jezus wordt voor de religieuze leiders gebracht, en daarna voor Pilatus, de Romeinse stadhouder. Hij wordt ervan beschuldigd dat hij zich uitgeeft voor koning en voor de Zoon van God.",
+"Pilatus weet dat hij onschuldig is. Maar hij is bang voor de menigte, en hij levert hem uit om gekruisigd te worden."
+],
+"alt": "Jezus staat voor een gebouw met zuilen, omringd door mannen die hem beschuldigen",
+"regard": "Jezus staat met gebonden handen voor de grote poort met zuilen, omringd door zijn aanklagers.",
+"verset": {
+"ref": "Evangelie volgens Johannes 18,28-40"
+}
+},
+{
+"titre": "Jezus wordt gegeseld en met doornen gekroond",
+"texte": [
+"De soldaten binden Jezus vast aan een zuil en geselen hem: ze slaan hem met zwepen. Daarna zetten ze hem, om hem te bespotten, een kroon van gevlochten doornen op het hoofd.",
+"Hij die alleen maar goed heeft gedaan, neemt al het kwaad van de mensen op zich, zonder terug te slaan."
+],
+"alt": "Jezus vastgebonden aan een zuil, gegeseld door soldaten",
+"regard": "Jezus, vastgebonden aan de zuil, in het midden. Hij beantwoordt het geweld niet.",
+"verset": {
+"ref": "Evangelie volgens Johannes 19,1-3"
+}
+},
+{
+"titre": "Jezus draagt zijn kruis",
+"texte": [
+"Jezus moet zelf zijn kruis door de straten dragen, tot op de heuvel Golgota. Onderweg ontmoet hij zijn moeder.",
+"Een vrouw, die de traditie Veronica noemt, komt uit de menigte en veegt zijn gezicht af met een doek: een klein gebaar van tederheid te midden van de wreedheid."
+],
+"alt": "Jezus draagt zijn kruis, een geknielde vrouw houdt een doek vast",
+"regard": "Veronica, op haar knieën, met haar doek in de handen. Achter haar kijkt Maria hoe haar zoon voorbijkomt.",
+"verset": {
+"ref": "Evangelie volgens Lucas 23,26-28"
+},
+"partie": "De kruisweg"
+},
+{
+"titre": "Jezus valt",
+"texte": [
+"Het kruis is te zwaar. Jezus valt, staat weer op, valt opnieuw. Boven op de heuvel nemen de soldaten hem zijn kleren af.",
+"Zo ver is God gegaan: tot in het stof vallen, om bij iedereen te zijn die valt."
+],
+"alt": "Jezus, op de knieën gevallen onder zijn kruis, op rotsen",
+"regard": "Jezus op zijn knieën onder het gewicht van het hout. Hogerop wordt zijn rode mantel hem afgerukt.",
+"verset": {
+"ref": "Evangelie volgens Johannes 19,17.23-24"
+}
+},
+{
+"titre": "Het Kruis",
+"texte": [
+"Jezus wordt aan het kruis genageld, tussen twee rovers. Maria, zijn moeder, en Johannes, zijn vriend, blijven aan de voet van het kruis. Voor hij sterft, bidt hij voor wie hem laat lijden.",
+"Voor de christenen is dat het grootste gebaar van liefde dat er bestaat: Jezus geeft zijn leven voor alle mensen."
+],
+"alt": "Drie kruisen, soldaten en naasten aan de voet van het middelste kruis",
+"regard": "De drie kruisen. Aan de voet van het middelste staan zij die tot het einde gebleven zijn.",
+"verset": {
+"texte": "Vader, vergeef het hun: ze weten niet wat ze doen.",
+"ref": "Evangelie volgens Lucas 23,34"
+}
+},
+{
+"titre": "Maria ontvangt haar zoon",
+"texte": [
+"Het lichaam van Jezus wordt van het kruis gehaald en in de armen van zijn moeder gelegd. Drieëndertig jaar eerder, in Betlehem, hield ze hem op dezelfde manier vast.",
+"Dit beeld heet een Pietà, een Italiaans woord dat “medelijden” of “tederheid” betekent."
+],
+"alt": "Maria houdt het lichaam van haar zoon op haar schoot",
+"regard": "Het gebaar van Maria: het is hetzelfde als in de kerststal.",
+"verset": {
+"ref": "Evangelie volgens Johannes 19,25-27"
+}
+},
+{
+"titre": "Het graf",
+"texte": [
+"Op vrijdagavond wikkelen vrienden van Jezus zijn lichaam in een doek en leggen het in een graf dat in de rots is uitgehouwen. Dat is de graflegging. Er wordt een zware steen voor de ingang gerold, en iedereen gaat naar huis, met een gebroken hart.",
+"Alles lijkt voorbij. Op zaterdag beweegt er niets: het is de grote stilte.",
+"Maar op zondag, bij zonsopgang, gaan enkele vrouwen terug naar het graf. De steen is weggerold, er zijn engelen, en het graf is leeg. De dood heeft niet het laatste woord gehad: het is Pasen, het grootste feest van de christenen."
+],
+"alt": "Een graf, uitgehouwen in de rots, bewaakt door twee engelen",
+"regard": "In de opstelling ligt Jezus nog in het graf: het is het moment van het wachten. De twee engelen waken al bij de ingang, klaar om het nieuws te brengen.",
+"verset": {
+"texte": "Waarom zoekt u de Levende bij de doden? Hij is niet hier, hij is verrezen.",
+"ref": "Evangelie volgens Lucas 24,5-6"
+},
+"partie": "Van het graf tot Pasen"
+},
+{
+"titre": "Jezus is verrezen",
+"texte": [
+"Jezus leeft! Hij laat zich zien aan zijn vrienden, die het eerst nauwelijks kunnen geloven. Hun verdriet wordt vreugde, en hun angst wordt moed.",
+"Die eerste getuigen zullen het gaan verkondigen tot in de verste uithoeken van de wereld. Dankzij hen is het nieuws tot bij ons gekomen."
+],
+"alt": "Twee leerlingen voor een stralende gouden glorie",
+"regard": "Het gouden licht dat straalt: zo heeft de maker de Verrezene voorgesteld. Ervoor staan twee leerlingen.",
+"verset": {
+"texte": "Ik ben de verrijzenis en het leven.",
+"ref": "Evangelie volgens Johannes 11,25"
+}
+},
+{
+"titre": "De Hemelvaart",
+"texte": [
+"Veertig dagen na Pasen zegent Jezus zijn vrienden en stijgt hij op naar zijn Vader. Ze zullen hem niet meer met eigen ogen zien, maar hij doet hun een belofte.",
+"Het verhaal dat in een kribbe begon, houdt niet op: het gaat verder met allen die al tweeduizend jaar proberen te leven zoals hij."
+],
+"alt": "Jezus in een wit kleed, met opgeheven armen, en een engel die op de trompet blaast",
+"regard": "Jezus in het wit, met de armen open naar de hemel. Ernaast blaast een engel op de trompet.",
+"verset": {
+"texte": "En ik ben met u, alle dagen, tot aan het einde van de wereld.",
+"ref": "Evangelie volgens Matteüs 28,20"
+}
+}
+],
+"fin": "Van de kribbe naar het kruis, en dan naar het lege graf: daarvoor is het kind van de kerststal gekomen. Elke kerststal in deze tentoonstelling vertelt het begin van dat verhaal."
+},
+"s-02": {
+"titre": "Die nacht in Betlehem",
+"sousTitre": "Ingang, linkermuur",
+"intro": "Deze grote opstelling is geen kerststal zoals de andere: het vertelt de hele kerstnacht. Volg Jozef en Maria stap voor stap, van hun aankomst in Betlehem tot aan het paleis van koning Herodes.",
+"chapitres": [
+{
+"titre": "Jozef komt aan in Betlehem",
+"texte": [
+"Jozef is timmerman in Nazaret, een dorp in het noorden van het land. Maria, zijn jonge vrouw, verwacht een kind: een engel heeft haar gezegd dat het de Zoon van God zou zijn.",
+"Maar de keizer heeft een bevel gegeven, en ze moeten vertrekken. Na een tocht van verschillende dagen, meer dan honderdvijftig kilometer te voet, zien ze eindelijk de lichtjes van Betlehem. Jozef gaat voorop, met zijn lantaarn in de hand.",
+"Betlehem betekent “huis van het brood”. Het is de stad van koning David, die er als kind de schapen hoedde. De profeten hadden aangekondigd dat de Redder hier geboren zou worden."
+],
+"alt": "Jozef, van achteren gezien, met een lantaarn in de hand, voor het verlichte dorp",
+"regard": "Jozef staat met zijn rug naar u toe, op de voorgrond: u gaat samen met hem het dorp binnen. Voor u liggen de strohopen en de verlichte ramen.",
+"verset": {
+"texte": "Ook Jozef trok op uit Galilea, uit de stad Nazaret, naar Judea, naar de stad van David die Betlehem heet.",
+"ref": "Evangelie volgens Lucas 2,4"
+}
+},
+{
+"titre": "De volkstelling",
+"texte": [
+"Waarom die reis? De Romeinse keizer Augustus wil alle inwoners van zijn rijk tellen, om te weten hoeveel belasting hij kan innen. Iedereen moet zich laten inschrijven in de stad van zijn voorouders.",
+"Jozef stamt uit de familie van koning David: zijn stad is Betlehem. Dus schuift hij aan, zoals iedereen, en geeft hij zijn naam op aan de schrijver.",
+"De keizer denkt dat hij over alles beslist. Zonder het te weten, brengt hij Maria en Jozef precies naar de plek waar het kind volgens Gods belofte geboren zou worden."
+],
+"alt": "Een schrijver aan een tafel vol rollen, op een geplaveid plein",
+"regard": "Op het geplaveide plein zit de schrijver aan zijn tafel, met zijn rollen. Op een van die rollen schrijft hij de naam van Jozef.",
+"verset": {
+"texte": "In die dagen vaardigde keizer Augustus een bevel uit dat heel de aarde moest worden ingeschreven.",
+"ref": "Evangelie volgens Lucas 2,1"
+}
+},
+{
+"titre": "“Er is geen plaats meer”",
+"texte": [
+"De avond valt. Maria is uitgeput, en het kind kan elk moment geboren worden. Jozef klopt aan bij de herberg.",
+"De herbergier doet open, kijkt naar die reizigers vol stof en schudt zijn hoofd. Door de volkstelling zit de stad vol: alle kamers zijn bezet. Jozef dringt aan en klopt elders aan. Overal hetzelfde antwoord.",
+"Daar staan ze, alleen op straat, moe, zonder te weten waar ze heen moeten. Hij op wie de wereld al eeuwen wacht, komt eraan, en niemand heeft plaats voor hem."
+],
+"alt": "Voor een huis met een verlichte deur zitten twee reizigers, met een ezel die aan hun voeten ligt",
+"regard": "Aan de verlichte deur heeft de herbergier net nee gezegd. Voor het huis blijven Maria en Jozef ontmoedigd achter. Aan hun voeten is de ezel gaan liggen, nog beladen met zijn zakken.",
+"verset": {
+"texte": "Hij kwam naar wat van hem was, en de zijnen hebben hem niet ontvangen.",
+"ref": "Evangelie volgens Johannes 1,11"
+}
+},
+{
+"titre": "De stal",
+"texte": [
+"Uiteindelijk wijst iemand hun een schuilplaats, buiten het dorp: een stal waar de dieren slapen. Het is niet veel, maar het is er warm en het stro is droog.",
+"Daar brengt Maria die nacht haar zoon ter wereld. Ze heeft geen wieg: ze wikkelt hem in doeken en legt hem in de kribbe, waar de dieren komen eten.",
+"God had een paleis kunnen kiezen. Hij kiest een stal, zodat niemand, zelfs de armste niet, bang zou zijn om dichterbij te komen. En in het “huis van het brood” ligt het kind op de plek waar het voer wordt neergelegd: later zal Jezus zeggen: “Ik ben het brood van het leven”."
+],
+"alt": "De geboorte van Jezus onder een verlichte stenen boog, met engelen op het dak",
+"regard": "De engelen zijn op het dak neergestreken. Daaronder kijkt iedereen naar hetzelfde punt: een heel klein kindje.",
+"verset": {
+"texte": "Ze bracht haar eerstgeboren zoon ter wereld; ze wikkelde hem in doeken en legde hem in een kribbe, want er was voor hen geen plaats in de gastenkamer.",
+"ref": "Evangelie volgens Lucas 2,7"
+}
+},
+{
+"titre": "De herders",
+"texte": [
+"Op de heuvel brengen herders de nacht buiten door om hun kudden te bewaken. Het zijn arme mensen, die naar schapen ruiken en die nooit ergens worden uitgenodigd.",
+"Plots wordt de nacht helder. Een engel spreekt tot hen: er is een Redder geboren, hier vlakbij, en ze zullen hem herkennen aan dit teken: een pasgeboren kind dat in een kribbe ligt. Dan begint de hele hemel te zingen.",
+"De herders laten alles achter en lopen naar de stal. Zij zijn de eerste gasten van Kerstmis: wie in de ogen van de mensen de laatste is, is de eerste in de ogen van God."
+],
+"alt": "Herders en hun schapen voor een tent, op een zandheuvel",
+"regard": "Voor de tent heft een herder zijn armen naar de hemel: hij heeft net de engel gehoord. Om hem heen hebben de schapen niets gemerkt.",
+"verset": {
+"texte": "Wees niet bang, want ik verkondig u een goede boodschap, die een grote vreugde zal zijn voor heel het volk.",
+"ref": "Evangelie volgens Lucas 2,10"
+}
+},
+{
+"titre": "De Drie Koningen",
+"texte": [
+"Heel ver van hier, in het Oosten, hebben geleerden die de hemel bestuderen een nieuwe ster zien opkomen. Voor hen is dat een teken: er is een groot koning geboren. Ze bepakken hun kamelen en gaan op weg.",
+"Ze brengen drie geschenken mee: goud, zoals voor een koning; wierook, zoals voor God; en mirre, een kostbaar parfum, zoals voor een mens die het lijden zal kennen.",
+"De Drie Koningen komen niet uit het land van Jezus en hebben ook niet zijn godsdienst. Hun lange reis zegt iets heel eenvoudigs: dit kind is niet voor één volk geboren, maar voor de hele wereld."
+],
+"alt": "Drie ruiters op kamelen trekken door het zand, van achteren gezien",
+"regard": "U ziet hen van achteren, in het woestijnzand: ze zijn nog onderweg. In veel kerststallen schuiven ze elke dag een stukje op, tot Driekoningen, op 6 januari.",
+"verset": {
+"texte": "Waar is de pasgeboren koning van de Joden? Wij hebben zijn ster in het oosten zien opgaan en zijn gekomen om ons voor hem neer te buigen.",
+"ref": "Evangelie volgens Matteüs 2,2"
+}
+},
+{
+"titre": "Het paleis van Herodes",
+"texte": [
+"Helemaal bovenaan torent een burcht boven het dorp uit: het paleis van koning Herodes. De Drie Koningen houden er halt om de weg te vragen: waar is de koning die pas geboren is?",
+"Herodes wordt lijkbleek. Een andere koning? Hij is bang zijn plaats te verliezen, en doet alsof hij het kind ook wil gaan aanbidden. De Drie Koningen worden in een droom gewaarschuwd en zullen langs een andere weg terugkeren.",
+"Kijk naar de afstand tussen de twee: bovenaan muren, torens, soldaten; onderaan een pasgeboren kind in het stro. De machtigste beeft voor de kleinste. Daarin zit het hele kerstverhaal."
+],
+"alt": "Een burcht met gekanteelde torens torent boven het dorp uit",
+"regard": "De wachters boven op de wallen. Het paleis is het hoogste punt van de opstelling, de stal een van de laagste.",
+"verset": {
+"texte": "Toen koning Herodes dat hoorde, was hij hevig ontsteld, en heel Jeruzalem met hem.",
+"ref": "Evangelie volgens Matteüs 2,3"
+}
+}
+],
+"bonusTitre": "Het leven in het dorp",
+"bonusIntro": "Rond het verhaal leeft een heel dorp zijn eigen leven. Enkele details die u niet mag missen.",
+"bonus": [
+{
+"titre": "De put en de markt",
+"texte": "Bij de put komen de mensen water halen, nieuwtjes uitwisselen en hun fruit verkopen. Die avond vermoedt niemand iets: het grootste nieuws uit de geschiedenis komt eraan zonder enig lawaai.",
+"alt": "Dorpelingen rond een put"
+},
+{
+"titre": "De wijnstok",
+"texte": "De druiven zijn rijp. De wijnstok komt vaak voor in de Bijbel: Jezus zal ooit zeggen: “Ik ben de wijnstok, en jullie zijn de ranken”.",
+"alt": "Een vrouw zit bij een prieel vol druiventrossen"
+},
+{
+"titre": "De oase",
+"texte": "Aan de voet van de rotsen ontspringt het water en vormt het blauwe bekkens. In een woestijnland zijn de wadi en de oase het leven zelf. Een kind pootjebaadt er: vindt u het?",
+"alt": "Een waterval en blauwe waterbekkens aan de voet van een rots"
+}
+],
+"fin": "Kijk nu op van uw telefoon en volg de weg opnieuw in de opstelling: Jozef die aankomt, de tafel van de schrijver, de deur van de herberg, de stal, de herders, de Drie Koningen, het paleis."
+},
+"s-11": {
+"titre": "Kerstmis in de sneeuw",
+"sousTitre": "Linkerkant, van de muur tot aan het koor",
+"intro": "Deze grote opstelling leest u van links naar rechts, als een wandeling. Eerst een bergdorp op kerstavond: er wordt geschaatst, gezongen en gewinkeld. Dan het bos, de stilte, en aan het einde van de weg de stallen waar alles begon.",
+"chapitres": [
+{
+"titre": "De muziekkiosk",
+"texte": [
+"Onder het berijpte dak speelt het orkest voor de warm ingepakte voorbijgangers. Mensen dansen, luisteren en ontmoeten elkaar.",
+"Dit dorp komt niet uit het Heilig Land: het is een Kerstmis uit het Noorden, zoals we ervan dromen in Europa of Amerika, met sparren en lichtjes.",
+"Doet het u aan Ohain denken? Ook hier is er een groot plein met een kiosk: als u vanaf de kerk de straat opgaat, vindt u er een die erop lijkt. Met een beetje sneeuw zou u zich er bijna wanen."
+],
+"regard": "De muzikanten in het midden van de kiosk, en de koppels die rond hen dansen.",
+"alt": "Een besneeuwde muziekkiosk waarin muzikanten spelen",
+"partie": "Het dorp in de sneeuw"
+},
+{
+"titre": "Het plein met de sneeuwmannen",
+"texte": [
+"Op het grote plein hebben de kinderen dikke sneeuwballen gerold. Elk kind versiert zijn sneeuwman, terwijl de ouders bij de verlichte kerstboom staan te babbelen."
+],
+"regard": "Tel de sneeuwmannen: ze staan overal in het dorp.",
+"alt": "Kinderen maken sneeuwmannen op een plein"
+},
+{
+"titre": "De kapel en de kleine zangers",
+"texte": [
+"Boven aan de stenen trap verwelkomt de priester de gelovigen voor de kapel. Op de treden zingen de koorkinderen in rood en wit kerstliederen.",
+"Het is de kerstwake: er wordt gezongen om de geboorte van Jezus aan te kondigen, zoals de engelen deden voor de herders."
+],
+"regard": "De koorzangers op een rij op de treden, met hun liedboek open.",
+"alt": "Een priester voor een kapel, koorzangers op een stenen trap"
+},
+{
+"titre": "De kerstmarkt en de schaatsbaan",
+"texte": [
+"Houten chalets, gestreepte luifels, ballonnen: het is de kerstmarkt, met peperkoek en warme kastanjes. Zulke markten bestaan al sinds de middeleeuwen in de Duitstalige landen.",
+"Vlak ernaast is de vijver bevroren en heeft het hele dorp de schaatsen aangebonden."
+],
+"regard": "De sneeuwman die schaatst tussen de kinderen.",
+"alt": "Een schaatsbaan voor de chalets van een kerstmarkt"
+},
+{
+"titre": "De kerk",
+"texte": [
+"Met haar spitse toren en haar glasramen torent de kerk boven het dorp uit. Daar trekt vannacht iedereen naartoe voor de middernachtmis.",
+"Zonder de kerk zou het alleen maar een dorp in de winter zijn. Met de kerk begrijpt u wat er gevierd wordt."
+],
+"regard": "De klok in de toren, en de priester in het groen die aan de voet van de kerk zijn armen spreidt.",
+"alt": "Een gele kerk met een spitse toren in de sneeuw",
+"saviez": "Hier in Ohain wordt de middernachtmis om middernacht gevierd. Vooraf, om 23.15 uur, spelen de kinderen een levende kerststal. Misschien zien we u daar wel!"
+},
+{
+"titre": "De paardenmolen",
+"texte": [
+"Onder zijn rood-witte tent laat de paardenmolen zijn houten paardjes ronddraaien. Het is het feestcadeau voor de kleinsten."
+],
+"regard": "De witte paardjes van de molen, en de ouders die op de bank wachten.",
+"alt": "Een paardenmolen met een rood-wit gestreept dak"
+},
+{
+"titre": "De skipistes",
+"texte": [
+"Op de berg is het één grote afdaling: sleeën, opblaasbanden, skiërs, en een paar mooie valpartijen in de poedersneeuw. Helemaal bovenaan beklimmen klimmers de rots.",
+"En dan houdt de piste op en begint het bos. Aan de andere kant van de sparren sterft het feestgedruis weg."
+],
+"regard": "Het koppel dat zijn hond uitlaat tussen de skiërs.",
+"alt": "Skiërs en wandelaars op een besneeuwde helling"
+},
+{
+"titre": "De grote stal met het strooien dak",
+"texte": [
+"Daarom is het hele dorp in feeststemming. Onder een groot strooien dak waken Maria en Jozef over het Kind, dat in de kribbe ligt, tussen de ezel en de os.",
+"In de Bijbel lag er in Betlehem wellicht geen sneeuw. Maar al eeuwenlang ziet elk land de geboorte van Jezus bij zich thuis, in zijn eigen winter: zo zegt het dat hij ook voor ons geboren is."
+],
+"regard": "De herder, van achteren gezien, met zijn mantel van schapenvacht: hij is net aangekomen, en hij kijkt.",
+"alt": "Een grote stal met een strooien dak, met Maria, Jozef, het Kind en de herders",
+"partie": "De kerststallen in de sneeuw"
+},
+{
+"titre": "De herten komen dichterbij",
+"texte": [
+"Zelfs de dieren uit het bos zijn gekomen. Herten en hinden stappen door de sneeuw naar een kleine stal van boomschors, die van binnenuit verlicht is.",
+"Oude kerstverhalen vertellen dat die nacht de hele schepping zich verheugde: de sterren, de bomen en de dieren."
+],
+"regard": "Het warme licht dat uit de stal komt, te midden van al dat wit.",
+"alt": "Herten in de sneeuw voor een verlichte stal van schors"
+},
+{
+"titre": "De geknielde koning",
+"texte": [
+"In deze stal met pannendak knielt een van de Drie Koningen op één knie. Hij, die een gouden kroon draagt, buigt voor een kind dat in het stro ligt.",
+"Dat is de hele betekenis van Driekoningen, dat we op 6 januari vieren: de groten van deze wereld erkennen in de kleinste iemand die groter is dan zij."
+],
+"regard": "De gouden kroon van de geknielde koning, en de rosse os die naast hem ligt.",
+"alt": "Een stal met pannendak, een van de Drie Koningen geknield voor het Kind"
+},
+{
+"titre": "Het dorp op de rots",
+"texte": [
+"Helemaal bovenaan hangt een heel dorp tegen de rots, met zijn molen, zijn bloemenbalkons en zijn winkeltjes onder de bogen. Er wordt gewerkt zoals elke dag.",
+"Rechts, tussen de zuilen van een tempelruïne, komen de Drie Koningen aan met hun kamelen: daar staat de kerststal."
+],
+"regard": "Onder de bogen beneden zitten de ambachtslui in hun werkplaatsjes: zoek de bakker en de mandenverkoper.",
+"alt": "Een stenen dorp op een rots, met winkeltjes onder bogen en kamelen"
+},
+{
+"titre": "De kerststal van goud en zilver",
+"texte": [
+"Hier is er helemaal geen stal: Maria, Jozef en het Kind staan gewoon in de sneeuw, in het wit, goud en zilver gekleed. Jozef houdt een lantaarn vast om de nacht te verlichten.",
+"De maker heeft alleen het wezenlijke behouden: een moeder, een vader, een pasgeboren kind, en een koning die buigt."
+],
+"regard": "De lantaarn van Jozef, en het bedje van goudkleurig stro van het Kind.",
+"alt": "Een geboortetafereel met witte en gouden figuren in de sneeuw"
+},
+{
+"titre": "Het chalet met de engelen",
+"texte": [
+"Onder de dakbalken van dit chalet hangen gouden engeltjes aan draadjes, en ze vliegen boven de kerststal. Beneden verdringen herders, schapen en de Drie Koningen zich rond het Kind."
+],
+"regard": "De engeltjes die aan de balken hangen: ze zingen het “Eer aan God in den hoge”.",
+"alt": "Een houten chalet met gouden engelen die boven de kerststal hangen"
+},
+{
+"titre": "De santons uit de Provence",
+"texte": [
+"Deze piepkleine figuurtjes van beschilderde klei zijn santons, een Provençaals woord dat “kleine heiligen” betekent. Al meer dan twee eeuwen komt in het zuiden van Frankrijk het hele dorp naar de kerststal: de herder, de spinster, de molenaar, de trommelaar.",
+"Iedereen brengt mee wat hij heeft. Dat is de mooiste boodschap van de santons: niemand komt met lege handen, en niemand is te veel."
+],
+"regard": "De dorpelingen in Provençaalse klederdracht, met hun hoeden en sjaals, die aanschuiven voor de stal.",
+"alt": "Kleurrijke santons uit de Provence voor een besneeuwde stal"
+}
+],
+"jeu": {
+"titre": "Het spel: houd uw ogen open",
+"texte": "Er zitten drie details goed verstopt in de sneeuw. Kunt u ze terugvinden?",
+"bouton": "Bekijk de antwoorden",
+"reponses": [
+{
+"titre": "Het kleine kerststalletje van het dorp",
+"texte": "Tussen de sparren, boven de kapel: een houten stal met een gouden ster erop. Zelfs midden in het feest is hij er."
+},
+{
+"titre": "De ijsbeertjes",
+"texte": "Dicht tegen elkaar aangekropen in hun hol in de sneeuw."
+},
+{
+"titre": "De sint-bernard",
+"texte": "Op de pistes komt hij een skiër te hulp die in de poedersneeuw is gevallen."
+}
+]
+},
+"fin": "De paardenmolen, de schaatsen, de markt: dat is allemaal feest. Maar het feest heeft een reden, en die vindt u aan het einde van de weg: er is een kind geboren. Over hem vertellen alle kerststallen om u heen."
+},
+"s-14": {
+"titre": "De Napolitaanse kerststal",
+"sousTitre": "Grote kerststal rechts",
+"intro": "Hier hoeft u geen verhaal stap voor stap te volgen: een heel dorp, op zijn Italiaans, met zijn markt, zijn ambachten en zijn balkons. In Napels wordt de geboorte van Jezus al eeuwenlang midden in het dagelijkse leven geplaatst. Wandel rond, en houd uw ogen open.",
+"chapitres": [
+{
+"titre": "De straatjes en Sint-Franciscus van Assisi",
+"texte": [
+"Aan de voet van de huizen staat een groot beeld in een bruine pij: dat is Sint-Franciscus van Assisi. Hij komt uit Italië, net als deze kerststal, en hij is de beschermheilige van onze tentoonstelling. Daarom komt u hem twee keer tegen in de opstelling.",
+"Dankzij hem bestaan er kerststallen. Met Kerstmis 1223 wilde Franciscus in het dorpje Greccio, in Italië, met eigen ogen zien hoe Jezus geboren was: heel arm, in een stal. Hij liet in een grot een kribbe met stro klaarmaken, met een os en een ezel. Midden in de nacht kwamen de inwoners met fakkels en liederen, en er werd een mis gevierd. Dat was de allereerste kerststal.",
+"Sindsdien hebben de broeders van Sint-Franciscus de kerststal overal bekend gemaakt, en Napels maakte er een kunst van: hele dorpen, met hun straatjes, hun balkons en hun ambachten, gemaakt van kurk, hout en mos."
+],
+"alt": "Het beeld van Sint-Franciscus van Assisi in een bruine pij, voor hoge huizen met balkons en een bloemenkraam",
+"regard": "De naam op de sokkel van het beeld: “S. Francesco”, Sint-Franciscus in het Italiaans."
+},
+{
+"titre": "De honingverkoopster",
+"texte": [
+"Een tafeltje, een wit tafelkleed, potten: hier wordt honing van de heuvel verkocht. In de Bijbel is het Beloofde Land het land “waar melk en honing vloeien”."
+],
+"alt": "Een kraam met een uithangbord “Miel”",
+"regard": "Het uithangbord boven de kraam."
+},
+{
+"titre": "De bakker",
+"texte": [
+"Het brood komt nog warm uit de oven en wordt op de toonbank uitgestald. De bakker schuift het in de oven met zijn lange houten schep.",
+"Betlehem betekent “huis van het brood”: in een kerststal staat de bakker er nooit zomaar."
+],
+"alt": "Een bakker voor zijn kraam met broden",
+"regard": "De broodschep, en de ronde broden op een rij op de plank."
+},
+{
+"titre": "De oven en de cipressen",
+"texte": [
+"Een bakstenen oven, een dak van zeil, drie hoge cipressen: we zijn wel degelijk in Italië. Een vrouw wacht tot de gloeiende kolen klaar zijn."
+],
+"alt": "Een vrouw voor een bakstenen oven, naast hoge cipressen",
+"regard": "De muil van de oven, afgezet met rode bakstenen."
+},
+{
+"titre": "De tafel van de herberg",
+"texte": [
+"Onder de verlichte boog staat een tafel met een rood geruit tafelkleed: er wordt gegeten, gedronken en luid gepraat. Op de balkons volgen de buurvrouwen alles wat er gebeurt."
+],
+"alt": "Een rood geruite tafel onder een boog, figuren op de balkons",
+"regard": "Het rood-wit geruite tafelkleed, onder de linkerboog."
+},
+{
+"titre": "De markt",
+"texte": [
+"Karren, kistjes groenten, manden fruit, tonnen: het plein is het hart van het dorp. In de Napolitaanse traditie geldt: hoe meer mensen en ambachten, hoe mooier de kerststal.",
+"Want juist midden in die lawaaierige, drukke wereld wordt God geboren."
+],
+"alt": "Een marktplein met karren vol fruit en groenten",
+"regard": "De marktvrouw met de grote rode schort met stippen, op de voorgrond."
+},
+{
+"titre": "De kaasboer",
+"texte": [
+"Onder zijn boog liggen grote kaaswielen opgestapeld. Daarboven, op drie verdiepingen balkons, hangt het hele gebouw uit het raam."
+],
+"alt": "Kaaswielen onder een boog, met balkons erboven",
+"regard": "De gele kazen, rond als wielen."
+},
+{
+"titre": "De tuin",
+"texte": [
+"Een grasveld, stenen muurtjes, sinaasappel- en citroenbomen vol vruchten, pompoenen. Bij de put sorteert een vrouw haar sinaasappels."
+],
+"alt": "Een tuin met stenen muurtjes, sinaasappelbomen en een put",
+"regard": "De oude stenen put links, en de sinaasappels die in het gras zijn gevallen."
+},
+{
+"titre": "Het erf",
+"texte": [
+"Kippen, hanen, ganzen, eenden op de vijver: al het pluimvee is buiten. In de volkse kerststallen zijn er evenveel dieren als mensen."
+],
+"alt": "Een erf met kippen en ganzen op een grasveld",
+"regard": "Het stenen kippenhok, en de ganzen die eruit ontsnappen."
+},
+{
+"titre": "De waterval",
+"texte": [
+"Het water valt van de rots tot onder in het dorp. In Italiaanse kerststallen is er bijna altijd een bron of een fontein: water is leven, en voor christenen is het ook het teken van het doopsel."
+],
+"alt": "Een waterval tussen rotsen en huizen",
+"regard": "Het witte straaltje van de waterval tussen de kurken rotsen."
+},
+{
+"titre": "De molen en het witte dorp",
+"texte": [
+"Helemaal bovenaan klampen kleine witte huisjes zich vast aan de heuvel. Lager draait het rad van een molen aan de waterkant."
+],
+"alt": "Witte huizen op een heuvel en het rad van een molen",
+"regard": "Het houten molenrad."
+}
+],
+"jeu": {
+"titre": "Het spel: waar is de kerststal?",
+"texte": "In al die drukte moet u zoeken om het belangrijkste te vinden. Er zitten verschillende geboortetaferelen verstopt in het dorp. Hoeveel vindt u er? De antwoorden tonen er drie, maar er zijn er nog meer te vinden!",
+"bouton": "Bekijk de antwoorden",
+"reponses": [
+{
+"titre": "In de grot, helemaal rechts",
+"texte": "Onder de witte huizen, bij de nis met het rode dakje."
+},
+{
+"titre": "Onder de banderol van de engel",
+"texte": "Boven aan de stenen trap houdt een engel een banderol vast boven de grot."
+},
+{
+"titre": "Op de verdieping van een huis",
+"texte": "Links van de markt, achter een verlicht balkon."
+}
+]
+},
+"fin": "De Napolitaanse kerststal zegt het op zijn manier: God wordt niet geboren ver van de wereld, maar er middenin, tussen de bakker en de honingverkoopster. Alleen moet u wel de tijd nemen om hem te zoeken."
+},
+"s-03": {
+"titre": "De grote kerststallen met stoffen kledij",
+"sousTitre": "Ingang, links: tafel gericht naar de linkerzijbeuk, vlak onder de vierkante pilaar"
+},
+"s-04": {
+"titre": "Kerstmis in het Ertsgebergte",
+"sousTitre": "Vierkante pilaar links, tussen de ingang en de linkerzijbeuk"
+},
+"s-05": {
+"titre": "Kerststallen uit de Amerika's en elders",
+"sousTitre": "Linkerzijbeuk, tegen de achtermuur (hoek inbegrepen)"
+},
+"s-06": {
+"titre": "Stallen, geblazen glas en patchwork",
+"sousTitre": "Linkerzijbeuk, vóór het podium"
+},
+"s-07": {
+"titre": "De kerststallen van de kinderen",
+"sousTitre": "Op het podium, achter de 06 (linkerkant)",
+"texte": [
+"Deze kerststallen werden door de kinderen meegebracht. Toen ze de tentoonstelling ontdekten, wilden ze graag meedoen: elk kind koos, maakte of leende een kerststal en schonk die om de kerk mee te versieren.",
+"Zoek hier geen fiche bij elke kerststal. De kinderen verplaatsen ze, zetten er nieuwe bij en groeperen ze zoals zij willen: de tafel ziet er elke dag een beetje anders uit. Kijk liever naar het geheel: pakijs met een iglo, sneeuwmannen, figuurtjes in felle kleuren… Elk kind heeft de kerstnacht op zijn eigen manier verbeeld.",
+"Jezus is zelf een kind geworden. En voor de kinderen opende hij zijn armen: “Laat de kinderen bij mij komen, houd ze niet tegen, want het koninkrijk van God behoort toe aan wie is zoals zij.” (Evangelie volgens Marcus 10,14)"
+]
+},
+"s-08": {
+"titre": "Heilige Families in de nissen",
+"sousTitre": "Linkermuur, na de hoek"
+},
+"s-09": {
+"titre": "Kerststallen in wit en ivoor",
+"sousTitre": "Linkermuur"
+},
+"s-10": {
+"titre": "Stoffen, vitrinekastjes en een verlicht dorp",
+"sousTitre": "Linkermuur, vóór de grote kerststal"
+},
+"s-12": {
+"titre": "De grot aan de voet van de kerstboom",
+"sousTitre": "Onder de kerstboom, rechts van sectie 11"
+},
+"s-13": {
+"titre": "De kribbe die wacht",
+"sousTitre": "Aan de rand van het koor, rechts van de linkse kerstboom"
+},
+"s-15": {
+"titre": "Napolitaanse kerstboom en santons uit Arles",
+"sousTitre": "Rechtermuur, net na de grote kerststal"
+},
+"s-16": {
+"titre": "Heilige Families in de holten van het houtwerk",
+"sousTitre": "Rechtermuur"
+},
+"s-17": {
+"titre": "Onder de boog, de tent en de boom",
+"sousTitre": "Rechtermuur: het grote deel (2/3) aan de kant van het koor, vóór de 18"
+},
+"s-18": {
+"titre": "Miniaturen uit vijf werelddelen",
+"sousTitre": "Rechtermuur: het kleine deel (1/3), net vóór de 19"
+},
+"s-19": {
+"titre": "Het dorp van de Provençaalse santons",
+"sousTitre": "Rechtermuur, korte sectie"
+},
+"s-20": {
+"titre": "De wereld rond in miniaturen",
+"sousTitre": "Rechtermuur: het kleine deel (1/3), net na de 19"
+},
+"s-21": {
+"titre": "Provençaalse santons en Heilige Families",
+"sousTitre": "Rechtermuur: het grote deel (2/3) aan de kant van de ingang, na de 20"
+},
+"s-22": {
+"titre": "Een heel dorp rond de stal",
+"sousTitre": "Tafel tussen de pilaren rechts: kant van het koor"
+},
+"s-23": {
+"titre": "Kleine Heilige Families en een blauwe hut",
+"sousTitre": "Tafel tussen de pilaren rechts: kant van de muur"
+},
+"s-24": {
+"titre": "Stallen van kurk en herders uit Napels",
+"sousTitre": "Tafel tussen de pilaren rechts: kant van de ingang"
+},
+"s-25": {
+"titre": "Stallen van schors en stro",
+"sousTitre": "Tafel tussen de pilaren rechts: kant van het middenpad"
+},
+"s-26": {
+"titre": "Stoffen, maïs en hout uit Europa",
+"sousTitre": "Op het podium, achter de 28 (rechterkant)"
+},
+"s-27": {
+"titre": "De schatten van de houten nissen",
+"sousTitre": "Rechtermuur, vóór de hoek"
+},
+"s-28": {
+"titre": "De grote tafel met geboortetaferelen",
+"sousTitre": "Rechterzijbeuk, vóór het podium"
+},
+"s-29": {
+"titre": "De kerststallen uit Afrika",
+"sousTitre": "Rechterzijbeuk, tegen de achtermuur (hoek inbegrepen)"
+},
+"s-30": {
+"titre": "Drie verlichte kistjes",
+"sousTitre": "Vierkante pilaar rechts"
+},
+"s-31": {
+"titre": "Drie Heilige Families in satijn gehuld",
+"sousTitre": "Ingang, rechts: tafel gericht naar de rechterzijbeuk, vlak onder de vierkante pilaar"
+},
+"s-32": {
+"titre": "Drie Koningen en Heilige Families in stof",
+"sousTitre": "Ingang, rechtermuur (in L-vorm)"
+},
+"s-33": {
+"titre": "De kerststal van de eekhoorns",
+"sousTitre": "Ingang, tegenover de deur"
+}
+}

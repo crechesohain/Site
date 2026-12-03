@@ -1,4 +1,10 @@
 (function(){
+  /* ---------- langues : voir i18n.js (sans lui, le site reste en français) ---------- */
+  var LANGUE=window.LANGUE||'fr', FR=LANGUE==='fr';
+  var tr=window.tr||function(cle){var a=arguments;return String(cle).replace(/\{(\d+)\}/g,function(m,i){var v=a[+i+1];return v==null?m:v})};
+  var trPays=window.trPays||function(p){return p};
+  var citer=window.citer||function(t){return '«&nbsp;'+t+'&nbsp;»'};
+
   /* ---------- ciel étoilé et étoile qui monte ---------- */
   var ciel=document.getElementById('ciel');
   for(var k=0;k<70;k++){
@@ -104,17 +110,18 @@ function majEtoile(y, max) {
   /* ---------- outils ---------- */
   var SEP='<div class="sep"><svg viewBox="0 0 10 10"><path fill="currentColor" d="M5 0L6 4L10 5L6 6L5 10L4 6L0 5L4 4Z"/></svg></div>';
   // Typographie française : espace insécable avant : ; ! ? » et après «, pour qu'ils ne partent jamais seuls à la ligne.
+  // (en français seulement : le néerlandais et l'anglais ne mettent pas d'espace avant ces signes)
   function typo(racine){
-    if(!racine) return;
+    if(!racine||!FR) return;
     var w=document.createTreeWalker(racine,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return /^(SCRIPT|STYLE|TEXTAREA)$/.test(p)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}), n;
     while((n=w.nextNode())){var t=n.nodeValue, u=t.replace(/[ \t]+([:;!?»])/g,'\u00a0$1').replace(/«[ \t]+/g,'«\u00a0'); if(u!==t) n.nodeValue=u;}
   }
-  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}).replace(/ +([:;!?»])/g,'\u00a0$1').replace(/« +/g,'«\u00a0')}
+  function esc(t){t=String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});return FR?t.replace(/ +([:;!?»])/g,'\u00a0$1').replace(/« +/g,'«\u00a0'):t}
   var creches=[], sections=[], site={};
   function trouve(id){return creches.filter(function(x){return x.id===id})[0]}
   function sectionDe(id){return sections.filter(function(s){return s.points.some(function(p){return p.id===id})})[0]}
   function continent(c){
-    var t=String(c.pays).toLowerCase();
+    var t=String(c.paysFr||c.pays).toLowerCase(); /* toujours calculé sur le pays en français */
     if(t.indexOf('afrique')>=0) return 'Afrique';
     if(t.indexOf('amérique')>=0||t.indexOf('amerique')>=0) return 'Amériques';
     if(t.indexOf('asie')>=0) return 'Asie';
@@ -123,11 +130,11 @@ function majEtoile(y, max) {
     return 'Origine à préciser';
   }
   function vignette(c,num){
-    return '<a class="vignette" href="#'+c.id+'"><img src="/mini/'+c.photo+'" alt="" width="92" height="92" decoding="async">'+(num?'<i>'+num+'</i>':'')+'<div><b>'+esc(c.titre)+'</b><span>'+(c.type==='ambiance'?'Mise en ambiance · ':'')+esc(c.pays)+'</span></div></a>';
+    return '<a class="vignette" href="#'+c.id+'"><img src="/mini/'+c.photo+'" alt="" width="92" height="92" decoding="async">'+(num?'<i>'+num+'</i>':'')+'<div><b>'+esc(c.titre)+'</b><span>'+(c.type==='ambiance'?tr('Mise en ambiance')+' · ':'')+esc(c.pays)+'</span></div></a>';
   }
   function carte(h){return '<article class="carte"><div class="contenu texte">'+h+'</div></article>'}
   function titre(t,sous){
-    document.title=t+' · Crèches du monde';
+    document.title=t+' · '+tr('Bethléem à Ohain');
     document.getElementById('numero').textContent=sous||'';
   }
 
@@ -138,9 +145,9 @@ function majEtoile(y, max) {
     if(!t.texte&&!estVideo) return '';
     var h='<figure class="temoignage carte">';
     if(estVideo) h+='<video class="temoignage-video" src="'+esc(video)+'"'+(t.photo?' poster="'+esc(t.photo)+'"':'')+' controls playsinline preload="none"></video>';
-    else if(t.photo) h+='<img class="temoignage-photo" src="'+esc(t.photo)+'" alt="'+esc(t.auteur?'Portrait de '+t.auteur:'')+'" width="120" height="120">';
+    else if(t.photo) h+='<img class="temoignage-photo" src="'+esc(t.photo)+'" alt="'+(t.auteur?tr('Portrait de {0}',esc(t.auteur)):'')+'" width="120" height="120">';
     h+='<div class="contenu">';
-    if(t.texte) h+='<blockquote>«&nbsp;'+esc(t.texte)+'&nbsp;»</blockquote>';
+    if(t.texte) h+='<blockquote>'+citer(esc(t.texte))+'</blockquote>';
     if(t.auteur) h+='<figcaption>'+esc(t.auteur)+'</figcaption>';
     return h+'</div></figure>';
   }
@@ -150,32 +157,36 @@ function majEtoile(y, max) {
     return '<a class="retour" href="#'+cible+'" data-retour="'+esc(cible)+'"><span aria-hidden="true">←</span> '+esc(libelle)+'</a>';
   }
 
+  /* dates et horaires : site.json peut donner « dates_nl », « horaires_en »… ; sinon le champ français */
+  function champSite(k){return site[k+'_'+LANGUE]||site[k]}
+
   /* ---------- pages ---------- */
   function accueil(){
-    document.title="Crèches du monde · Église Saint-Étienne d'Ohain";
+    document.title=tr('Bethléem à Ohain · Église Saint-Étienne d\'Ohain');
     document.getElementById('numero').textContent='';
     document.getElementById('expo').style.visibility='hidden';
-    var h='<div class="hero"><h1>Crèches du monde</h1><div class="lieu">Église Saint-Étienne d\'Ohain</div>';
-    if(site.dates) h+='<div class="dates">'+esc(site.dates)+(site.horaires?' · '+esc(site.horaires):'')+'</div>';
+    var h='<div class="hero"><h1>'+tr('Bethléem à Ohain')+'</h1><div class="lieu">'+tr('Église Saint-Étienne d\'Ohain')+'</div>';
+    var dates=champSite('dates'), horaires=champSite('horaires');
+    if(dates) h+='<div class="dates">'+esc(dates)+(horaires?' · '+esc(horaires):'')+'</div>';
     h+='</div>';
-    h+='<p class="intro">Plus de trois cents crèches venues des quatre coins du monde racontent la naissance de Jésus avec les couleurs, les matières et les visages de chaque peuple. Scannez le QR code de chaque section, puis touchez une crèche pour découvrir son histoire.</p>';
+    h+='<p class="intro">'+tr('Plus de trois cents crèches venues des quatre coins du monde racontent la naissance de Jésus avec les couleurs, les matières et les visages de chaque peuple. Scannez le QR code de chaque section, puis touchez une crèche pour découvrir son histoire.')+'</p>';
     h+=temoignage();
     return h;
   }
 
   var filtre='';
   function liste(){
-    titre('Les crèches');
+    titre(tr('Les crèches'));
     var conts=[];
     creches.forEach(function(c){var k=continent(c);if(k&&conts.indexOf(k)<0)conts.push(k)});
     conts.sort();
-    var h='<h1 class="titre-section">Les crèches</h1><div class="sous-titre">'+creches.length+' fiches</div>';
-    h+='<div class="filtres"><button type="button" data-f=""'+(filtre?'':' class="actif"')+'>Toutes</button>';
-    conts.forEach(function(k){h+='<button type="button" data-f="'+esc(k)+'"'+(filtre===k?' class="actif"':'')+'>'+esc(k)+'</button>'});
+    var h='<h1 class="titre-section">'+tr('Les crèches')+'</h1><div class="sous-titre">'+tr('{0} fiches',creches.length)+'</div>';
+    h+='<div class="filtres"><button type="button" data-f=""'+(filtre?'':' class="actif"')+'>'+tr('Toutes')+'</button>';
+    conts.forEach(function(k){h+='<button type="button" data-f="'+esc(k)+'"'+(filtre===k?' class="actif"':'')+'>'+esc(tr(k))+'</button>'});
     h+='</div><div class="liste grille">';
     creches.forEach(function(c){ if(!filtre||continent(c)===filtre) h+=vignette(c) });
     h+='</div>';
-    if(!creches.length) h+=carte('<p>Les fiches des crèches n\'ont pas pu être chargées. Vérifiez votre connexion puis rechargez la page.</p>');
+    if(!creches.length) h+=carte('<p>'+tr('Les fiches des crèches n\'ont pas pu être chargées. Vérifiez votre connexion puis rechargez la page.')+'</p>');
     return h;
   }
 
@@ -207,14 +218,14 @@ function majEtoile(y, max) {
 
   /* ---------- carte de l'église : tout l'écran, sauf les onglets ---------- */
   function carteEglise(){
-    titre('Carte de l\'église');
+    titre(tr('Carte de l\'église'));
     var souris=matchMedia('(hover:hover)').matches;
     var h='<div class="carte-plein" id="cartePlein">';
-    h+='<div class="carte-tete"><h1>La carte de l\'église</h1><p class="carte-legende"><span class="pt ouverte"></span>en ligne<span class="pt bientot"></span>bientôt</p></div>';
+    h+='<div class="carte-tete"><h1>'+tr('La carte de l\'église')+'</h1></div>';
     h+='<div class="carte-zone" id="carteZone"><div class="carte-plan" id="carteEglise" aria-busy="true"></div>';
-    h+='<div class="carte-outils"><button type="button" class="cz" data-cz="in" aria-label="Agrandir le plan">+</button><button type="button" class="cz" data-cz="out" aria-label="Réduire le plan">−</button></div>';
-    h+='<button type="button" class="carte-tout" id="carteTout" hidden>Voir tout le plan</button></div>';
-    h+='<p class="carte-info" id="carteInfo" aria-live="polite">'+(souris?'Cliquez sur un numéro doré pour voir ses crèches.':'Touchez un numéro doré pour voir ses crèches. Le bouton + agrandit le plan.')+'</p>';
+    h+='<div class="carte-outils"><button type="button" class="cz" data-cz="in" aria-label="'+tr('Agrandir le plan')+'">+</button><button type="button" class="cz" data-cz="out" aria-label="'+tr('Réduire le plan')+'">−</button></div>';
+    h+='<button type="button" class="carte-tout" id="carteTout" hidden>'+tr('Voir tout le plan')+'</button></div>';
+    h+='<p class="carte-info" id="carteInfo" aria-live="polite">'+(souris?tr('Cliquez sur un numéro doré pour voir ses crèches.'):tr('Touchez un numéro doré pour voir ses crèches. Le bouton + agrandit le plan.'))+'</p>';
     return h+'</div>';
   }
   var svgCarte=null;
@@ -275,13 +286,17 @@ function majEtoile(y, max) {
       box.querySelectorAll('.zone.choisie').forEach(function(x){x.classList.remove('choisie')});
       a.classList.add('choisie');
       if(s){garderCarte(vue());location.hash='#'+id;return}
-      info.textContent='Section '+id.slice(2)+' : ses crèches arrivent bientôt sur le site.';
+      info.textContent=tr('Section {0} : ses crèches arrivent bientôt sur le site.',id.slice(2));
       clearTimeout(activer.t);
       activer.t=setTimeout(function(){if(document.body.contains(info)){info.textContent=aide;a.classList.remove('choisie')}},6000);
     }
     function poser(txt){
       if(!document.body.contains(box)) return;
       box.innerHTML=txt; box.removeAttribute('aria-busy'); svg=box.querySelector('svg');
+      if(!FR){ /* libellés écrits dans carte.svg (Chœur, Entrée…) */
+        [].forEach.call(svg.querySelectorAll('text:not(.num)'),function(e){e.textContent=tr(e.textContent)});
+        if(svg.getAttribute('aria-label')) svg.setAttribute('aria-label',tr(svg.getAttribute('aria-label')));
+      }
       /* recadre le plan sur l'église (moins de marges vides = numéros plus grands) */
       try{
         var bb=null;
@@ -300,7 +315,7 @@ function majEtoile(y, max) {
       box.querySelectorAll('.zone').forEach(function(a){
         var id=a.getAttribute('data-s'), s=sections.filter(function(x){return x.id===id})[0], num=id.slice(2);
         a.classList.add(s?'ouverte':'bientot');
-        var lib=s?('Section '+num+' – '+s.titre):('Section '+num+' – bientôt en ligne');
+        var lib=s?tr('Section {0} – {1}',num,s.titre):tr('Section {0} – bientôt en ligne',num);
         a.setAttribute('aria-label',lib); var t=a.querySelector('title'); if(t) t.textContent=lib;
       });
       taille(etat0);
@@ -350,7 +365,7 @@ function majEtoile(y, max) {
     tout.addEventListener('click',function(){z.s=1;pose(true)});
     addEventListener('resize',function rz(){if(!document.body.contains(box)){removeEventListener('resize',rz);return}taille(vue())});
     if(svgCarte) poser(svgCarte);
-    else fetch('/carte.svg',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){svgCarte=t;poser(t)}).catch(function(){box.innerHTML='<p class="aide">Le plan n\'a pas pu être chargé.</p>'});
+    else fetch('/carte.svg',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){svgCarte=t;poser(t)}).catch(function(){box.innerHTML='<p class="aide">'+tr('Le plan n\'a pas pu être chargé.')+'</p>'});
   }
 
   var secCour=null;
@@ -369,45 +384,46 @@ function majEtoile(y, max) {
   }
   function versetRecit(v){
     if(!v) return '';
-    if(!v.texte) return '<p class="a-lire">À lire dans la Bible : '+esc(v.ref)+'</p>';
-    return '<blockquote>«&nbsp;'+esc(v.texte)+'&nbsp;»<cite>'+esc(v.ref)+'</cite></blockquote>';
+    if(!v.texte) return '<p class="a-lire">'+tr('À lire dans la Bible : {0}',esc(v.ref))+'</p>';
+    return '<blockquote>'+citer(esc(v.texte))+'<cite>'+esc(v.ref)+'</cite></blockquote>';
   }
   function recit(s){
     var n=s.chapitres.length, souris=matchMedia('(hover:hover)').matches;
-    var h=retour('carte','Carte de l\'église');
-    h+='<h1 class="titre-section">'+esc(s.titre)+'</h1><div class="sous-titre">'+esc(s.sousTitre||'Section')+'</div>';
+    var h=retour('carte',tr('Carte de l\'église'));
+    h+='<h1 class="titre-section">'+esc(s.titre)+'</h1><div class="sous-titre">'+esc(s.sousTitre||tr('Section'))+'</div>';
     if(s.intro) h+='<p class="intro recit-intro">'+esc(s.intro)+'</p>';
-    h+='<div class="visionneuse" id="visio"><div class="plan" id="plan"><img src="/'+s.photo+'" alt="Vue d\'ensemble : '+esc(s.titre)+'">'+rondsRecit(s,true)+'</div></div>';
-    h+='<div class="zoom"><button type="button" class="voir-tout" data-z="reset">Voir toute la photo</button></div>';
-    h+='<p class="agrandir-p"><button type="button" class="bouton agrandir" id="agrandir">Agrandir la photo</button></p>';
-    var quoi=s.libre?'un numéro pour découvrir ce coin du décor':'un numéro pour lire cette étape de l\'histoire';
-    h+='<p class="aide">'+(s.libre?'':'Suivez les numéros dans l\'ordre. ')+(souris?'Cliquez sur '+quoi+'.':'Touchez la photo pour l\'agrandir, puis '+quoi+'.')+'</p>';
+    h+='<div class="visionneuse" id="visio"><div class="plan" id="plan"><img src="/'+s.photo+'" alt="'+tr('Vue d\'ensemble : {0}',esc(s.titre))+'">'+rondsRecit(s,true)+'</div></div>';
+    h+='<div class="zoom"><button type="button" class="voir-tout" data-z="reset">'+tr('Voir toute la photo')+'</button></div>';
+    h+='<p class="agrandir-p"><button type="button" class="bouton agrandir" id="agrandir">'+tr('Agrandir la photo')+'</button></p>';
+    h+='<p class="aide">'+(s.libre
+      ?(souris?tr('Cliquez sur un numéro pour découvrir ce coin du décor.'):tr('Touchez la photo pour l\'agrandir, puis un numéro pour découvrir ce coin du décor.'))
+      :(souris?tr('Suivez les numéros dans l\'ordre. Cliquez sur un numéro pour lire cette étape de l\'histoire.'):tr('Suivez les numéros dans l\'ordre. Touchez la photo pour l\'agrandir, puis un numéro pour lire cette étape de l\'histoire.')))+'</p>';
     h+='<ol class="recit">';
     s.chapitres.forEach(function(c,i){
       if(c.partie) h+='<li class="partie" aria-hidden="false"><span>'+esc(c.partie)+'</span></li>';
       h+='<li class="carte chapitre" id="chap-'+(i+1)+'" tabindex="-1">';
       if(c.photo) h+='<img class="photo" src="/'+c.photo+'" alt="'+esc(c.alt||c.titre)+'" width="1000" height="1000" loading="lazy" decoding="async">';
-      h+='<div class="contenu"><div class="etape"><i>'+(i+1)+'</i><span>'+(s.libre?'À découvrir':'Étape '+(i+1)+' sur '+n)+'</span></div><h2>'+esc(c.titre)+'</h2>';
+      h+='<div class="contenu"><div class="etape"><i>'+(i+1)+'</i><span>'+(s.libre?tr('À découvrir'):tr('Étape {0} sur {1}',i+1,n))+'</span></div><h2>'+esc(c.titre)+'</h2>';
       (c.texte||[]).forEach(function(p){h+='<p>'+esc(p)+'</p>'});
-      if(c.saviez) h+='<div class="encart"><h2>✦ Le saviez-vous&nbsp;?</h2><p>'+esc(c.saviez)+'</p></div>';
-      if(c.regard) h+='<div class="encart"><h2>✦ Regardez bien</h2><p>'+esc(c.regard)+'</p></div>';
+      if(c.saviez) h+='<div class="encart"><h2>✦ '+tr('Le saviez-vous&nbsp;?')+'</h2><p>'+esc(c.saviez)+'</p></div>';
+      if(c.regard) h+='<div class="encart"><h2>✦ '+tr('Regardez bien')+'</h2><p>'+esc(c.regard)+'</p></div>';
       h+=versetRecit(c.verset)+'</div></li>';
     });
     h+='</ol>';
     if(s.jeu){
-      h+='<div class="carte jeu"><div class="contenu"><h2>'+esc(s.jeu.titre)+'</h2><p>'+esc(s.jeu.texte)+'</p><details><summary class="bouton">'+esc(s.jeu.bouton||'Voir les réponses')+'</summary><div class="bonus-grille">';
+      h+='<div class="carte jeu"><div class="contenu"><h2>'+esc(s.jeu.titre)+'</h2><p>'+esc(s.jeu.texte)+'</p><details><summary class="bouton">'+esc(s.jeu.bouton||tr('Voir les réponses'))+'</summary><div class="bonus-grille">';
       s.jeu.reponses.forEach(function(r){h+='<div class="bonus-carte"><img src="/'+r.photo+'" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div><b>'+esc(r.titre)+'</b><p>'+esc(r.texte)+'</p></div></div>'});
       h+='</div></details></div></div>';
     }
     if(s.bonus&&s.bonus.length){
-      h+='<div class="sous-titre bonus-titre">'+esc(s.bonusTitre||'Et aussi dans le décor')+'</div>';
+      h+='<div class="sous-titre bonus-titre">'+esc(s.bonusTitre||tr('Et aussi dans le décor'))+'</div>';
       if(s.bonusIntro) h+='<p class="intro recit-intro">'+esc(s.bonusIntro)+'</p>';
       h+='<div class="bonus-grille large">';
       s.bonus.forEach(function(c,i){h+='<div class="bonus-carte chapitre" id="chap-b'+(i+1)+'" tabindex="-1"><img src="/'+c.photo+'" alt="'+esc(c.alt||'')+'" width="1000" height="1000" loading="lazy" decoding="async"><div><b>'+esc(c.titre)+'</b><p>'+esc(c.texte)+'</p></div></div>'});
       h+='</div>';
     }
     if(s.fin) h+='<p class="intro recit-fin">'+esc(s.fin)+'</p>';
-    return h+'<p style="text-align:center"><a class="bouton" href="#carte">Continuer la visite</a></p>';
+    return h+'<p style="text-align:center"><a class="bouton" href="#carte">'+tr('Continuer la visite')+'</a></p>';
   }
   /* un numéro de la photo mène à son étape, plus bas dans la page */
   document.addEventListener('click',function(e){
@@ -425,9 +441,9 @@ function majEtoile(y, max) {
     titre(s.titre);
     if(s.type==='recit') return recit(s);
     titre(s.titre);
-    var h=retour('carte','Carte de l\'église');
-    h+='<h1 class="titre-section">'+esc(s.titre)+'</h1><div class="sous-titre">'+esc(s.sousTitre||'Section')+'</div>';
-    h+='<div class="visionneuse" id="visio"><div class="plan" id="plan"><img src="/'+s.photo+'" alt="Vue d\'ensemble de la section '+esc(s.titre)+'">';
+    var h=retour('carte',tr('Carte de l\'église'));
+    h+='<h1 class="titre-section">'+esc(s.titre)+'</h1><div class="sous-titre">'+esc(s.sousTitre||tr('Section'))+'</div>';
+    h+='<div class="visionneuse" id="visio"><div class="plan" id="plan"><img src="/'+s.photo+'" alt="'+tr('Vue d\'ensemble de la section {0}',esc(s.titre))+'">';
     var l='';
     s.points.forEach(function(p,i){
       var c=trouve(p.id), n=(c&&c.numero)?c.numero:(i+1);
@@ -435,107 +451,110 @@ function majEtoile(y, max) {
         h+='<a class="rond'+(c.type==='ambiance'?' ambiance':'')+'" href="#'+c.id+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+n+' – '+esc(c.titre)+'">'+n+'<span class="bulle" aria-hidden="true">'+esc(c.titre)+'<small>'+esc(String(c.pays).split(' · ')[0])+'</small></span></a>';
         l+=vignette(c,n);
       } else {
-        h+='<span class="rond attente" style="left:'+p.x+'%;top:'+p.y+'%" title="Fiche en préparation" role="img" aria-label="'+n+' – fiche en préparation">'+n+'</span>';
+        h+='<span class="rond attente" style="left:'+p.x+'%;top:'+p.y+'%" title="'+tr('Fiche en préparation')+'" role="img" aria-label="'+tr('{0} – fiche en préparation',n)+'">'+n+'</span>';
       }
     });
-    h+='</div></div><div class="zoom"><button type="button" class="voir-tout" data-z="reset">Voir toute la photo</button></div>';
-    h+='<p class="agrandir-p"><button type="button" class="bouton agrandir" id="agrandir">Agrandir la photo</button></p>';
-    h+='<p class="aide">'+(!s.points.length?'Touchez la photo pour l\'agrandir.':matchMedia('(hover:hover)').matches?'Cliquez sur un point pour ouvrir la fiche. Molette pour zoomer, puis faites glisser.':'Touchez la photo pour l\'agrandir, puis touchez un numéro pour ouvrir la fiche.')+'</p>';
+    h+='</div></div><div class="zoom"><button type="button" class="voir-tout" data-z="reset">'+tr('Voir toute la photo')+'</button></div>';
+    h+='<p class="agrandir-p"><button type="button" class="bouton agrandir" id="agrandir">'+tr('Agrandir la photo')+'</button></p>';
+    h+='<p class="aide">'+(!s.points.length?tr('Touchez la photo pour l\'agrandir.'):matchMedia('(hover:hover)').matches?tr('Cliquez sur un point pour ouvrir la fiche. Molette pour zoomer, puis faites glisser.'):tr('Touchez la photo pour l\'agrandir, puis touchez un numéro pour ouvrir la fiche.'))+'</p>';
     if(s.texte) h+=carte(s.texte.map(function(p){return '<p>'+esc(p)+'</p>'}).join(''));
     return h+'<div class="liste grille">'+l+'</div>';
   }
 
   function fiche(c){
     var estAmb=c.type==='ambiance';
-    titre(c.titre, c.numero?((estAmb?'Mise en ambiance n° ':'Crèche n° ')+c.numero):'');
+    titre(c.titre, c.numero?(estAmb?tr('Mise en ambiance n° {0}',c.numero):tr('Crèche n° {0}',c.numero)):'');
     var sp=sectionDe(c.id), h;
-    if(sp&&precedent===sp.id) h=retour(sp.id,'Retour à la section');
-    else h=retour('creches','Toutes les crèches');
+    if(sp&&precedent===sp.id) h=retour(sp.id,tr('Retour à la section'));
+    else h=retour('creches',tr('Toutes les crèches'));
     h+='<article class="carte"><img class="photo" src="/'+c.photo+'" alt="'+esc(c.alt)+'" width="1200" height="1260"><div class="contenu">';
-    h+=(estAmb?'<div class="badge-amb">Mise en ambiance</div>':'')+'<h1>'+esc(c.titre)+'</h1><div class="pays">'+esc(c.pays)+'</div>'+(estAmb?'<p class="note-amb">Ce décor n\'est pas une crèche : il n\'y a pas d\'Enfant Jésus. Il fait partie de l\'exposition pour l\'atmosphère de Noël qu\'il raconte.</p>':'')+SEP+'<dl class="infos">';
-    c.infos.forEach(function(i){h+='<div><dt>'+esc(i[0])+'</dt><dd>'+esc(i[1])+'</dd></div>'});
+    h+=(estAmb?'<div class="badge-amb">'+tr('Mise en ambiance')+'</div>':'')+'<h1>'+esc(c.titre)+'</h1><div class="pays">'+esc(c.pays)+'</div>'+(estAmb?'<p class="note-amb">'+tr('Ce décor n\'est pas une crèche : il n\'y a pas d\'Enfant Jésus. Il fait partie de l\'exposition pour l\'atmosphère de Noël qu\'il raconte.')+'</p>':'')+SEP+'<dl class="infos">';
+    c.infos.forEach(function(i){h+='<div><dt>'+esc(tr(i[0]))+'</dt><dd>'+esc(i[1])+'</dd></div>'});
     h+='</dl>'+SEP;
     c.sections.forEach(function(s,n){
       h+='<section'+(n?' style="margin-top:20px"':'')+'><h2>'+esc(s.titre)+'</h2>';
       s.texte.forEach(function(p){h+='<p>'+esc(p)+'</p>'});
       h+='</section>';
     });
-    h+='<div class="encart"><h2>✦ Le saviez-vous&nbsp;?</h2><p>'+esc(c.saviez)+'</p></div>';
-    if(c.verset) h+='<blockquote>«&nbsp;'+esc(c.verset.texte)+'&nbsp;»<cite>'+esc(c.verset.ref)+'</cite></blockquote>';
+    h+='<div class="encart"><h2>✦ '+tr('Le saviez-vous&nbsp;?')+'</h2><p>'+esc(c.saviez)+'</p></div>';
+    if(c.verset) h+='<blockquote>'+citer(esc(c.verset.texte))+'<cite>'+esc(c.verset.ref)+'</cite></blockquote>';
     var s=sectionDe(c.id);
-    if(s) h+='<a class="lien-section" href="#'+s.id+'">Voir dans sa section · '+esc(s.titre)+'</a>';
-    h+='<p class="lien-info">Vous en savez plus sur '+(estAmb?'ce décor':'cette crèche')+'&nbsp;? <a href="#contact">Écrivez-nous</a></p>';
+    if(s) h+='<a class="lien-section" href="#'+s.id+'">'+tr('Voir dans sa section · {0}',esc(s.titre))+'</a>';
+    h+='<p class="lien-info">'+(estAmb?tr('Vous en savez plus sur ce décor&nbsp;? <a href="#contact">Écrivez-nous</a>'):tr('Vous en savez plus sur cette crèche&nbsp;? <a href="#contact">Écrivez-nous</a>'))+'</p>';
     return h+'</div></article>';
   }
 
   function don(){
-    titre('Faire un don');
+    titre(tr('Faire un don'));
     var d=site.don||{};
-    var h='<h1>Soutenir l\'église Saint-Étienne</h1>';
-    h+='<p>L\'exposition est libre d\'accès. Si elle vous a touché, vous pouvez soutenir l\'église Saint-Étienne d\'Ohain par un don, petit ou grand. Merci&nbsp;!</p>';
+    var h='<h1>'+tr('Soutenir l\'église Saint-Étienne')+'</h1>';
+    h+='<p>'+tr('L\'exposition est libre d\'accès. Si elle vous a touché, vous pouvez soutenir l\'église Saint-Étienne d\'Ohain par un don, petit ou grand. Merci&nbsp;!')+'</p>';
     if(d.payconiq){
-      h+='<div class="payconiq"><h2>Avec Payconiq</h2>';
-      h+='<a class="bouton" href="'+esc(d.payconiq)+'" rel="noopener">Ouvrir Payconiq</a>';
-      h+='<p class="note sur-mobile">Le bouton ouvre l\'application Payconiq ou celle de votre banque&nbsp;: choisissez le montant, c\'est tout.</p>';
-      h+='<img class="qr-payconiq" src="payconiq-qr.svg" width="200" height="200" alt="QR code Payconiq de l\'église Saint-Étienne d\'Ohain">';
-      h+='<p class="note sur-ordi">Scannez ce code avec l\'application Payconiq ou celle de votre banque. Le même code est affiché dans l\'église.</p></div>';
+      h+='<div class="payconiq"><h2>'+tr('Avec Payconiq')+'</h2>';
+      h+='<a class="bouton" href="'+esc(d.payconiq)+'" rel="noopener">'+tr('Ouvrir Payconiq')+'</a>';
+      h+='<p class="note sur-mobile">'+tr('Le bouton ouvre l\'application Payconiq ou celle de votre banque&nbsp;: choisissez le montant, c\'est tout.')+'</p>';
+      h+='<img class="qr-payconiq" src="payconiq-qr.svg" width="200" height="200" alt="'+tr('QR code Payconiq de l\'église Saint-Étienne d\'Ohain')+'">';
+      h+='<p class="note sur-ordi">'+tr('Scannez ce code avec l\'application Payconiq ou celle de votre banque. Le même code est affiché dans l\'église.')+'</p></div>';
     }
     if(d.iban){
-      if(d.payconiq) h+='<h2>Par virement</h2>';
+      if(d.payconiq) h+='<h2>'+tr('Par virement')+'</h2>';
       h+='<dl class="encadre-don">';
-      if(d.titulaire) h+='<dt>Bénéficiaire</dt><dd>'+esc(d.titulaire)+'</dd>';
+      if(d.titulaire) h+='<dt>'+tr('Bénéficiaire')+'</dt><dd>'+esc(d.titulaire)+'</dd>';
       h+='<dt>IBAN</dt><dd id="iban">'+esc(d.iban)+'</dd>';
       if(d.bic) h+='<dt>BIC</dt><dd>'+esc(d.bic)+'</dd>';
-      if(d.communication) h+='<dt>Communication</dt><dd>'+esc(d.communication)+'</dd>';
-      h+='</dl><button type="button" class="bouton" id="copier">Copier l\'IBAN</button>';
-      h+='<p class="note">Sur place, un QR code de virement est affiché à l\'entrée de l\'église : scannez-le avec l\'application de votre banque.</p>';
+      if(d.communication) h+='<dt>'+tr('Communication')+'</dt><dd>'+esc(d.communication)+'</dd>';
+      h+='</dl><button type="button" class="bouton" id="copier">'+tr('Copier l\'IBAN')+'</button>';
+      h+='<p class="note">'+tr('Sur place, un QR code de virement est affiché à l\'entrée de l\'église : scannez-le avec l\'application de votre banque.')+'</p>';
     } else if(!d.payconiq){
-      h+='<p class="note">Les coordonnées bancaires seront publiées très prochainement.</p>';
+      h+='<p class="note">'+tr('Les coordonnées bancaires seront publiées très prochainement.')+'</p>';
     }
     return carte(h);
   }
 
   function contact(){
-    titre('Contact');
-    var h='<h1>Nous écrire</h1>';
-    h+='<p>Une question sur l\'exposition, une crèche que vous aimeriez prêter ou donner, une erreur à signaler sur une fiche&nbsp;? L\'équipe bénévole vous répondra avec plaisir.</p>';
-    if(site.formulaire) h+='<p><a class="bouton" href="'+esc(site.formulaire)+'" target="_blank" rel="noopener">Ouvrir le formulaire</a></p>';
-    if(site.email) h+='<p>Par e-mail&nbsp;: <a href="mailto:'+esc(site.email)+'">'+esc(site.email)+'</a></p>';
-    h+='<p class="note">Vos coordonnées servent uniquement à vous répondre. Voir les <a href="#mentions-legales">mentions légales</a>.</p>';
+    titre(tr('Contact'));
+    var h='<h1>'+tr('Nous écrire')+'</h1>';
+    h+='<p>'+tr('Une question sur l\'exposition, une crèche que vous aimeriez prêter ou donner, une erreur à signaler sur une fiche&nbsp;? L\'équipe bénévole vous répondra avec plaisir.')+'</p>';
+    if(site.formulaire) h+='<p><a class="bouton" href="'+esc(site.formulaire)+'" target="_blank" rel="noopener">'+tr('Ouvrir le formulaire')+'</a></p>';
+    if(site.email) h+='<p>'+tr('Par e-mail&nbsp;: {0}','<a href="mailto:'+esc(site.email)+'">'+esc(site.email)+'</a>')+'</p>';
+    h+='<p class="note">'+tr('Vos coordonnées servent uniquement à vous répondre. Voir les <a href="#mentions-legales">mentions légales</a>.')+'</p>';
     return carte(h);
   }
 
   function aPropos(){
-    titre('À propos');
-    var h='<h1>À propos de l\'exposition</h1>';
-    h+='<p>Chaque année à Noël, l\'église Saint-Étienne d\'Ohain accueille une collection de plus de trois cents crèches venues du monde entier. Sculptées, modelées, tissées ou peintes, elles montrent comment chaque peuple a accueilli la naissance du Christ dans son propre paysage.</p>';
-    h+='<h2>Les fiches</h2><p>Chaque fiche présente l\'origine probable de la crèche, sa technique et une anecdote. Les textes ont été rédigés par l\'équipe avec l\'aide d\'un outil d\'intelligence artificielle, puis relus. L\'origine de certaines crèches reste une estimation : si vous en savez plus, <a href="#contact">écrivez-nous</a>.</p>';
-    h+='<h2>Qui sommes-nous&nbsp;?</h2><p>Ce site est réalisé et géré bénévolement par un collectif de paroissiens. Ce n\'est pas une publication officielle de la fabrique d\'église.</p>';
+    titre(tr('À propos'));
+    var h='<h1>'+tr('À propos de l\'exposition')+'</h1>';
+    h+='<p>'+tr('Chaque année à Noël, l\'église Saint-Étienne d\'Ohain accueille une collection de plus de trois cents crèches venues du monde entier. Sculptées, modelées, tissées ou peintes, elles montrent comment chaque peuple a accueilli la naissance du Christ dans son propre paysage.')+'</p>';
+    h+='<h2>'+tr('Les fiches')+'</h2><p>'+tr('Chaque fiche présente l\'origine probable de la crèche, sa technique et une anecdote. Les textes ont été rédigés par l\'équipe avec l\'aide d\'un outil d\'intelligence artificielle, puis relus. L\'origine de certaines crèches reste une estimation : si vous en savez plus, <a href="#contact">écrivez-nous</a>.')+'</p>';
+    h+='<h2>'+tr('Qui sommes-nous&nbsp;?')+'</h2><p>'+tr('Ce site est réalisé et géré bénévolement par un collectif de paroissiens. Ce n\'est pas une publication officielle de la fabrique d\'église.')+'</p>';
     return carte(h);
   }
 
   function mentions(){
-    titre('Mentions légales');
-    var h='<h1>Mentions légales</h1>';
-    h+='<h2>Éditeur</h2><p>Site réalisé et géré bénévolement par un collectif de paroissiens de l\'église Saint-Étienne d\'Ohain'+(site.responsable?'. Responsable de la publication&nbsp;: '+esc(site.responsable):'')+'.<br>Contact&nbsp;: <a href="mailto:'+esc(site.email)+'">'+esc(site.email)+'</a></p>';
-    h+='<h2>Hébergement</h2><p>GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>Nom de domaine enregistré auprès d\'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>';
-    h+='<h2>Contenus</h2><p>Les textes ont été rédigés par l\'équipe avec l\'aide d\'un outil d\'intelligence artificielle et relus. L\'identification des crèches est donnée à titre indicatif ; toute correction est la bienvenue. Les photos ont été prises par l\'équipe, tous droits réservés. Les citations bibliques sont de courts extraits.</p>';
-    h+='<h2>Vie privée</h2><p>Ce site ne dépose aucun cookie et n\'enregistre rien sur votre appareil ; ses polices de caractères sont hébergées sur le site lui-même. L\'hébergeur conserve des journaux techniques (dont l\'adresse IP des visiteurs) pour assurer la sécurité du service.</p>';
-    h+='<h2>Mesure d\'audience</h2><p>Pour savoir quelles crèches intéressent les visiteurs, nous comptons de façon anonyme les pages ouvertes et le temps passé sur chacune, ainsi que la provenance de la visite (QR code ou site d\'origine), le type d\'appareil, la langue du navigateur et son fuseau horaire (pour connaître le pays). Aucun cookie n\'est utilisé, votre adresse IP n\'est pas enregistrée dans ces statistiques et rien ne permet de vous reconnaître d\'une visite à l\'autre. Ces chiffres sont enregistrés chez Supabase (serveurs dans l\'Union européenne) et consultés uniquement par les bénévoles de l\'équipe. Le détail est effacé dans les deux semaines qui suivent la fin de l\'exposition ; seuls des totaux par jour sont conservés. Si votre navigateur demande à ne pas être suivi («&nbsp;Do Not Track&nbsp;» ou «&nbsp;Global Privacy Control&nbsp;»), votre visite n\'est pas comptée.</p>';
-    h+='<h2>La crèche de tous</h2><p>Les personnages (dessin et nom choisis) et les étoiles (intention et signature) que vous ajoutez sont publiés sur ce site&nbsp;: n\'y mettez ni nom de famille, ni adresse, ni numéro de téléphone. Ils sont enregistrés chez Supabase (serveurs dans l\'Union européenne) sans aucune donnée permettant de vous identifier, relus par les bénévoles, et effacés au plus tard trois mois après l\'exposition. Pour faire retirer un personnage ou une étoile, <a href="#contact">écrivez-nous</a>.</p>';
-    h+='<p>Si vous nous écrivez, vos nom, adresse e-mail et message servent uniquement à vous répondre. Ils sont lus par les bénévoles de l\'équipe, conservés dans un compte Google de l\'exposition, et supprimés sur simple demande ou au plus tard un an après l\'exposition. Vous pouvez demander l\'accès à vos données, leur correction ou leur suppression à l\'adresse ci-dessus.</p>';
+    titre(tr('Mentions légales'));
+    var h='<h1>'+tr('Mentions légales')+'</h1>';
+    h+='<h2>'+tr('Éditeur')+'</h2><p>'+(site.responsable
+      ?tr('Site réalisé et géré bénévolement par un collectif de paroissiens de l\'église Saint-Étienne d\'Ohain. Responsable de la publication&nbsp;: {0}.',esc(site.responsable))
+      :tr('Site réalisé et géré bénévolement par un collectif de paroissiens de l\'église Saint-Étienne d\'Ohain.'))
+      +'<br>'+tr('Contact&nbsp;: {0}','<a href="mailto:'+esc(site.email)+'">'+esc(site.email)+'</a>')+'</p>';
+    h+='<h2>'+tr('Hébergement')+'</h2><p>'+tr('GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>Nom de domaine enregistré auprès d\'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.')+'</p>';
+    h+='<h2>'+tr('Contenus')+'</h2><p>'+tr('Les textes ont été rédigés par l\'équipe avec l\'aide d\'un outil d\'intelligence artificielle et relus. L\'identification des crèches est donnée à titre indicatif ; toute correction est la bienvenue. Les photos ont été prises par l\'équipe, tous droits réservés. Les citations bibliques sont de courts extraits.')+''+(FR?'':' '+tr('Dans cette version, les versets bibliques ont été traduits par l\'équipe à partir du texte français.'))+'</p>';
+    h+='<h2>'+tr('Vie privée')+'</h2><p>'+tr('Ce site ne dépose aucun cookie et n\'enregistre rien sur votre appareil ; ses polices de caractères sont hébergées sur le site lui-même. L\'hébergeur conserve des journaux techniques (dont l\'adresse IP des visiteurs) pour assurer la sécurité du service.')+'</p>';
+    h+='<h2>'+tr('Mesure d\'audience')+'</h2><p>'+tr('Pour savoir quelles crèches intéressent les visiteurs, nous comptons de façon anonyme les pages ouvertes et le temps passé sur chacune, ainsi que la provenance de la visite (QR code ou site d\'origine), le type d\'appareil, la langue du navigateur et son fuseau horaire (pour connaître le pays). Aucun cookie n\'est utilisé, votre adresse IP n\'est pas enregistrée dans ces statistiques et rien ne permet de vous reconnaître d\'une visite à l\'autre. Ces chiffres sont enregistrés chez Supabase (serveurs dans l\'Union européenne) et consultés uniquement par les bénévoles de l\'équipe. Le détail est effacé dans les deux semaines qui suivent la fin de l\'exposition ; seuls des totaux par jour sont conservés. Si votre navigateur demande à ne pas être suivi («&nbsp;Do Not Track&nbsp;» ou «&nbsp;Global Privacy Control&nbsp;»), votre visite n\'est pas comptée.')+'</p>';
+    h+='<h2>'+tr('La crèche de tous')+'</h2><p>'+tr('Les personnages (dessin et nom choisis) et les étoiles (intention et signature) que vous ajoutez sont publiés sur ce site&nbsp;: n\'y mettez ni nom de famille, ni adresse, ni numéro de téléphone. Ils sont enregistrés chez Supabase (serveurs dans l\'Union européenne) sans aucune donnée permettant de vous identifier, relus par les bénévoles, et effacés au plus tard trois mois après l\'exposition. Pour faire retirer un personnage ou une étoile, <a href="#contact">écrivez-nous</a>.')+'</p>';
+    h+='<p>'+tr('Si vous nous écrivez, vos nom, adresse e-mail et message servent uniquement à vous répondre. Ils sont lus par les bénévoles de l\'équipe, conservés dans un compte Google de l\'exposition, et supprimés sur simple demande ou au plus tard un an après l\'exposition. Vous pouvez demander l\'accès à vos données, leur correction ou leur suppression à l\'adresse ci-dessus.')+'</p>';
     return carte(h);
   }
 
   function introuvable(id){
     if(/^s-/i.test(id)){
-      titre('Section en préparation');
-      return retour('carte','Carte de l\'église')+carte('<h1>Section en préparation</h1><p>Les crèches de cette section ('+esc(id.toUpperCase())+') seront bientôt en ligne. Revenez dans quelques jours&nbsp;!</p><p><a class="bouton" href="#carte">Voir la carte de l\'église</a></p>');
+      titre(tr('Section en préparation'));
+      return retour('carte',tr('Carte de l\'église'))+carte('<h1>'+tr('Section en préparation')+'</h1><p>'+tr('Les crèches de cette section ({0}) seront bientôt en ligne. Revenez dans quelques jours&nbsp;!',esc(id.toUpperCase()))+'</p><p><a class="bouton" href="#carte">'+tr('Voir la carte de l\'église')+'</a></p>');
     }
     var estFiche=/^C-/i.test(id);
-    titre(estFiche?'Fiche en préparation':'Page introuvable');
-    var h=retour('creches','Toutes les crèches');
-    return h+carte('<h1>'+(estFiche?'Fiche en préparation':'Page introuvable')+'</h1><p>'+(estFiche?'La fiche de cette crèche ('+esc(id)+') n\'est pas encore publiée. Revenez bientôt&nbsp;!':'Cette page n\'existe pas ou plus.')+'</p><p><a class="bouton" href="#creches">Voir toutes les crèches</a></p>');
+    titre(estFiche?tr('Fiche en préparation'):tr('Page introuvable'));
+    var h=retour('creches',tr('Toutes les crèches'));
+    return h+carte('<h1>'+(estFiche?tr('Fiche en préparation'):tr('Page introuvable'))+'</h1><p>'+(estFiche?tr('La fiche de cette crèche ({0}) n\'est pas encore publiée. Revenez bientôt&nbsp;!',esc(id)):tr('Cette page n\'existe pas ou plus.'))+'</p><p><a class="bouton" href="#creches">'+tr('Voir toutes les crèches')+'</a></p>');
   }
 
   /* ---------- visionneuse de section : zoom au pincement, glisser, double-clic ---------- */
@@ -556,17 +575,17 @@ function majEtoile(y, max) {
   }
   function ouvrirPlein(fx,etat){
     var s=secCour; if(!s) return; fermerPlein();
-    var h='<div class="plein-tete"><span>'+esc(s.titre)+'</span><button type="button" class="plein-fermer" id="pleinFermer">Fermer <span aria-hidden="true">✕</span></button></div>';
-    h+='<div class="plein-defile" id="pleinDefile"><div class="plein-plan"><img src="/'+s.photo+'" alt="Vue d\'ensemble de la section '+esc(s.titre)+'">';
+    var h='<div class="plein-tete"><span>'+esc(s.titre)+'</span><button type="button" class="plein-fermer" id="pleinFermer">'+tr('Fermer')+' <span aria-hidden="true">✕</span></button></div>';
+    h+='<div class="plein-defile" id="pleinDefile"><div class="plein-plan"><img src="/'+s.photo+'" alt="'+tr('Vue d\'ensemble de la section {0}',esc(s.titre))+'">';
     if(s.type==='recit') h+=rondsRecit(s,false);
     (s.type==='recit'?[]:s.points).forEach(function(p,i){
       var c=trouve(p.id), n=(c&&c.numero)?c.numero:(i+1);
       if(c) h+='<a class="rond'+(c.type==='ambiance'?' ambiance':'')+'" href="#'+c.id+'" style="left:'+p.x+'%;top:'+p.y+'%" aria-label="'+n+' – '+esc(c.titre)+'">'+n+'</a>';
-      else h+='<span class="rond attente" style="left:'+p.x+'%;top:'+p.y+'%" role="img" aria-label="'+n+' – fiche en préparation">'+n+'</span>';
+      else h+='<span class="rond attente" style="left:'+p.x+'%;top:'+p.y+'%" role="img" aria-label="'+tr('{0} – fiche en préparation',n)+'">'+n+'</span>';
     });
-    h+='</div><div class="carte-outils plein-outils"><button type="button" class="cz" data-pz="in" aria-label="Agrandir la photo">+</button><button type="button" class="cz" data-pz="out" aria-label="Réduire la photo">−</button></div></div>';
-    h+='<button type="button" class="plein-fermer-flottant" id="pleinFermer2" aria-label="Fermer la photo">✕</button><p class="plein-aide">Touchez + pour agrandir · faites glisser la photo · touchez un numéro</p>';
-    var o=document.createElement('div'); o.id='plein'; o.className='plein'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Photo de la section en grand');
+    h+='</div><div class="carte-outils plein-outils"><button type="button" class="cz" data-pz="in" aria-label="'+tr('Agrandir la photo')+'">+</button><button type="button" class="cz" data-pz="out" aria-label="'+tr('Réduire la photo')+'">−</button></div></div>';
+    h+='<button type="button" class="plein-fermer-flottant" id="pleinFermer2" aria-label="'+tr('Fermer la photo')+'">✕</button><p class="plein-aide">'+tr('Touchez + pour agrandir · faites glisser la photo · touchez un numéro')+'</p>';
+    var o=document.createElement('div'); o.id='plein'; o.className='plein'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label',tr('Photo de la section en grand'));
     o.innerHTML=h; typo(o); document.body.appendChild(o); document.documentElement.classList.add('plein-ouvert');
     verrouZoom('plein',true);
     var d=document.getElementById('pleinDefile'), im=o.querySelector('img'), pl=o.querySelector('.plein-plan');
@@ -775,7 +794,7 @@ function majEtoile(y, max) {
     var cp=document.getElementById('copier');
     if(cp) cp.addEventListener('click',function(){
       var t=document.getElementById('iban').textContent;
-      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){cp.textContent='IBAN copié'},function(){cp.textContent='Sélectionnez l\'IBAN pour le copier'});
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){cp.textContent=tr('IBAN copié')},function(){cp.textContent=tr('Sélectionnez l\'IBAN pour le copier')});
     });
   }
 
@@ -809,7 +828,7 @@ function majEtoile(y, max) {
     if(remonter!==false){precedent=courant;courant=id}
     vue.innerHTML=c?fiche(c):(s?section(s):(tous?window.TOUS.page(id):(pages[id]?pages[id]():(/^(C-|s-)/i.test(id)?introuvable(id):accueil()))));
     typo(vue);
-    if(tous) titre(base==='creer'?'Crée ton personnage':(base==='etoile'?'Allume une étoile':'La crèche de tous'));
+    if(tous) titre(base==='creer'?tr('Crée ton personnage'):(base==='etoile'?tr('Allume une étoile'):tr('La crèche de tous')));
     /* onglet actif : la fiche appartient aux « crèches », une section à la « carte », la création à « la crèche de tous » */
     var rub=c?'creches':((s||/^s-/i.test(id))?'carte':(tous?'creche-de-tous':id));
     document.querySelectorAll('#menu a').forEach(function(a){
@@ -840,8 +859,60 @@ function majEtoile(y, max) {
   addEventListener('scroll',function(){clearTimeout(memo);memo=setTimeout(memoriser,200)},{passive:true});
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href^="#"],a[href^="/#"]'))memoriser()},true);
   function json(u,def){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():def}).catch(function(){return def})}
-  Promise.all([json('/creches.json',[]),json('/sections.json',[]),json('/site.json',{})]).then(function(d){
-    creches=d[0];sections=d[1];site=d[2];typo(document.body);rendre();
+
+  /* ---------- traductions (néerlandais, anglais) : fusionnées dans les données avant le premier rendu ---------- */
+  function objet(o){return !!o&&typeof o==='object'&&!Array.isArray(o)}
+  function chaine(x){return typeof x==='string'}
+  /* creches.<langue>.json : { "C-001": { titre, alt, infos:[4 valeurs], sections:[{titre,texte:[]}], saviez, verset:{texte,ref} } }
+     une fiche absente reste en français ; son pays et ses étiquettes sont traduits par le dictionnaire */
+  function fusionFiches(T){
+    T=objet(T)?T:{};
+    creches.forEach(function(c){
+      c.paysFr=c.pays; c.pays=trPays(c.pays);
+      var t=T[c.id]; if(!objet(t)) return;
+      ['titre','alt','saviez'].forEach(function(k){if(chaine(t[k])&&t[k]) c[k]=t[k]});
+      if(Array.isArray(t.infos)&&Array.isArray(c.infos)) c.infos=c.infos.map(function(i,n){return [i[0],chaine(t.infos[n])&&t.infos[n]?t.infos[n]:i[1]]}); /* l'étiquette reste française : traduite à l'affichage */
+      if(Array.isArray(t.sections)&&Array.isArray(c.sections)) c.sections=c.sections.map(function(s,n){
+        var u=t.sections[n]; if(!objet(u)) return s;
+        return {titre:chaine(u.titre)&&u.titre?u.titre:s.titre,texte:Array.isArray(u.texte)&&u.texte.length&&u.texte.every(chaine)?u.texte:s.texte};
+      });
+      if(objet(t.verset)&&objet(c.verset)) c.verset={texte:chaine(t.verset.texte)&&t.verset.texte?t.verset.texte:c.verset.texte,ref:chaine(t.verset.ref)&&t.verset.ref?t.verset.ref:c.verset.ref};
+    });
+  }
+  /* sections.<langue>.json : { "s-02": { … } }, même forme que la section française, textes seulement.
+     Fusion en profondeur ; les champs techniques (id, photo, points, x, y…) ne sont jamais touchés. */
+  var FIGES={id:1,type:1,libre:1,photo:1,photoHD:1,points:1,x:1,y:1,numero:1};
+  function fusion(a,b){
+    Object.keys(b).forEach(function(k){
+      if(FIGES[k]) return;
+      var v=b[k], o=a[k];
+      if(chaine(v)){ if(v&&(o==null||chaine(o))) a[k]=v; }
+      else if(Array.isArray(v)){
+        if(v.length&&v.every(chaine)){ if(o==null||(Array.isArray(o)&&o.every(chaine))) a[k]=v; }   /* paragraphes : remplacés */
+        else if(Array.isArray(o)) v.forEach(function(x,i){ if(objet(x)&&objet(o[i])) fusion(o[i],x) }); /* chapitres, bonus, réponses : par indice */
+      }
+      else if(objet(v)){ if(o==null) o=a[k]={}; if(objet(o)) fusion(o,v); }
+    });
+  }
+  function fusionSections(T){
+    if(!objet(T)) return;
+    sections.forEach(function(s){ if(objet(T[s.id])) fusion(s,T[s.id]) });
+  }
+  /* menu, pied de page… : éléments marqués data-tr="texte français" (data-tr-aria pour un aria-label) */
+  function traduireCoque(){
+    [].forEach.call(document.querySelectorAll('[data-tr]'),function(e){e.textContent=tr(e.getAttribute('data-tr'))});
+    [].forEach.call(document.querySelectorAll('[data-tr-aria]'),function(e){e.setAttribute('aria-label',tr(e.getAttribute('data-tr-aria')))});
+    var m=document.querySelector('meta[name=description]'); if(m) m.content=tr(m.content);
+  }
+  var aCharger=[json('/creches.json',[]),json('/sections.json',[]),json('/site.json',{})];
+  if(!FR) aCharger.push(json('/ui.'+LANGUE+'.json',{}),json('/creches.'+LANGUE+'.json',{}),json('/sections.'+LANGUE+'.json',{}));
+  Promise.all(aCharger).then(function(d){
+    creches=d[0];sections=d[1];site=d[2];
+    if(!FR){
+      if(objet(d[3])) window.I18N=d[3];
+      fusionFiches(d[4]); fusionSections(d[5]); traduireCoque();
+    }
+    typo(document.body);rendre();
     (window.requestIdleCallback||setTimeout)(precharger);
   });
   addEventListener('hashchange',function(){rendre()});

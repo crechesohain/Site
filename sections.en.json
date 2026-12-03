@@ -1,0 +1,840 @@
+{
+"s-01": {
+"titre": "The life of Jesus",
+"sousTitre": "Beneath the organ, facing the entrance",
+"intro": "Why do we celebrate Christmas? To understand, you need to know what comes next. This scene tells the whole life of Jesus in twenty-four pictures: below, from the Annunciation to the Last Supper; above, from the Passion to Easter morning.",
+"chapitres": [
+{
+"titre": "The Annunciation",
+"texte": [
+"It all begins in a little house in Nazareth. The angel Gabriel comes to a young girl, Mary, and tells her that she will bring a son into the world: Jesus, the Son of God.",
+"Mary does not understand everything, but she trusts. Her “yes” opens the door to the whole story that follows."
+],
+"alt": "An angel kneeling before the lit doorway of a white house",
+"regard": "The open door and the light inside: the angel is kneeling on the threshold, and Mary is standing in the glow.",
+"verset": {
+"texte": "Here am I, the servant of the Lord; let it be done to me according to your word.",
+"ref": "Gospel according to Luke 1:38"
+},
+"partie": "Waiting and birth"
+},
+{
+"titre": "The birth in Bethlehem",
+"texte": [
+"Nine months later, in Bethlehem, Mary gives birth to her son in a stable, because there is no room anywhere else. God makes himself tiny: a baby, whom you can hold in your arms.",
+"The shepherds hurry there first. Then come the Magi, wise men who travelled from far away following a star, bringing their gifts: gold, frankincense and myrrh."
+],
+"alt": "The Nativity beneath an arch, surrounded by shepherds and Magi",
+"regard": "In front of the stable, look for the caravan of the Magi: an elephant and camels loaded with chests.",
+"verset": {
+"texte": "And the Word became flesh and lived among us.",
+"ref": "Gospel according to John 1:14"
+}
+},
+{
+"titre": "The workshop in Nazareth",
+"texte": [
+"Jesus grows up in Nazareth, like all children. He learns to walk, to talk, to pray, and then to work with wood alongside Joseph, who is a carpenter.",
+"For nearly thirty years, he leads a very simple life with his family. God wanted to know our everyday life."
+],
+"alt": "Joseph, Mary and the Child Jesus beneath an awning",
+"regard": "Under the striped awning: Joseph with his plank, Mary, and between them the Child, who is helping.",
+"verset": {
+"texte": "And Jesus grew in wisdom and in stature, and in grace before God and before men.",
+"ref": "Gospel according to Luke 2:52"
+},
+"partie": "Childhood"
+},
+{
+"titre": "Jesus found in the Temple",
+"texte": [
+"When he is twelve, Jesus goes up to Jerusalem with his parents for the great feast. On the way home, he has disappeared! Mary and Joseph search for him for three days, sick with worry.",
+"They find him in the Temple, sitting among the teachers: he is listening to them and asking them questions, and everyone is amazed at how clever he is."
+],
+"alt": "A boy standing in front of seated teachers of the Law",
+"regard": "On the roof of the house: a boy in a white tunic, standing in front of seated scholars.",
+"verset": {
+"texte": "Did you not know that I must be in my Father's house?",
+"ref": "Gospel according to Luke 2:49"
+}
+},
+{
+"titre": "The baptism in the Jordan",
+"texte": [
+"Jesus is about thirty years old. He goes to his cousin John, who is baptising the crowds in the waters of the Jordan, and asks him for baptism.",
+"As he comes up out of the water, a voice speaks from heaven. This is the start of his mission: for three years, he will travel all over the country."
+],
+"alt": "John the Baptist pours water over the head of Jesus",
+"regard": "John the Baptist, dressed in animal skin, pours water over the head of Jesus.",
+"verset": {
+"texte": "You are my beloved Son; in you I find my joy.",
+"ref": "Gospel according to Mark 1:11"
+},
+"partie": "On the roads of Galilee"
+},
+{
+"titre": "The wedding at Cana",
+"texte": [
+"Jesus is invited to a wedding with his mother and his friends. In the middle of the party, disaster: the wine has run out. Mary notices and tells her son.",
+"Jesus has six big jars filled with water, and the water becomes excellent wine. It is his first miracle, and he does it so that the party can go on."
+],
+"alt": "A bride and groom at a table, and big clay jars in the foreground",
+"regard": "The big clay jars in the foreground, and the servant leaning over to fill them.",
+"verset": {
+"texte": "Do whatever he tells you.",
+"ref": "Gospel according to John 2:5"
+}
+},
+{
+"titre": "The Beatitudes",
+"texte": [
+"Crowds follow Jesus everywhere. One day, he climbs a hill, sits down, and begins to speak to them. He tells them who is truly happy in God's eyes: those who are poor in spirit, the gentle, those who weep, those who forgive, those who make peace.",
+"These words are called the Beatitudes, a word meaning “happiness”. They turn the world upside down: for God, the little ones come first."
+],
+"alt": "Jesus, with arms raised, proclaims the Beatitudes in front of his disciples",
+"regard": "Jesus has his arms raised, as if to bless. His disciples are gathered around him, under the palm trees.",
+"verset": {
+"texte": "Blessed are the poor in spirit, for theirs is the kingdom of heaven.",
+"ref": "Gospel according to Matthew 5:3"
+}
+},
+{
+"titre": "The Samaritan woman at the well",
+"texte": [
+"At noon, tired from the road, Jesus sits down by a well. A woman from Samaria comes to draw water, and he asks her for a drink. She is astonished: normally, their two peoples do not speak to each other.",
+"Jesus promises her another kind of water, which gives life for ever. She runs to tell her whole village."
+],
+"alt": "A wooden well, seated disciples, Jesus, and a kneeling woman",
+"regard": "The well, with its rope and bucket. All around, the disciples are resting.",
+"verset": {
+"texte": "Whoever drinks of the water that I will give will never be thirsty again.",
+"ref": "Gospel according to John 4:14"
+}
+},
+{
+"titre": "Jesus lifts up the sick",
+"texte": [
+"Everywhere he goes, people bring sick and paralysed people to Jesus, people whom everyone else avoids. He stops, looks at them, speaks to them, and heals them.",
+"These healings are signs: God does not want evil, he wants everyone to rise up again."
+],
+"alt": "Jesus reaches out his hand to a man lying down",
+"regard": "The man lying on his yellow sheet, and the gesture of Jesus turned towards him.",
+"verset": {
+"ref": "Gospel according to Mark 2:1-12"
+}
+},
+{
+"titre": "The blind man sees again",
+"texte": [
+"At the side of the road, a blind man shouts with all his might: “Jesus, have pity on me!” People try to make him be quiet. But Jesus stops and asks him: “What do you want me to do for you?”",
+"The man can see again, and begins to follow Jesus along the road."
+],
+"alt": "A man kneeling in front of Jesus, hands stretched out",
+"regard": "The man kneeling with his hands stretched out, and the disciples looking on.",
+"verset": {
+"texte": "Go; your faith has saved you.",
+"ref": "Gospel according to Mark 10:52"
+}
+},
+{
+"titre": "The entry into Jerusalem",
+"texte": [
+"Jesus goes up to Jerusalem for the feast of Passover. He does not enter on a war horse, like a king, but on a little donkey.",
+"The crowd cheers him, waving branches: this is what we celebrate every year on Palm Sunday. A few days later, the same crowd will shout against him."
+],
+"regard": "On the big photo, look for Jesus sitting on his donkey, near the stone arch.",
+"verset": {
+"texte": "Hosanna to the Son of David! Blessed is he who comes in the name of the Lord!",
+"ref": "Gospel according to Matthew 21:9"
+},
+"partie": "The last days"
+},
+{
+"titre": "The washing of the feet",
+"texte": [
+"On the evening of the last meal, Jesus gets up, takes a cloth and a basin, and begins to wash his friends' feet. This was the work of servants.",
+"Peter refuses: it is not for the master to do this! But Jesus wants to show them what love means: putting yourself at the service of others."
+],
+"alt": "Jesus, kneeling, washes the feet of a disciple",
+"regard": "Jesus is kneeling in front of his disciple. The greatest has made himself the smallest.",
+"verset": {
+"texte": "I have set you an example, that you also should do as I have done to you.",
+"ref": "Gospel according to John 13:15"
+}
+},
+{
+"titre": "The Last Supper",
+"texte": [
+"During this last meal, Jesus takes the bread, shares it, and gives it to his friends; then he does the same with the cup of wine. He tells them that this is his body and his blood, his life given for them.",
+"Since that evening, Christians have repeated these actions at every Mass."
+],
+"alt": "Jesus and his disciples at table under an awning",
+"regard": "Under the awning, the disciples are gathered close around the table, with Jesus in the middle.",
+"verset": {
+"texte": "This is my body, given for you. Do this in memory of me.",
+"ref": "Gospel according to Luke 22:19"
+}
+},
+{
+"titre": "The Garden of Olives",
+"texte": [
+"After the meal, Jesus goes to pray in a garden planted with olive trees. He knows what awaits him, and he is afraid, like any man. His friends have fallen asleep.",
+"That is where Judas arrives with the soldiers and hands him over with a kiss. Jesus lets himself be arrested without defending himself."
+],
+"alt": "Jesus praying under an olive tree, sleeping disciples, and soldiers approaching",
+"regard": "The old, twisted olive tree. Jesus prays while the disciples sleep; down below, the soldiers are approaching.",
+"verset": {
+"texte": "Father, if you are willing, remove this cup from me; yet, not my will but yours be done.",
+"ref": "Gospel according to Luke 22:42"
+}
+},
+{
+"titre": "Peter says he does not know him",
+"texte": [
+"Peter has followed from a distance. In the courtyard, he is warming himself by the fire when a servant girl recognises him: “You too were with him!” Three times, Peter swears that he does not know Jesus.",
+"Then a cock crows, and Peter weeps. Jesus will forgive him, and will entrust his Church to him."
+],
+"alt": "A man sitting by a fire, a servant girl and a soldier",
+"regard": "The fire in the middle of the courtyard. On the big photo, look up: a cock is perched on the roof.",
+"verset": {
+"ref": "Gospel according to Luke 22:54-62"
+}
+},
+{
+"titre": "Jesus is condemned",
+"texte": [
+"Jesus is led before the religious leaders, then before Pilate, the Roman governor. They accuse him of passing himself off as the king and as the Son of God.",
+"Pilate knows that he is innocent. But he is afraid of the crowd, and hands him over to be crucified."
+],
+"alt": "Jesus standing before a building with columns, surrounded by men accusing him",
+"regard": "Jesus, his hands tied, standing in front of the big doorway with columns, surrounded by his accusers.",
+"verset": {
+"ref": "Gospel according to John 18:28-40"
+}
+},
+{
+"titre": "Jesus is scourged and crowned with thorns",
+"texte": [
+"The soldiers tie Jesus to a pillar and scourge him: they strike him with whips. Then, to make fun of him, they place on his head a crown woven from thorns.",
+"The one who only ever did good takes upon himself all the wickedness of men, without hitting back."
+],
+"alt": "Jesus tied to a pillar, scourged by soldiers",
+"regard": "Jesus tied to the pillar, in the centre. He does not answer violence with violence.",
+"verset": {
+"ref": "Gospel according to John 19:1-3"
+}
+},
+{
+"titre": "Jesus carries his cross",
+"texte": [
+"Jesus has to carry his cross himself through the streets, all the way to the hill of Golgotha. On the way, he meets his mother.",
+"A woman, whom tradition calls Veronica, steps out of the crowd and wipes his face with a cloth: a small act of tenderness in the midst of cruelty."
+],
+"alt": "Jesus carries his cross, a kneeling woman holds a cloth",
+"regard": "Veronica kneeling, her cloth in her hands. Behind her, Mary watches her son go by.",
+"verset": {
+"ref": "Gospel according to Luke 23:26-28"
+},
+"partie": "The Way of the Cross"
+},
+{
+"titre": "Jesus falls",
+"texte": [
+"The cross is too heavy. Jesus falls, gets up, falls again. At the top of the hill, the soldiers take off his clothes.",
+"God went this far: all the way to falling in the dust, to reach everyone who falls."
+],
+"alt": "Jesus fallen on his knees under his cross, on rocks",
+"regard": "Jesus on his knees under the weight of the wood. Higher up, his red cloak is being torn from him.",
+"verset": {
+"ref": "Gospel according to John 19:17, 23-24"
+}
+},
+{
+"titre": "The Cross",
+"texte": [
+"Jesus is nailed to the cross, between two criminals. Mary, his mother, and John, his friend, stay at his feet. Before he dies, he prays for those who are making him suffer.",
+"For Christians, this is the greatest act of love there could be: Jesus gives his life for all people."
+],
+"alt": "Three crosses, soldiers and loved ones at the foot of the middle one",
+"regard": "The three crosses. At the foot of the middle one, those who stayed until the very end.",
+"verset": {
+"texte": "Father, forgive them; for they do not know what they are doing.",
+"ref": "Gospel according to Luke 23:34"
+}
+},
+{
+"titre": "Mary receives her son",
+"texte": [
+"The body of Jesus is taken down from the cross and laid in the arms of his mother. Thirty-three years earlier, in Bethlehem, she had held him in the same way.",
+"This image is called a Pietà, an Italian word meaning “pity” or “tenderness”."
+],
+"alt": "Mary holds the body of her son on her lap",
+"regard": "Mary's gesture: it is the same as in the nativity scene.",
+"verset": {
+"ref": "Gospel according to John 19:25-27"
+}
+},
+{
+"titre": "The tomb",
+"texte": [
+"On Friday evening, friends of Jesus wrap his body in a sheet and lay it in a tomb cut into the rock. This is the burial. A heavy stone is rolled in front of the entrance, and everyone goes home, heartbroken.",
+"Everything seems to be over. On Saturday, nothing stirs: it is the great silence.",
+"But on Sunday, at daybreak, women return to the tomb. The stone has been rolled away, angels are there, and the tomb is empty. Death did not have the last word: this is Easter, the greatest feast of Christians."
+],
+"alt": "A tomb cut into the rock, guarded by two angels",
+"regard": "In the scene, Jesus is still lying inside the tomb: this is the moment of waiting. The two angels are already keeping watch at the entrance, ready to announce the news.",
+"verset": {
+"texte": "Why do you look for the living among the dead? He is not here; he has risen.",
+"ref": "Gospel according to Luke 24:5-6"
+},
+"partie": "From the tomb to Easter"
+},
+{
+"titre": "Jesus is risen",
+"texte": [
+"Jesus is alive! He shows himself to his friends, who at first find it hard to believe. Their sadness turns into joy, and their fear into courage.",
+"These first witnesses will go and announce it to the ends of the earth. It is thanks to them that the news has reached us."
+],
+"alt": "Two disciples in front of a radiant golden glory",
+"regard": "The golden light shining out: this is how the maker has shown the Risen One. In front of it, two disciples.",
+"verset": {
+"texte": "I am the resurrection and the life.",
+"ref": "Gospel according to John 11:25"
+}
+},
+{
+"titre": "The Ascension",
+"texte": [
+"Forty days after Easter, Jesus blesses his friends and goes up to his Father. They will no longer see him with their own eyes, but he makes them a promise.",
+"The story that began in a manger does not end: it goes on with all those who, for two thousand years, have tried to live as he did."
+],
+"alt": "Jesus in white, arms raised, and an angel blowing a trumpet",
+"regard": "Jesus in white, arms open towards heaven. Beside him, an angel blows a trumpet.",
+"verset": {
+"texte": "And I am with you always, to the end of the age.",
+"ref": "Gospel according to Matthew 28:20"
+}
+}
+],
+"fin": "From the manger to the cross, and then to the empty tomb: this is what the child of the nativity scene came for. Every nativity scene in this exhibition tells the beginning of this story."
+},
+"s-02": {
+"titre": "That night in Bethlehem",
+"sousTitre": "Entrance, left-hand wall",
+"intro": "This big scene is not like the other nativity scenes: it tells the whole story of Christmas night. Follow Joseph and Mary step by step, from their arrival in Bethlehem to the palace of King Herod.",
+"chapitres": [
+{
+"titre": "Joseph arrives in Bethlehem",
+"texte": [
+"Joseph is a carpenter in Nazareth, a village in the north of the country. Mary, his young wife, is expecting a child: an angel told her that he would be the Son of God.",
+"But the emperor has given an order, and they have to set out. After several days on the road, more than a hundred and fifty kilometres on foot, here at last are the lights of Bethlehem. Joseph leads the way, lantern in hand.",
+"Bethlehem means “the house of bread”. It is the town of King David, who looked after sheep there when he was a boy. The prophets had announced that the Saviour would be born here."
+],
+"alt": "Joseph seen from behind, a lantern in his hand, in front of the lit village",
+"regard": "Joseph has his back to us, in the foreground: you are entering the village with him. Ahead of you, the haystacks and the lit windows.",
+"verset": {
+"texte": "Joseph also went from Galilee, from the town of Nazareth, to Judea, to the city of David called Bethlehem.",
+"ref": "Gospel according to Luke 2:4"
+}
+},
+{
+"titre": "The census",
+"texte": [
+"Why this journey? The Roman emperor Augustus wants to count everyone in his empire, to know how much tax he can demand. Everyone must go and be registered in the town of their ancestors.",
+"Joseph is descended from the family of King David: his town is Bethlehem. So he joins the queue like everyone else, and gives his name to the scribe.",
+"The emperor thinks he is deciding everything. Without knowing it, he is leading Mary and Joseph to exactly the place where God had promised that the child would be born."
+],
+"alt": "A scribe sitting at a table covered with scrolls, on a paved square",
+"regard": "On the paved square, the scribe is sitting at his table, with his scrolls. It is on one of them that he writes Joseph's name.",
+"verset": {
+"texte": "In those days a decree went out from Emperor Augustus that all the world should be registered.",
+"ref": "Gospel according to Luke 2:1"
+}
+},
+{
+"titre": "“There is no room”",
+"texte": [
+"Evening is falling. Mary is exhausted, and the baby could be born at any moment. Joseph knocks at the door of the inn.",
+"The innkeeper opens the door, looks at these dusty travellers, and shakes his head. With the census, the town is full: every room is taken. Joseph insists, and knocks elsewhere. Everywhere, the same answer.",
+"Now they are alone in the street, tired, not knowing where to go. The one whom the world had been waiting for over centuries arrives, and nobody has room for him."
+],
+"alt": "In front of a house with a lit doorway, a couple of travellers sitting, a donkey lying at their feet",
+"regard": "At the lit doorway, the innkeeper has just said no. In front of the house, Mary and Joseph stay where they are, discouraged. At their feet, the donkey has lain down, still loaded with its bags.",
+"verset": {
+"texte": "He came to what was his own, and his own people did not accept him.",
+"ref": "Gospel according to John 1:11"
+}
+},
+{
+"titre": "The stable",
+"texte": [
+"Someone finally shows them a shelter, away from the village: a stable where the animals sleep. It is not much, but it is warm and the straw is dry.",
+"It is there, that night, that Mary gives birth to her son. She has no cradle: she wraps him in swaddling clothes and lays him in the manger, where the animals come to eat.",
+"God could have chosen a palace. He chooses a stable, so that no one, not even the poorest, should be afraid to come close to him. And in the “house of bread”, the child is laid where food is put: later, Jesus will say, “I am the bread of life”."
+],
+"alt": "The Nativity under a lit stone arch, angels perched on the roof",
+"regard": "The angels have settled on the roof. Below, everyone is looking at the same spot: a tiny child.",
+"verset": {
+"texte": "And she gave birth to her firstborn son and wrapped him in bands of cloth, and laid him in a manger, because there was no place for them in the guest room.",
+"ref": "Gospel according to Luke 2:7"
+}
+},
+{
+"titre": "The shepherds",
+"texte": [
+"On the hillside, shepherds spend the night outdoors, watching over their flocks. They are poor people, who smell of sheep, and who are never invited anywhere.",
+"Suddenly, the night lights up. An angel speaks to them: a Saviour has just been born, very near here, and they will know him by this sign: a newborn baby lying in a manger. Then the whole sky begins to sing.",
+"The shepherds leave everything and run to the stable. The first guests at Christmas are them: those who are last in the eyes of men are first in the eyes of God."
+],
+"alt": "Shepherds and their sheep in front of a tent, on a sandy hill",
+"regard": "In front of the tent, a shepherd lifts his arms to the sky: he has just heard the angel. Around him, the sheep have noticed nothing.",
+"verset": {
+"texte": "Do not be afraid; for see, I am bringing you good news of great joy for all the people.",
+"ref": "Gospel according to Luke 2:10"
+}
+},
+{
+"titre": "The Magi",
+"texte": [
+"Very far from there, in the East, wise men who study the sky have seen a new star rise. For them, it is a sign: a great king has just been born. They load their camels and set out.",
+"They bring three gifts: gold, as for a king; frankincense, as for God; myrrh, a precious perfume, as for a man who will know suffering.",
+"The Magi are neither from the country nor of the religion of Jesus. Their long journey says one very simple thing: this child was not born for one people alone, but for the whole world."
+],
+"alt": "Three riders on camels crossing the sand, seen from behind",
+"regard": "We see them from behind, in the desert sand: they are still on their way. In many nativity scenes, they are moved forward a little each day until Epiphany, on 6 January.",
+"verset": {
+"texte": "Where is the child who has been born king of the Jews? For we observed his star at its rising, and have come to pay him homage.",
+"ref": "Gospel according to Matthew 2:2"
+}
+},
+{
+"titre": "Herod's palace",
+"texte": [
+"High up, a fortress towers over the village: the palace of King Herod. The Magi stop there to ask the way: where is the king who has just been born?",
+"Herod turns pale. Another king? He is afraid of losing his place, and pretends that he too wants to go and worship the child. The Magi, warned in a dream, will go home by another road.",
+"Look at the distance between the two: above, walls, towers, soldiers; below, a newborn baby in the straw. The most powerful trembles before the smallest. The whole story of Christmas is there."
+],
+"alt": "A fortress with battlemented towers overlooks the village",
+"regard": "The guards at the top of the ramparts. The palace is the highest point in the scene, the stable one of the lowest.",
+"verset": {
+"texte": "When King Herod heard this, he was frightened, and all Jerusalem with him.",
+"ref": "Gospel according to Matthew 2:3"
+}
+}
+],
+"bonusTitre": "Village life",
+"bonusIntro": "Around the story, a whole village goes about its life. Here are a few details not to miss.",
+"bonus": [
+{
+"titre": "The well and the market",
+"texte": "Around the well, people come to fetch water, swap news, and sell their fruit. That evening, nobody suspects a thing: the greatest news in history arrives without a sound.",
+"alt": "Villagers around a well"
+},
+{
+"titre": "The vine",
+"texte": "The grapes are ripe. The vine often appears in the Bible: one day Jesus will say, “I am the vine, and you are the branches”.",
+"alt": "A woman sitting near a vine arbour laden with grapes"
+},
+{
+"titre": "The oasis",
+"texte": "At the foot of the rocks, water springs up and forms blue pools. In a desert country, the wadi and the oasis mean life. A child is dipping his feet in the water: can you find him?",
+"alt": "A waterfall and pools of blue water at the foot of a rock"
+}
+],
+"fin": "Now, look up from your phone and retrace the journey through the scene: Joseph arriving, the scribe's table, the door of the inn, the stable, the shepherds, the Magi, the palace."
+},
+"s-11": {
+"titre": "Christmas in the snow",
+"sousTitre": "Left side, from the wall to the choir",
+"intro": "This big scene is read from left to right, like a stroll. First a mountain village on Christmas Eve: people skate, sing and do their shopping. Then the forest, the silence, and at the end of the path the stables where it all began.",
+"chapitres": [
+{
+"titre": "The bandstand",
+"texte": [
+"Under its frosted roof, the band plays for passers-by wrapped up warm. People dance, listen, and meet up with friends.",
+"This village is not from the Holy Land: it is a Christmas from the North, the kind we dream of in Europe or America, with its fir trees and lights.",
+"A little touch of Ohain? Here too, there is a big square with its bandstand: walking up the street from the church, you will find one that looks just like it. With a little snow, you could believe you were there."
+],
+"regard": "The musicians in the middle of the bandstand, and the couples dancing around them.",
+"alt": "A snow-covered bandstand where musicians are playing",
+"partie": "The village in the snow"
+},
+{
+"titre": "The square with the snowmen",
+"texte": [
+"On the main square, the children have rolled big snowballs. Each one decorates their snowman while the parents chat beside the lit-up fir tree."
+],
+"regard": "Count the snowmen: there are some everywhere in the village.",
+"alt": "Children building snowmen on a square"
+},
+{
+"titre": "The chapel and the little singers",
+"texte": [
+"At the top of the stone steps, the priest welcomes the faithful in front of the chapel. On the steps, the altar servers in red and white sing carols.",
+"It is the Christmas Eve vigil: they sing to announce the birth of Jesus, as the angels did for the shepherds."
+],
+"regard": "The choristers lined up on the steps, their songbooks open.",
+"alt": "A priest in front of a chapel, choristers on a stone staircase"
+},
+{
+"titre": "The Christmas market and the ice rink",
+"texte": [
+"Wooden chalets, striped awnings, balloons: this is the Christmas market, with its gingerbread and hot chestnuts. These markets have existed since the Middle Ages in German-speaking countries.",
+"Right next to it, the pond has frozen over and the whole village has put on its skates."
+],
+"regard": "The snowman skating among the children.",
+"alt": "An ice rink in front of the chalets of a Christmas market"
+},
+{
+"titre": "The church",
+"texte": [
+"With its pointed bell tower and stained-glass windows, the church towers over the village. Everyone will climb up to it tonight for Midnight Mass.",
+"Without it, this would just be a village in winter. With it, we understand what we are celebrating."
+],
+"regard": "The bell in the bell tower, and the priest in green with open arms at the foot of the church.",
+"alt": "A yellow church with a pointed bell tower in the snow",
+"saviez": "Here in Ohain, Midnight Mass is celebrated at midnight. At 11.15 pm, it is preceded by a living nativity scene played by the children. Perhaps we will have the chance to see you there!"
+},
+{
+"titre": "The carousel",
+"texte": [
+"Under its red and white canopy, the merry-go-round spins its wooden horses. It is the festive treat for the little ones."
+],
+"regard": "The white horses of the merry-go-round, and the parents waiting on the bench.",
+"alt": "A carousel with a red and white striped roof"
+},
+{
+"titre": "The ski slopes",
+"texte": [
+"On the mountain, it is the big downhill run: sledges, rubber rings, skiers, and a few good tumbles in the powder snow. Right at the top, climbers are tackling the rock.",
+"And then the slope ends, and the forest begins. On the other side of the fir trees, the noise of the festivities fades away."
+],
+"regard": "The couple walking their dog among the skiers.",
+"alt": "Skiers and walkers on a snowy slope"
+},
+{
+"titre": "The big stable with the thatched roof",
+"texte": [
+"Here is why the whole village is celebrating. Under a big straw roof, Mary and Joseph watch over the Child lying in the manger, between the donkey and the ox.",
+"In the Bible, there was probably no snow in Bethlehem. But for centuries, every country has imagined the birth of Jesus at home, in its own winter: it is a way of saying that he was born for us too."
+],
+"regard": "The shepherd seen from behind, in his sheepskin coat: he has just arrived, and he is looking.",
+"alt": "A big stable with a thatched roof, with Mary, Joseph, the Child and the shepherds",
+"partie": "Nativity scenes in the snow"
+},
+{
+"titre": "The deer draw near",
+"texte": [
+"Even the animals of the forest have come. Stags and does walk through the snow towards a little bark stable, lit from the inside.",
+"The old Christmas tales say that on that night, all of creation rejoiced: the stars, the trees and the animals."
+],
+"regard": "The warm light coming out of the stable, in the middle of all that white.",
+"alt": "Deer in the snow in front of a lit bark stable"
+},
+{
+"titre": "The kneeling king",
+"texte": [
+"In this stable with the tiled roof, one of the Magi has put one knee on the ground. He wears a golden crown, and he bows before a child lying in the straw.",
+"This is the whole meaning of Epiphany, which we celebrate on 6 January: the great ones of this world recognise someone greater than themselves in the smallest."
+],
+"regard": "The golden crown of the kneeling king, and the russet ox lying beside him.",
+"alt": "A stable with a tiled roof, one of the Magi kneeling before the Child"
+},
+{
+"titre": "The village on the rock",
+"texte": [
+"High up, a whole village clings to the rock, with its mill, its flowered balconies and its shops under the arches. People are at work there as on any other day.",
+"On the right, between the columns of a ruined temple, the Magi arrive with their camels: this is where the nativity scene is."
+],
+"regard": "Under the arches below, the craftspeople in their stalls: look for the baker and the basket seller.",
+"alt": "A stone village on a rock, with shops under arches and camels"
+},
+{
+"titre": "The gold and silver nativity scene",
+"texte": [
+"Here, there is no stable at all: Mary, Joseph and the Child are set right on the snow, dressed in white, gold and silver. Joseph holds a lantern to light up the night.",
+"The maker has kept only what matters: a mother, a father, a newborn baby, and a king bowing down."
+],
+"regard": "Joseph's lantern, and the Child's little bed of golden straw.",
+"alt": "A Nativity with white and golden figures set in the snow"
+},
+{
+"titre": "The chalet of angels",
+"texte": [
+"Under the roof beams of this chalet, little golden angels hang from threads and fly above the nativity scene. Below, shepherds, sheep and Magi crowd around the Child."
+],
+"regard": "The little angels hanging from the beams: they are singing “Glory to God in the highest”.",
+"alt": "A wooden chalet with golden angels hanging above the nativity scene"
+},
+{
+"titre": "The santons of Provence",
+"texte": [
+"These tiny figures of painted clay are santons, a Provençal word meaning “little saints”. For more than two centuries, in the south of France, the whole village has come to the nativity scene: the shepherd, the spinner, the miller, the drummer.",
+"Everyone brings what they have. This is the most beautiful message of the santons: no one arrives empty-handed, and no one is one too many."
+],
+"regard": "The villagers in Provençal costume, with their hats and shawls, queuing in front of the stable.",
+"alt": "Colourful santons of Provence in front of a snowy stable"
+}
+],
+"jeu": {
+"titre": "The game: keep your eyes open",
+"texte": "Three details are well hidden in the snow. Can you find them?",
+"bouton": "See the answers",
+"reponses": [
+{
+"titre": "The village's little nativity scene",
+"texte": "In the fir trees, above the chapel: a wooden stable topped with a golden star. Even in the midst of the festivities, it is there."
+},
+{
+"titre": "The white bear cubs",
+"texte": "Snuggled up together in their den in the snow."
+},
+{
+"titre": "The St Bernard",
+"texte": "On the slopes, it is rescuing a skier who has fallen in the powder snow."
+}
+]
+},
+"fin": "The merry-go-round, the skates, the market: all of this is the festivity. But the festivity has a reason, which you find at the end of the path: a child is born. He is the one that all the nativity scenes around you tell about."
+},
+"s-14": {
+"titre": "The Neapolitan nativity scene",
+"sousTitre": "Large nativity scene on the right",
+"intro": "Here there is no story to follow in order: a whole village, Italian-style, with its market, its trades and its balconies. In Naples, for centuries, people have set the Nativity in the middle of everyday life. Stroll around, and keep your eyes open.",
+"chapitres": [
+{
+"titre": "The alleyways and Saint Francis of Assisi",
+"texte": [
+"At the foot of the houses, the big statue in a brown robe is Saint Francis of Assisi. He comes from Italy, like this nativity scene, and he is the patron of our exhibition. That is why you meet him twice in the scene.",
+"It is thanks to him that nativity scenes exist. At Christmas 1223, in the little village of Greccio, in Italy, Francis wanted to see with his own eyes how Jesus was born, in such poverty, in a stable. He had a manger with straw, an ox and a donkey prepared in a cave. In the middle of the night, the villagers came with torches and songs, and Mass was celebrated. This was the very first nativity scene.",
+"Since then, the brothers of Saint Francis have made the nativity scene known everywhere, and Naples has turned it into an art: whole villages, with their alleyways, their balconies and their trades, made of cork, wood and moss."
+],
+"alt": "The statue of Saint Francis of Assisi in a brown robe, in front of tall houses with balconies and a flower stall",
+"regard": "The name on the base of the statue: “S. Francesco”, Saint Francis in Italian."
+},
+{
+"titre": "The honey seller",
+"texte": [
+"A little table, a white cloth, jars: here they sell honey from the hill. In the Bible, the Promised Land is the country “flowing with milk and honey”."
+],
+"alt": "A stall with a sign reading “Miel”",
+"regard": "The sign above the stall."
+},
+{
+"titre": "The baker",
+"texte": [
+"The bread comes out of the oven, still warm, and is lined up on the stall. The baker puts it in the oven with his long wooden peel.",
+"Bethlehem means “the house of bread”: in a nativity scene, the baker is never there by chance."
+],
+"alt": "A baker in front of his stall of loaves",
+"regard": "The bread peel, and the round loaves laid out on the board."
+},
+{
+"titre": "The oven and the cypresses",
+"texte": [
+"A brick oven, a canvas roof, three tall cypress trees: we are definitely in Italy. A woman is waiting for the embers to be ready."
+],
+"alt": "A woman in front of a brick oven, next to tall cypress trees",
+"regard": "The mouth of the oven, edged with red bricks."
+},
+{
+"titre": "The inn table",
+"texte": [
+"Under the lit arch, a table with a red check cloth: people eat, drink, and talk loudly. On the balconies, the neighbours follow everything that is going on."
+],
+"alt": "A table with a red check cloth under an arch, figures on balconies",
+"regard": "The red and white check cloth, under the left-hand arch."
+},
+{
+"titre": "The market",
+"texte": [
+"Carts, crates of vegetables, baskets of fruit, barrels: the square is the heart of the village. In the Neapolitan tradition, the more people and trades there are, the more beautiful the nativity scene.",
+"For it is in the middle of this noisy, busy world that God comes to be born."
+],
+"alt": "A market square with carts of fruit and vegetables",
+"regard": "The woman in the big red polka-dot apron, in the foreground."
+},
+{
+"titre": "The cheesemonger",
+"texte": [
+"Under his arch, big wheels of cheese stacked up. Above, on three storeys of balconies, the whole building is at the windows."
+],
+"alt": "Wheels of cheese under an arch, balconies above",
+"regard": "The yellow wheels, round like cartwheels."
+},
+{
+"titre": "The garden",
+"texte": [
+"A lawn, low stone walls, orange and lemon trees heavy with fruit, pumpkins. Near the well, a woman sorts her oranges."
+],
+"alt": "A garden with low stone walls, orange trees and a well",
+"regard": "The old stone well, on the left, and the oranges fallen in the grass."
+},
+{
+"titre": "The farmyard",
+"texte": [
+"Hens, roosters, geese, ducks on the pond: the whole farmyard is out and about. In traditional nativity scenes, the animals are as numerous as the people."
+],
+"alt": "A farmyard with hens and geese on a lawn",
+"regard": "The stone henhouse, and the geese escaping from it."
+},
+{
+"titre": "The waterfall",
+"texte": [
+"Water falls from the rock all the way down to the bottom of the village. In Italian nativity scenes, there is almost always a spring or a fountain: water is life, and for Christians it is also the sign of baptism."
+],
+"alt": "A waterfall between rocks and houses",
+"regard": "The white thread of the waterfall between the cork rocks."
+},
+{
+"titre": "The mill and the white village",
+"texte": [
+"Right at the top, little white houses cling to the hillside. Lower down, the wheel of a mill turns at the water's edge."
+],
+"alt": "White houses on a hill and the wheel of a mill",
+"regard": "The wooden wheel of the mill."
+}
+],
+"jeu": {
+"titre": "The game: where is the nativity scene?",
+"texte": "In all this crowd, you have to search to find what matters most. Several Nativities are hidden in the village. How many can you find? The answers show you three, but there are still more to find!",
+"bouton": "See the answers",
+"reponses": [
+{
+"titre": "In the cave, far right",
+"texte": "Under the white houses, near the niche with the red roof."
+},
+{
+"titre": "Under the angel's banner",
+"texte": "At the top of the stone staircase, an angel holds a banner above the cave."
+},
+{
+"titre": "Upstairs in a house",
+"texte": "To the left of the market, behind a lit balcony."
+}
+]
+},
+"fin": "The Neapolitan nativity scene says it in its own way: God is not born apart from the world, but right in the middle of it, between the baker and the honey seller. All we need to do is take the time to look for him."
+},
+"s-03": {
+"titre": "Large nativity scenes dressed in fabric",
+"sousTitre": "Entrance, on the left: table facing the left aisle, just beneath the square pillar"
+},
+"s-04": {
+"titre": "Christmas in the Ore Mountains",
+"sousTitre": "Left square pillar, between the entrance and the left aisle"
+},
+"s-05": {
+"titre": "Nativity scenes from the Americas and beyond",
+"sousTitre": "Left aisle, against the back wall (corner included)"
+},
+"s-06": {
+"titre": "Stables, blown glass and patchwork",
+"sousTitre": "Left aisle, in front of the platform"
+},
+"s-07": {
+"titre": "The children's nativity scenes",
+"sousTitre": "On the platform, behind number 06 (left side)",
+"texte": [
+"These nativity scenes were brought by the children. On discovering the exhibition, they wanted to take part: each child chose, made or lent a nativity scene, and gave it to dress the church.",
+"Do not look here for a card for each nativity scene. The children move them, add new ones and group them as they please, so the table looks different from day to day. Look instead at the whole: an ice floe with its igloo, snowmen, brightly coloured figures... Each child has imagined the night of Christmas in their own way.",
+"Jesus himself became a child. And it was to children that he opened his arms: “Let the children come to me, do not stop them, for the kingdom of God belongs to those who are like them.” (Gospel according to Mark 10:14)"
+]
+},
+"s-08": {
+"titre": "Holy Families in the alcoves",
+"sousTitre": "Left wall, after the corner"
+},
+"s-09": {
+"titre": "Nativity scenes in white and ivory",
+"sousTitre": "Left wall"
+},
+"s-10": {
+"titre": "Fabrics, display cases and an illuminated village",
+"sousTitre": "Left wall, before the large nativity scene"
+},
+"s-12": {
+"titre": "The grotto at the foot of the fir tree",
+"sousTitre": "Under the fir tree, to the right of section 11"
+},
+"s-13": {
+"titre": "The manger that waits",
+"sousTitre": "At the edge of the chancel, to the right of the left-hand fir tree"
+},
+"s-15": {
+"titre": "Neapolitan tree and santons from Arles",
+"sousTitre": "Right wall, just after the large nativity scene"
+},
+"s-16": {
+"titre": "Holy Families in the panelling",
+"sousTitre": "Right wall"
+},
+"s-17": {
+"titre": "Beneath the arch, the tent and the tree",
+"sousTitre": "Right wall: the longer part (two thirds) on the chancel side, before number 18"
+},
+"s-18": {
+"titre": "Miniatures from the five continents",
+"sousTitre": "Right wall: the shorter part (one third), just before number 19"
+},
+"s-19": {
+"titre": "The village of Provençal santons",
+"sousTitre": "Right wall, short section"
+},
+"s-20": {
+"titre": "A world tour in miniature",
+"sousTitre": "Right wall: the shorter part (one third), just after number 19"
+},
+"s-21": {
+"titre": "Provençal santons and Holy Families",
+"sousTitre": "Right wall: the longer part (two thirds) on the entrance side, after number 20"
+},
+"s-22": {
+"titre": "A whole village around the stable",
+"sousTitre": "Table between the right-hand pillars: chancel side"
+},
+"s-23": {
+"titre": "Little Holy Families and the blue hut",
+"sousTitre": "Table between the right-hand pillars: wall side"
+},
+"s-24": {
+"titre": "Cork stables and shepherds from Naples",
+"sousTitre": "Table between the right-hand pillars: entrance side"
+},
+"s-25": {
+"titre": "Stables of bark and straw",
+"sousTitre": "Table between the right-hand pillars: central aisle side"
+},
+"s-26": {
+"titre": "Fabrics, corn husks and wood from Europe",
+"sousTitre": "On the platform, behind number 28 (right side)"
+},
+"s-27": {
+"titre": "Treasures in the wooden alcoves",
+"sousTitre": "Right wall, before the corner"
+},
+"s-28": {
+"titre": "The great table of Nativities",
+"sousTitre": "Right aisle, in front of the platform"
+},
+"s-29": {
+"titre": "Nativity scenes from Africa",
+"sousTitre": "Right aisle, against the back wall (corner included)"
+},
+"s-30": {
+"titre": "Three illuminated boxes",
+"sousTitre": "Right square pillar"
+},
+"s-31": {
+"titre": "Three Holy Families draped in satin",
+"sousTitre": "Entrance, on the right: table facing the right aisle, just beneath the square pillar"
+},
+"s-32": {
+"titre": "Magi and Holy Families in fabric",
+"sousTitre": "Entrance, right wall (L-shaped)"
+},
+"s-33": {
+"titre": "The squirrels' nativity scene",
+"sousTitre": "Entrance, facing the door"
+}
+}

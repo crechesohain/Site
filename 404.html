@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Crèches du monde</title>
+<html lang="fr"><head><meta charset="utf-8"><title>Bethléem à Ohain</title>
 <script>
 // Adresses courtes pour les QR codes : /c/C-012 → fiche, /s/nom → section, /don, /contact…
 (function(){
@@ -8,6 +8,8 @@
   else if(p[0]==='s'&&p[1]){ var q=p[1].toLowerCase(); h=q.indexOf('s-')===0?q:'s-'+q; }
   else if(p[0]==='tous'||p[0]==='creche') h='creche-de-tous';
   else if(['creches','carte','don','contact','a-propos','mentions-legales','creche-de-tous','creer','etoile'].indexOf(p[0])>=0) h=p[0];
-  location.replace('/'+(h?'#'+h:''));
+  /* la langue demandée (?lang=nl) suit la redirection : /s/S-01?lang=nl → /?lang=nl#s-01 */
+  var m=/[?&]lang=(fr|nl|en)(?:&|$)/i.exec(location.search);
+  location.replace('/'+(m?'?lang='+m[1].toLowerCase():'')+(h?'#'+h:''));
 })();
 </script></head><body style="background:#0f1a2e"></body></html>

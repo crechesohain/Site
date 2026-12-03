@@ -7,22 +7,27 @@
   var CFG = window.TOUS_CONFIG || {};
   var ACTIF = !!(CFG.url && CFG.cle);
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  /* langues : voir i18n.js (sans lui, par ex. dans l'espace bénévoles, tout reste en français).
+     tr('texte français') traduit au moment de l'affichage ; N_('…') marque seulement un libellé à traduire plus tard par tr(). */
+  var tr=window.tr||function(cle){var a=arguments;return String(cle).replace(/\{(\d+)\}/g,function(m,i){var v=a[+i+1];return v==null?m:v})};
+  var citer=window.citer||function(t){return '«&nbsp;'+t+'&nbsp;»'};
+  function N_(t){return t}
 
-  /* ---------- choix possibles (la base de données vérifie la même liste) ---------- */
+  /* ---------- choix possibles (la base de données vérifie la même liste) ; libellés en français, traduits à l'affichage ---------- */
   var OPTIONS = {
-    genre: [['fille','Une fille'],['garcon','Un garçon']],
-    teint: [['#f6dcc4','Peau très claire'],['#e8c19c','Peau claire'],['#d9a77f','Peau mate'],['#a8714a','Peau brune'],['#6e4a32','Peau foncée']],
-    cheveux: [['court','Courts'],['ras','Ras'],['frange','Frange'],['raie','Raie'],['boucle','Bouclés'],['milong','Mi-longs'],['long','Longs'],['nattes','Nattes'],['chignon','Chignon']],
-    couleurCheveux: [['#1f1a17','Noirs'],['#4a3324','Bruns'],['#8a5a34','Châtains'],['#c9a05a','Blonds'],['#a8452a','Roux'],['#b8b2a8','Gris']],
-    yeux: [['grands','Grands'],['points','Petits'],['amande','En amande'],['rieurs','Rieurs'],['clin','Clin d\'œil'],['doux','Fermés']],
-    sourcils: [['fins','Fins'],['arques','Arqués'],['epais','Épais'],['aucun','Discrets']],
-    nez: [['point','Petit'],['bouton','Bouton'],['arrondi','Arrondi'],['long','Long']],
-    bouche: [['sourire','Sourire'],['grand','Grand sourire'],['petite','Petite'],['etonne','Étonnée']],
-    tenue: [['berger','Berger'],['village','Villageois'],['musicien','Musicien'],['mage','Roi mage'],['ange','Ange']],
-    couleur: [['#7a5c3e','Brun'],['#5d6b3a','Olive'],['#3d4f7a','Bleu'],['#6e3a3f','Bordeaux'],['#8a7a5a','Sable'],['#efe6d2','Ivoire']],
-    tete: [['rien','Rien'],['foulard','Foulard'],['bonnet','Bonnet'],['paille','Chapeau'],['couronne','Couronne'],['aureole','Auréole']],
-    mains: [['rien','Rien'],['lanterne','Lanterne'],['etoile','Étoile'],['agneau','Agneau'],['cadeau','Cadeau'],['flute','Flûte'],['panier','Panier']],
-    chaussures: [['sandales','Sandales'],['bottes','Bottes'],['babouches','Babouches'],['pieds','Pieds nus']]
+    genre: [['fille',N_('Une fille')],['garcon',N_('Un garçon')]],
+    teint: [['#f6dcc4',N_('Peau très claire')],['#e8c19c',N_('Peau claire')],['#d9a77f',N_('Peau mate')],['#a8714a',N_('Peau brune')],['#6e4a32',N_('Peau foncée')]],
+    cheveux: [['court',N_('Courts')],['ras',N_('Ras')],['frange',N_('Frange')],['raie',N_('Raie')],['boucle',N_('Bouclés')],['milong',N_('Mi-longs')],['long',N_('Longs')],['nattes',N_('Nattes')],['chignon',N_('Chignon')]],
+    couleurCheveux: [['#1f1a17',N_('Noirs')],['#4a3324',N_('Bruns')],['#8a5a34',N_('Châtains')],['#c9a05a',N_('Blonds')],['#a8452a',N_('Roux')],['#b8b2a8',N_('Gris')]],
+    yeux: [['grands',N_('Grands')],['points',N_('Petits')],['amande',N_('En amande')],['rieurs',N_('Rieurs')],['clin',N_('Clin d\'œil')],['doux',N_('Fermés')]],
+    sourcils: [['fins',N_('Fins')],['arques',N_('Arqués')],['epais',N_('Épais')],['aucun',N_('Discrets')]],
+    nez: [['point',N_('Petit')],['bouton',N_('Bouton')],['arrondi',N_('Arrondi')],['long',N_('Long')]],
+    bouche: [['sourire',N_('Sourire')],['grand',N_('Grand sourire')],['petite',N_('Petite')],['etonne',N_('Étonnée')]],
+    tenue: [['berger',N_('Berger')],['village',N_('Villageois')],['musicien',N_('Musicien')],['mage',N_('Roi mage')],['ange',N_('Ange')]],
+    couleur: [['#7a5c3e',N_('Brun')],['#5d6b3a',N_('Olive')],['#3d4f7a',N_('Bleu')],['#6e3a3f',N_('Bordeaux')],['#8a7a5a',N_('Sable')],['#efe6d2',N_('Ivoire')]],
+    tete: [['rien',N_('Rien')],['foulard',N_('Foulard')],['bonnet',N_('Bonnet')],['paille',N_('Chapeau')],['couronne',N_('Couronne')],['aureole',N_('Auréole')]],
+    mains: [['rien',N_('Rien')],['lanterne',N_('Lanterne')],['etoile',N_('Étoile')],['agneau',N_('Agneau')],['cadeau',N_('Cadeau')],['flute',N_('Flûte')],['panier',N_('Panier')]],
+    chaussures: [['sandales',N_('Sandales')],['bottes',N_('Bottes')],['babouches',N_('Babouches')],['pieds',N_('Pieds nus')]]
   };
   var DEFAUT = {genre:'fille',teint:'#e8c19c',cheveux:'long',couleurCheveux:'#4a3324',yeux:'grands',sourcils:'arques',nez:'point',bouche:'sourire',tenue:'berger',couleur:'#7a5c3e',tete:'rien',mains:'rien',chaussures:'sandales'};
   function propre(c){
@@ -180,25 +185,27 @@
   /* compte à rebours de Noël, sous l'étoile de Bethléem */
   function compteNoel(){
     var d=new Date(), m=d.getMonth(), j=d.getDate(), t;
-    if(m===11&&j===25) t='Joyeux Noël&nbsp;!';
+    if(m===11&&j===25) t=tr('Joyeux Noël&nbsp;!');
     else if((m===11&&j>25)||m<=1) t='';
     else {
       var noel=new Date(d.getFullYear(),11,25), n=Math.ceil((noel-new Date(d.getFullYear(),m,j))/86400000);
-      t=n===1?'Noël, c\'est demain':'Noël dans <b>'+n+'</b> jours';
+      t=n===1?tr('Noël, c\'est demain'):tr('Noël dans <b>{0}</b> jours',n);
     }
     return t?'<div class="tous-noel">'+t+'</div>':'';
   }
+  /* noms des personnages du décor (tous-decor.js : aria-label="Joseph", "Le bœuf"…) */
+  function nommer(h){return h.replace(/aria-label="([^"]*)"/g,function(m,nom){return 'aria-label="'+tr(nom)+'"'})}
   var choixEtoile=-1;
   function fresque(moi){
-    var titreH='<div class="hero"><h1>La crèche de tous</h1><div class="lieu">Crèche participative</div></div>';
-    var intro='<p class="intro">Prends place autour de l\'Enfant de Bethléem avec ton propre personnage. Tu peux aussi allumer une étoile et y confier une intention.</p>';
-    var boutons='<p class="tous-actions"><a class="bouton plein-or" href="#creer">Crée ton personnage</a> <a class="bouton" href="#etoile">Allume une étoile</a></p>';
-    if(!ACTIF) return titreH+intro+'<article class="carte"><div class="contenu texte"><p>La crèche de tous ouvre très bientôt. Revenez dans quelques jours&nbsp;!</p></div></article>';
-    if(!donnees.perso) return titreH+intro+boutons+'<p class="aide" id="tousEtat">Chargement de la crèche…</p>';
+    var titreH='<div class="hero"><h1>'+tr('La crèche de tous')+'</h1><div class="lieu">'+tr('Crèche participative')+'</div></div>';
+    var intro='<p class="intro">'+tr('Prends place autour de l\'Enfant de Bethléem avec ton propre personnage. Tu peux aussi allumer une étoile et y confier une intention.')+'</p>';
+    var boutons='<p class="tous-actions"><a class="bouton plein-or" href="#creer">'+tr('Crée ton personnage')+'</a> <a class="bouton" href="#etoile">'+tr('Allume une étoile')+'</a></p>';
+    if(!ACTIF) return titreH+intro+'<article class="carte"><div class="contenu texte"><p>'+tr('La crèche de tous ouvre très bientôt. Revenez dans quelques jours&nbsp;!')+'</p></div></article>';
+    if(!donnees.perso) return titreH+intro+boutons+'<p class="aide" id="tousEtat">'+tr('Chargement de la crèche…')+'</p>';
     var P=donnees.perso, E=donnees.etoiles, pl=places(P.length), W=pl.W;
     var h=titreH+intro+boutons;
     h+='<div class="tous-cadre">';
-    h+='<div class="tous-fresque" id="fresque" tabindex="0" aria-label="Fresque de la crèche : faites glisser pour la parcourir, pincez ou utilisez la molette pour zoomer"><div class="tous-taille" id="tousTaille" style="width:'+W+'px;height:'+H+'px"><div class="tous-scene" id="tousScene" style="width:'+W+'px;height:'+H+'px">';
+    h+='<div class="tous-fresque" id="fresque" tabindex="0" aria-label="'+tr('Fresque de la crèche : faites glisser pour la parcourir, pincez ou utilisez la molette pour zoomer')+'"><div class="tous-taille" id="tousTaille" style="width:'+W+'px;height:'+H+'px"><div class="tous-scene" id="tousScene" style="width:'+W+'px;height:'+H+'px">';
     // ciel : une case par étoile, réparties au hasard (mais toujours au même endroit pour une même étoile)
     var cols=Math.floor(W/64), lignes=5, cases=[];
     for(var r=0;r<lignes;r++) for(var q=0;q<cols;q++) cases.push([q,r]);
@@ -208,19 +215,19 @@
       var x=k[0]*64+12+(hh%40)+(tour*17)%30, y=34+k[1]*46+((hh>>8)%26)+(tour*11)%20;
       if(Math.abs(x-W/2)<115&&y<165) y+=120;   // l'étoile de Bethléem et le compte à rebours gardent leur place
       var t=(hh>>4)%3===0?14:10;
-      h+='<button type="button" class="tous-etoile'+(i===choixEtoile?' choisie':'')+'" data-e="'+i+'" style="left:'+x+'px;top:'+y+'px;--t:'+t+'px;--d:'+(2+(hh%28)/10)+'s" aria-label="Étoile de '+esc(e.signature||'Anonyme')+'"><span></span></button>';
+      h+='<button type="button" class="tous-etoile'+(i===choixEtoile?' choisie':'')+'" data-e="'+i+'" style="left:'+x+'px;top:'+y+'px;--t:'+t+'px;--d:'+(2+(hh%28)/10)+'s" aria-label="'+tr('Étoile de {0}',esc(e.signature||tr('Anonyme')))+'"><span></span></button>';
     });
     h+='<div class="tous-bethleem" aria-hidden="true"><i></i><b></b></div>'+compteNoel()+'<div class="tous-sol" aria-hidden="true"></div>';
     var D=window.TOUS_DECOR||{};
-    h+=(D.mages||'')+(D.etable||'').replace('%JESUS%',jourDeNoel()?(D.jesus||''):'');
+    h+=nommer((D.mages||'')+(D.etable||'').replace('%JESUS%',jourDeNoel()?(D.jesus||''):''));
     P.forEach(function(p,i){
       var s=pl.liste[i]; if(!s) return;
-      var nom=p.nom||'Un visiteur', hh=Math.round(s.w*200/140);
+      var nom=p.nom||tr('Un visiteur'), hh=Math.round(s.w*200/140);
       h+='<button type="button" class="tous-perso" style="left:'+s.x+'px;top:'+(s.y*H)+'px;width:'+s.w+'px;height:'+hh+'px;z-index:'+Math.round(s.y*100)+'" aria-label="'+esc(nom)+'">'+personnage(p.config,s.w)+'<span class="tip">'+esc(nom)+'</span></button>';
     });
-    h+='</div></div></div><button type="button" class="tous-voir-tout" id="tousVoirTout" hidden>Voir toute la crèche</button></div>';
+    h+='</div></div></div><button type="button" class="tous-voir-tout" id="tousVoirTout" hidden>'+tr('Voir toute la crèche')+'</button></div>';
     var e=E[choixEtoile];
-    h+='<div class="tous-intention" role="status" id="intention">'+(e?'<small>Étoile allumée par '+esc(e.signature||'Anonyme')+'</small><p>«&nbsp;'+esc(e.texte)+'&nbsp;»</p>':'<small>Touchez une étoile</small><p>Chaque étoile porte l\'intention d\'un visiteur.</p>')+'</div>';
+    h+='<div class="tous-intention" role="status" id="intention">'+(e?'<small>'+tr('Étoile allumée par {0}',esc(e.signature||tr('Anonyme')))+'</small><p>'+citer(esc(e.texte))+'</p>':'<small>'+tr('Touchez une étoile')+'</small><p>'+tr('Chaque étoile porte l\'intention d\'un visiteur.')+'</p>')+'</div>';
     return h;
   }
   var largeurRendue=0, minuteur=null;
@@ -267,8 +274,8 @@
     // téléphone : toucher la fresque l'ouvre en plein écran, comme les photos de section
     function ouvrir(){
       if(plein) return;
-      plein=document.createElement('div'); plein.className='plein tous-plein'; plein.setAttribute('role','dialog'); plein.setAttribute('aria-modal','true'); plein.setAttribute('aria-label','La crèche de tous en grand');
-      plein.innerHTML='<div class="plein-tete"><span>La crèche de tous</span><button type="button" class="plein-fermer">Fermer <span aria-hidden="true">✕</span></button></div><div class="tous-plein-corps"></div><p class="plein-aide" id="tousPleinAide">Glissez pour parcourir · pincez pour zoomer · touchez une étoile</p>';
+      plein=document.createElement('div'); plein.className='plein tous-plein'; plein.setAttribute('role','dialog'); plein.setAttribute('aria-modal','true'); plein.setAttribute('aria-label',tr('La crèche de tous en grand'));
+      plein.innerHTML='<div class="plein-tete"><span>'+tr('La crèche de tous')+'</span><button type="button" class="plein-fermer">'+tr('Fermer')+' <span aria-hidden="true">✕</span></button></div><div class="tous-plein-corps"></div><p class="plein-aide" id="tousPleinAide">'+tr('Glissez pour parcourir · pincez pour zoomer · touchez une étoile')+'</p>';
       document.body.appendChild(plein); document.documentElement.classList.add('plein-ouvert');
       plein.querySelector('.tous-plein-corps').appendChild(f);
       plein.querySelector('.plein-fermer').addEventListener('click',fermer);
@@ -307,22 +314,22 @@
       b.addEventListener('click',function(){
         choixEtoile=+b.dataset.e; var e=donnees.etoiles[choixEtoile];
         f.querySelectorAll('.tous-etoile.choisie').forEach(function(x){x.classList.remove('choisie')}); b.classList.add('choisie');
-        document.getElementById('intention').innerHTML='<small>Étoile allumée par '+esc(e.signature||'Anonyme')+'</small><p>«&nbsp;'+esc(e.texte)+'&nbsp;»</p>';
+        document.getElementById('intention').innerHTML='<small>'+tr('Étoile allumée par {0}',esc(e.signature||tr('Anonyme')))+'</small><p>'+citer(esc(e.texte))+'</p>';
         var aide=document.getElementById('tousPleinAide');
-        if(aide) aide.innerHTML='<i>«&nbsp;'+esc(e.texte)+'&nbsp;»</i> — '+esc(e.signature||'Anonyme');
+        if(aide) aide.innerHTML='<i>'+citer(esc(e.texte))+'</i> — '+esc(e.signature||tr('Anonyme'));
       });
     });
   }
 
   /* ---------- création d'un personnage ---------- */
   var C={etape:0,partie:'teint',nom:'',c:Object.assign({},DEFAUT),envoi:false,erreur:'',id:null};
-  var NOMS_TENUE={berger:['Bergère','Berger'],village:['Villageoise','Villageois'],musicien:['Musicienne','Musicien'],mage:['Reine mage','Roi mage'],ange:['Ange','Ange']};
+  var NOMS_TENUE={berger:[N_('Bergère'),N_('Berger')],village:[N_('Villageoise'),N_('Villageois')],musicien:[N_('Musicienne'),N_('Musicien')],mage:[N_('Reine mage'),N_('Roi mage')],ange:[N_('Ange'),N_('Ange')]};
   function puces(cle,titre){
     var nuancier=cle==='teint'||cle==='couleurCheveux'||cle==='couleur';
     var h='<fieldset class="tous-choix"><legend'+(titre?'':' class="visuellement-cache"')+'>'+esc(titre||cle)+'</legend><div>';
     OPTIONS[cle].forEach(function(o){
-      var on=C.c[cle]===o[0], lib=o[1];
-      if(cle==='tenue') lib=NOMS_TENUE[o[0]][C.c.genre==='fille'?0:1];
+      var on=C.c[cle]===o[0], lib=tr(o[1]);
+      if(cle==='tenue') lib=tr(NOMS_TENUE[o[0]][C.c.genre==='fille'?0:1]);
       h+=nuancier
         ?'<button type="button" class="nuance'+(on?' on':'')+'" data-k="'+cle+'" data-v="'+o[0]+'" aria-pressed="'+on+'" aria-label="'+esc(lib)+'" style="background:'+o[0]+'"></button>'
         :'<button type="button" class="puce'+(on?' on':'')+'" data-k="'+cle+'" data-v="'+o[0]+'" aria-pressed="'+on+'">'+esc(lib)+'</button>';
@@ -345,43 +352,43 @@
   var zoomAvant='';
   function creer(){
     if(!ACTIF) return fresque();
-    var titres=['Tu es…','Ton visage','Tes vêtements','Tes accessoires','Son nom','Te voilà dans la crèche&nbsp;!'];
+    var titres=[tr('Tu es…'),tr('Ton visage'),tr('Tes vêtements'),tr('Tes accessoires'),tr('Son nom'),tr('Te voilà dans la crèche&nbsp;!')];
     var e=C.etape, h='<div class="tous-creer">';
-    h+='<a class="retour" href="#creche-de-tous"><span aria-hidden="true">←</span> La crèche de tous</a>';
+    h+='<a class="retour" href="#creche-de-tous"><span aria-hidden="true">←</span> '+tr('La crèche de tous')+'</a>';
     h+='<div class="tous-etapes" aria-hidden="true">'+[0,1,2,3,4].map(function(k){return '<i class="'+(k<e?'fait':'')+(k===e?' cour':'')+'"></i>'}).join('')+'</div>';
-    h+='<div class="tous-etape-num">'+(e<5?'Étape '+(e+1)+' sur 5':'C\'est fait')+'</div><h1>'+titres[e]+'</h1>';
+    h+='<div class="tous-etape-num">'+(e<5?tr('Étape {0} sur {1}',e+1,5):tr('C\'est fait'))+'</div><h1>'+titres[e]+'</h1>';
     if(e===0){
       h+='<div class="tous-genres">';
       OPTIONS.genre.forEach(function(o){
         var on=C.c.genre===o[0], cfg=Object.assign({},C.c,{genre:o[0],cheveux:o[0]==='fille'?'long':'court'});
-        h+='<button type="button" class="tous-genre'+(on?' on':'')+'" data-k="genre" data-v="'+o[0]+'" aria-pressed="'+on+'">'+personnage(cfg,110)+'<b>'+o[1]+'</b></button>';
+        h+='<button type="button" class="tous-genre'+(on?' on':'')+'" data-k="genre" data-v="'+o[0]+'" aria-pressed="'+on+'">'+personnage(cfg,110)+'<b>'+tr(o[1])+'</b></button>';
       });
-      h+='</div><p class="tous-aide">Tu pourras tout changer ensuite&nbsp;: visage, vêtements, accessoires.</p>';
+      h+='</div><p class="tous-aide">'+tr('Tu pourras tout changer ensuite&nbsp;: visage, vêtements, accessoires.')+'</p>';
     } else {
       h+='<div class="tous-apercu"><div class="tous-zoom" style="transform-origin:75px '+zoom().y+'px;transform:'+zoom().t+'">'+personnage(C.c,150)+'</div></div>';
     }
     if(e===1){
-      h+='<div class="tous-onglets-titre">Partie du visage</div><div class="tous-parties" role="tablist" aria-label="Partie du visage">';
-      [['teint','Peau'],['cheveux','Cheveux'],['couleurCheveux','Couleur'],['yeux','Yeux'],['sourcils','Sourcils'],['nez','Nez'],['bouche','Bouche']].forEach(function(p){
+      h+='<div class="tous-onglets-titre">'+tr('Partie du visage')+'</div><div class="tous-parties" role="tablist" aria-label="'+tr('Partie du visage')+'">';
+      [['teint',tr('Peau')],['cheveux',tr('Cheveux')],['couleurCheveux',tr('Couleur')],['yeux',tr('Yeux')],['sourcils',tr('Sourcils')],['nez',tr('Nez')],['bouche',tr('Bouche')]].forEach(function(p){
         h+='<button type="button" role="tab" class="onglet'+(C.partie===p[0]?' on':'')+'" data-partie="'+p[0]+'" aria-selected="'+(C.partie===p[0])+'">'+p[1]+'</button>';
       });
-      var noms={teint:'Choisis ta peau',cheveux:'Choisis ta coiffure',couleurCheveux:'Choisis la couleur de tes cheveux',yeux:'Choisis tes yeux',sourcils:'Choisis tes sourcils',nez:'Choisis ton nez',bouche:'Choisis ta bouche'};
+      var noms={teint:tr('Choisis ta peau'),cheveux:tr('Choisis ta coiffure'),couleurCheveux:tr('Choisis la couleur de tes cheveux'),yeux:tr('Choisis tes yeux'),sourcils:tr('Choisis tes sourcils'),nez:tr('Choisis ton nez'),bouche:tr('Choisis ta bouche')};
       h+='</div><div class="tous-panneau" role="tabpanel">'+puces(C.partie,noms[C.partie])+'</div>';
     }
-    if(e===2) h+=puces('tenue','Tenue')+puces('couleur','Couleur');
-    if(e===3) h+=puces('tete','Sur la tête')+puces('mains','Dans les mains')+puces('chaussures','Aux pieds');
+    if(e===2) h+=puces('tenue',tr('Tenue'))+puces('couleur',tr('Couleur'));
+    if(e===3) h+=puces('tete',tr('Sur la tête'))+puces('mains',tr('Dans les mains'))+puces('chaussures',tr('Aux pieds'));
     if(e===4){
-      h+='<label class="tous-champ">Nom de ton personnage<input type="text" id="tousNom" maxlength="20" autocomplete="off" value="'+esc(C.nom)+'" placeholder="ex. Léa, Petit berger, Mamie Jo…"></label>';
-      h+='<p class="tous-aide">Le nom apparaît quand on passe sur ton personnage. Un prénom ou un surnom, pas de nom de famille.</p>';
+      h+='<label class="tous-champ">'+tr('Nom de ton personnage')+'<input type="text" id="tousNom" maxlength="20" autocomplete="off" value="'+esc(C.nom)+'" placeholder="'+tr('ex. Léa, Petit berger, Mamie Jo…')+'"></label>';
+      h+='<p class="tous-aide">'+tr('Le nom apparaît quand on passe sur ton personnage. Un prénom ou un surnom, pas de nom de famille.')+'</p>';
     }
     if(e===5){
-      h+='<p class="tous-aide centre">'+esc(C.nom||'Ton personnage')+' a rejoint la crèche. Il y est déjà&nbsp;!</p>';
-      h+='<p class="tous-actions"><a class="bouton plein-or" href="#creche-de-tous/'+esc(C.id||'')+'">Le voir dans la crèche</a> <a class="bouton" href="#etoile">Allumer aussi une étoile</a></p>';
-      h+='<p class="tous-actions"><button type="button" class="lien" id="tousEncore">Créer un autre personnage</button></p>';
+      h+='<p class="tous-aide centre">'+tr('{0} a rejoint la crèche. Il y est déjà&nbsp;!',esc(C.nom||tr('Ton personnage')))+'</p>';
+      h+='<p class="tous-actions"><a class="bouton plein-or" href="#creche-de-tous/'+esc(C.id||'')+'">'+tr('Le voir dans la crèche')+'</a> <a class="bouton" href="#etoile">'+tr('Allumer aussi une étoile')+'</a></p>';
+      h+='<p class="tous-actions"><button type="button" class="lien" id="tousEncore">'+tr('Créer un autre personnage')+'</button></p>';
     }
     if(C.erreur) h+='<p class="tous-erreur" role="alert">'+esc(C.erreur)+'</p>';
     if(e<5){
-      h+='<div class="tous-nav">'+(e>0?'<button type="button" class="bouton" id="tousPrec">Retour</button>':'')+'<button type="button" class="bouton plein-or" id="tousSuiv"'+(C.envoi?' disabled':'')+'>'+(e===4?(C.envoi?'Un instant…':'Placer dans la crèche'):'Suivant')+'</button></div>';
+      h+='<div class="tous-nav">'+(e>0?'<button type="button" class="bouton" id="tousPrec">'+tr('Retour')+'</button>':'')+'<button type="button" class="bouton plein-or" id="tousSuiv"'+(C.envoi?' disabled':'')+'>'+(e===4?(C.envoi?tr('Un instant…'):tr('Placer dans la crèche')):tr('Suivant'))+'</button></div>';
     }
     return h+'</div>';
   }
@@ -428,7 +435,7 @@
       C.envoi=true; C.erreur=''; refaire();
       api('personnages?select=id',{method:'POST',prefer:'return=representation',body:{nom:C.nom.trim().slice(0,20)||null,config:propre(C.c)}})
         .then(function(r){C.id=r&&r[0]&&r[0].id; C.etape=5; C.envoi=false; donnees.perso=null; refaire('.tous-creer h1')})
-        .catch(function(err){C.envoi=false; C.erreur=err.status===429||/trop/i.test(err.message)?'Beaucoup de monde en ce moment : réessaie dans une minute.':'L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie.'; refaire()});
+        .catch(function(err){C.envoi=false; C.erreur=err.status===429||/trop/i.test(err.message)?tr('Beaucoup de monde en ce moment : réessaie dans une minute.'):tr('L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie.'); refaire()});
     });
     var enc=document.getElementById('tousEncore');
     if(enc) enc.addEventListener('click',function(){C={etape:0,partie:'teint',nom:'',c:Object.assign({},DEFAUT),envoi:false,erreur:'',id:null};refaire('.tous-creer h1')});
@@ -439,20 +446,20 @@
   function etoile(){
     if(!ACTIF) return fresque();
     var h='<div class="tous-creer tous-etoile-page">';
-    h+='<a class="retour" href="#creche-de-tous"><span aria-hidden="true">←</span> La crèche de tous</a>';
+    h+='<a class="retour" href="#creche-de-tous"><span aria-hidden="true">←</span> '+tr('La crèche de tous')+'</a>';
     if(S.envoye){
-      h+='<div class="tous-grande-etoile" aria-hidden="true"></div><h1>Merci&nbsp;!</h1>';
-      h+='<p class="tous-aide centre">Ton étoile s\'allumera au-dessus de la crèche dès qu\'un bénévole l\'aura relue, en général le jour même.</p>';
-      h+='<p class="tous-actions"><a class="bouton plein-or" href="#creche-de-tous">Voir la crèche</a> <button type="button" class="bouton" id="tousAutre">Allumer une autre étoile</button></p>';
+      h+='<div class="tous-grande-etoile" aria-hidden="true"></div><h1>'+tr('Merci&nbsp;!')+'</h1>';
+      h+='<p class="tous-aide centre">'+tr('Ton étoile s\'allumera au-dessus de la crèche dès qu\'un bénévole l\'aura relue, en général le jour même.')+'</p>';
+      h+='<p class="tous-actions"><a class="bouton plein-or" href="#creche-de-tous">'+tr('Voir la crèche')+'</a> <button type="button" class="bouton" id="tousAutre">'+tr('Allumer une autre étoile')+'</button></p>';
       return h+'</div>';
     }
-    h+='<div class="tous-grande-etoile" aria-hidden="true"></div><h1>Allume une étoile</h1>';
-    h+='<p class="tous-aide centre">Confie une intention, un merci, une prière. Elle brillera au-dessus de la crèche.</p>';
-    h+='<label class="tous-champ">Mon intention<textarea id="tousTexte" rows="4" maxlength="140" placeholder="Pour ma grand-mère, qu\'elle guérisse vite.">'+esc(S.texte)+'</textarea><span class="compte" id="tousCompte">'+S.texte.length+' / 140</span></label>';
-    h+='<label class="tous-champ">Signé<input type="text" id="tousSigne" maxlength="30" autocomplete="off" value="'+esc(S.signe)+'" placeholder="Prénom, ou vide pour « Anonyme »"></label>';
-    h+='<p class="tous-aide">Pas de nom de famille, d\'adresse ni de numéro de téléphone. Chaque étoile est relue par un bénévole avant de s\'allumer.</p>';
+    h+='<div class="tous-grande-etoile" aria-hidden="true"></div><h1>'+tr('Allume une étoile')+'</h1>';
+    h+='<p class="tous-aide centre">'+tr('Confie une intention, un merci, une prière. Elle brillera au-dessus de la crèche.')+'</p>';
+    h+='<label class="tous-champ">'+tr('Mon intention')+'<textarea id="tousTexte" rows="4" maxlength="140" placeholder="'+tr('Pour ma grand-mère, qu\'elle guérisse vite.')+'">'+esc(S.texte)+'</textarea><span class="compte" id="tousCompte">'+S.texte.length+' / 140</span></label>';
+    h+='<label class="tous-champ">'+tr('Signé')+'<input type="text" id="tousSigne" maxlength="30" autocomplete="off" value="'+esc(S.signe)+'" placeholder="'+tr('Prénom, ou vide pour « Anonyme »')+'"></label>';
+    h+='<p class="tous-aide">'+tr('Pas de nom de famille, d\'adresse ni de numéro de téléphone. Chaque étoile est relue par un bénévole avant de s\'allumer.')+'</p>';
     if(S.erreur) h+='<p class="tous-erreur" role="alert">'+esc(S.erreur)+'</p>';
-    h+='<div class="tous-nav"><button type="button" class="bouton plein-or" id="tousEnvoyer"'+(S.envoi?' disabled':'')+'>'+(S.envoi?'Un instant…':'Allumer mon étoile')+'</button></div>';
+    h+='<div class="tous-nav"><button type="button" class="bouton plein-or" id="tousEnvoyer"'+(S.envoi?' disabled':'')+'>'+(S.envoi?tr('Un instant…'):tr('Allumer mon étoile'))+'</button></div>';
     return h+'</div>';
   }
   function brancherEtoile(){
@@ -465,11 +472,11 @@
     var b=document.getElementById('tousEnvoyer');
     if(b) b.addEventListener('click',function(){
       var texte=S.texte.trim();
-      if(texte.length<3){S.erreur='Écris ton intention (quelques mots suffisent).';refaire();document.getElementById('tousTexte').focus();return}
+      if(texte.length<3){S.erreur=tr('Écris ton intention (quelques mots suffisent).');refaire();document.getElementById('tousTexte').focus();return}
       S.envoi=true;S.erreur='';refaire();
       api('etoiles',{method:'POST',prefer:'return=minimal',body:{texte:texte.slice(0,140),signature:S.signe.trim().slice(0,30)||null}})
         .then(function(){S.envoye=true;S.envoi=false;S.texte='';S.signe='';refaire();var h=document.querySelector('.tous-etoile-page h1');if(h)h.focus()})
-        .catch(function(err){S.envoi=false;S.erreur=err.status===429||/trop/i.test(err.message)?'Beaucoup de monde en ce moment : réessaie dans une minute.':'L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie.';refaire()});
+        .catch(function(err){S.envoi=false;S.erreur=err.status===429||/trop/i.test(err.message)?tr('Beaucoup de monde en ce moment : réessaie dans une minute.'):tr('L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie.');refaire()});
     });
   }
 
@@ -483,7 +490,7 @@
         if(donnees.perso===null&&ACTIF&&!chargement){
           chargement=true;
           charger().then(function(){chargement=false;if(/^#creche-de-tous/.test(location.hash)) window.TOUS_rendre()})
-            .catch(function(){chargement=false;var e=document.getElementById('tousEtat'); if(e) e.textContent='La crèche n\'a pas pu être chargée. Vérifiez votre connexion puis rechargez la page.'});
+            .catch(function(){chargement=false;var e=document.getElementById('tousEtat'); if(e) e.textContent=tr('La crèche n\'a pas pu être chargée. Vérifiez votre connexion puis rechargez la page.')});
         }
         return fresque(p[1]);
       }

@@ -509,3 +509,15 @@ html.carte-ouverte header,html.carte-ouverte footer,html.carte-ouverte #mages,ht
 @media (min-width:721px){.carte-tete{padding-top:22px}}
 /* plein écran d'une section : boutons + et − à gauche (le ✕ est à droite) */
 .plein-outils{right:auto;left:max(12px,env(safe-area-inset-left));bottom:14px}
+
+/* --- sélecteur de langue (FR · NL · EN) : en haut à droite ---
+   téléphone et fenêtre étroite : dans l'en-tête, il défile avec la page ; grand écran : dans la barre du menu, toujours visible */
+.langues{position:absolute;z-index:6;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;padding:2px;border:1px solid rgba(201,165,76,.55);border-radius:24px;background:rgba(11,19,34,.88)}
+.langues button{min-width:42px;height:42px;padding:0 6px;border:0;border-radius:21px;background:transparent;color:var(--or-doux);font:400 .82rem/1 'Lato',sans-serif;letter-spacing:.1em;cursor:pointer;touch-action:manipulation}
+.langues button:hover{color:var(--ivoire)}
+.langues button[aria-pressed="true"]{background:var(--or);color:var(--nuit);font-weight:700}
+.langues button:focus-visible{outline-offset:1px}
+@media (min-width:721px){.langues{top:66px;right:16px}}
+@media (min-width:1200px){.langues{position:fixed;top:7px}.langues button{height:40px}}
+/* carte de l'église en plein écran : sous 1200 px il recouvrirait la légende de la carte, on le masque (il reste sur toutes les autres pages) */
+@media (max-width:1199px){html.carte-ouverte .langues{display:none}}

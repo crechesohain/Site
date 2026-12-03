@@ -1,4 +1,4 @@
-# Crèches du monde – Église Saint-Étienne d'Ohain
+# Bethléem à Ohain – Église Saint-Étienne d'Ohain
 
 Site de l'exposition des crèches de Noël, publié sur https://creches-ohain.be (GitHub Pages).
 
