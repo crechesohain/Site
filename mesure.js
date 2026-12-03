@@ -10,6 +10,8 @@
   if(!/^(www\.)?creches-ohain\.be$/.test(location.hostname)) return;
   if(nav.doNotTrack==='1'||window.doNotTrack==='1'||nav.globalPrivacyControl) return;
   if(nav.webdriver||/bot|crawl|spider|preview|headless|lighthouse/i.test(nav.userAgent||'')) return;
+  /* appareils de l'équipe : un navigateur resté connecté au tableau de bord (stats.html, « Rester connecté ») n'est pas compté */
+  try{ if(localStorage.getItem('stats-session')) return; }catch(e){}
 
   function hasard(){
     if(crypto.randomUUID) return crypto.randomUUID();
