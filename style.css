@@ -521,3 +521,76 @@ html.carte-ouverte header,html.carte-ouverte footer,html.carte-ouverte #mages,ht
 @media (min-width:1200px){.langues{position:fixed;top:7px}.langues button{height:40px}}
 /* carte de l'église en plein écran : sous 1200 px il recouvrirait la légende de la carte, on le masque (il reste sur toutes les autres pages) */
 @media (max-width:1199px){html.carte-ouverte .langues{display:none}}
+
+/* =====================================================================
+   Ergonomie du 04/12/2026 : fondus, quatre onglets, photos de section
+   ===================================================================== */
+
+/* --- fondus : d'une page à l'autre et d'une langue à l'autre --- */
+.page{transition:opacity .3s ease}
+.page.sort{opacity:0;transition-duration:.13s}
+.barre nav,.langues{transition:opacity .2s ease}
+body.langue-change .barre nav{opacity:0}
+.plein{animation:plein-arrive .22s ease both}
+@keyframes plein-arrive{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.page,.barre nav,.langues{transition:none}.plein{animation:none}}
+
+/* --- onglets : six liens sur ordinateur, quatre gros onglets au téléphone (index.html : .barre.quatre) --- */
+.barre nav a.tel{display:none}
+@media (max-width:720px){
+  html:has(.barre.quatre){--onglets:76px}
+  .barre.quatre nav a.ordi{display:none}
+  .barre.quatre nav a.tel{display:flex}
+  .barre.quatre nav{max-width:none}
+  .barre.quatre nav a{gap:5px;font-size:1rem;font-weight:400;opacity:1;color:var(--or-doux);border-top-width:3px}
+  .barre.quatre nav a.actif{background:rgba(201,165,76,.16);color:var(--ivoire);font-weight:700}
+  .barre.quatre nav svg{width:28px;height:28px;stroke-width:1.7}
+  .barre.quatre nav a.tel svg{fill:currentColor;stroke:none}
+}
+
+/* --- page « Plus » --- */
+.plus-liens{display:grid;gap:12px;max-width:520px;margin:22px auto 0}
+.plus-liens a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:10px 20px;background-color:var(--ivoire);border-left:3px solid var(--or);border-radius:4px;color:var(--nuit);text-decoration:none;font:600 1.5rem/1.15 'Cormorant Garamond',serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.plus-liens a::after,.vignette::after{content:"";flex:none;width:11px;height:11px;border-top:2.5px solid var(--or-encre);border-right:2.5px solid var(--or-encre);transform:rotate(45deg)}
+.plus-langues{display:flex;gap:10px;max-width:520px;margin:28px auto 0}
+.plus-langues button{flex:1 1 0;min-height:56px;padding:0 6px;border:1.5px solid var(--or);border-radius:28px;background:transparent;color:var(--or-doux);font:400 1.05rem 'Lato',sans-serif;cursor:pointer;touch-action:manipulation}
+.plus-langues button[aria-pressed="true"]{background:var(--or);color:var(--nuit);font-weight:700}
+
+/* --- vignettes des crèches : une flèche à droite montre qu'elles se touchent --- */
+.vignette > div{flex:1 1 auto}
+.vignette::after{margin:0 18px 0 4px}
+
+/* --- page de section au téléphone : en-tête réduit, la photo arrive tout de suite --- */
+@media (max-width:720px){
+  html.tete-courte .espace-astre{height:0}
+  html.tete-courte .expo{display:none}
+  html.tete-courte header{margin-bottom:0;min-height:44px}
+  html.tete-courte .retour{margin-top:-44px;max-width:calc(100% - 150px)}
+  html.tete-courte .titre-section{margin-top:8px;font-size:1.8rem}
+  html.tete-courte .sous-titre{margin:8px 0 14px;letter-spacing:.2em}
+  html.tete-courte .sous-titre::after{display:none}
+}
+
+/* --- photo de section : boutons posés sur la photo --- */
+.visio-cadre{position:relative;margin:0 auto;max-width:100%}
+.visio-outils{position:absolute;z-index:2;right:12px;bottom:12px;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.visio-outils > *{pointer-events:auto}
+.visio-outils .cz{width:52px;height:52px;font-size:30px}
+.vz-agrandir{display:none;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 14px;border-radius:999px;border:2px solid #0f1a2e;background:var(--or-doux);color:#0f1a2e;font:700 1.05rem 'Lato',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.5);cursor:pointer;touch-action:manipulation}
+.vz-agrandir svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media (hover:none){.vz-ordi{display:none}.vz-agrandir{display:inline-flex}.visio-outils{bottom:auto;top:12px}}
+/* numéros toujours lisibles sur la photo ; plus de halo qui pulse sur quarante ronds à la fois */
+.visionneuse .rond{animation:none;box-shadow:0 0 0 3px rgba(15,26,46,.5)}
+.visionneuse .rond.ambiance{box-shadow:0 0 0 3px rgba(15,26,46,.5)}
+/* téléphone, photo en largeur : bande haute qui se fait glisser sur le côté */
+.visio-cadre.bande{margin-left:-18px;margin-right:-18px;max-width:none}
+.visionneuse.bande{overflow-x:auto !important;overflow-y:hidden !important;border-radius:0;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.visionneuse.bande .plan img,.visionneuse.bande .plan::after{border-radius:0}
+.vz-fleche{position:absolute;z-index:2;top:50%;width:52px;height:64px;margin-top:-32px;padding:0;border:2px solid #0f1a2e;background:var(--or-doux);color:#0f1a2e;box-shadow:0 4px 16px rgba(0,0,0,.5);cursor:pointer;touch-action:manipulation}
+.vz-fleche[hidden]{display:none}
+.vz-fleche svg{display:block;width:30px;height:30px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vz-fleche.droite{right:0;border-right:0;border-radius:32px 0 0 32px}
+.vz-fleche.gauche{left:0;border-left:0;border-radius:0 32px 32px 0}
+.vz-fleche.gauche svg{transform:scaleX(-1)}
+/* plein écran : boutons de zoom un peu plus gros */
+.plein-outils .cz{width:64px;height:64px}

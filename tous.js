@@ -195,6 +195,30 @@
   }
   /* noms des personnages du décor (tous-decor.js : aria-label="Joseph", "Le bœuf"…) */
   function nommer(h){return h.replace(/aria-label="([^"]*)"/g,function(m,nom){return 'aria-label="'+tr(nom)+'"'})}
+  /* Emplacements des étoiles dans le ciel, dans l'ordre où elles sont allumées.
+     Le ciel est découpé en cases en quinconce (64 × 46 px, sept rangées, jusqu'au-dessus des personnages). Chaque nouvelle étoile prend une case libre à la fois
+     loin des étoiles déjà posées et proche du centre : les premières entourent l'étoile de Bethléem, bien en vue,
+     sans se coller, puis le ciel se remplit vers les bords. Les cases qui toucheraient l'étoile de Bethléem, le compte à rebours ou le toit
+     de l'étable sont écartées. Renvoie les coins des cases [x, y] ; fresque() y ajoute un petit décalage par étoile. */
+  function placesCiel(n,W){
+    var PX=64, PY=46, cols=Math.max(1,Math.floor((W-70)/PX)), cases=[], cx=W/2;
+    for(var r=0;r<7;r++) for(var q=0;q<cols;q++){
+      var x=14+q*PX+(r%2?PX/2:0), y=30+r*PY, mx=x+12, my=y+7;
+      if(Math.abs(mx-cx)<130&&my<175) continue;   // étoile de Bethléem et compte à rebours
+      if(Math.abs(mx-cx)<205&&my>195) continue;   // toit de l'étable
+      cases.push({x:x,y:y,h:hash('ciel'+q+'x'+r),d:Infinity,c:Math.hypot(mx-cx,(my-150)*1.6)});   // c : distance au centre du ciel
+    }
+    var ordre=[], reste=cases.slice(), total=Math.min(n,cases.length);
+    while(ordre.length<total){
+      var m=0;
+      /* note d'une case : loin des étoiles déjà posées (au-delà de 230 px, ça ne compte plus), mais près du centre.
+         Les premières étoiles se posent donc autour de l'étoile de Bethléem, puis le ciel se remplit vers les bords. */
+      for(var i=1;i<reste.length;i++){ var a=reste[i], b=reste[m], na=Math.min(a.d,230)-a.c*0.5, nb=Math.min(b.d,230)-b.c*0.5; if(na>nb+0.5||(Math.abs(na-nb)<=0.5&&a.h<b.h)) m=i; }
+      var c=reste.splice(m,1)[0]; ordre.push([c.x,c.y]);
+      for(i=0;i<reste.length;i++){ var dd=Math.hypot(reste[i].x-c.x,(reste[i].y-c.y)*1.6); if(dd<reste[i].d) reste[i].d=dd; }   // l'écart vertical compte plus : le ciel est bas et large
+    }
+    return ordre;
+  }
   var choixEtoile=-1;
   function fresque(moi){
     var titreH='<div class="hero"><h1>'+tr('La crèche de tous')+'</h1><div class="lieu">'+tr('Crèche participative')+'</div></div>';
@@ -206,15 +230,14 @@
     var h=titreH+intro+boutons;
     h+='<div class="tous-cadre">';
     h+='<div class="tous-fresque" id="fresque" tabindex="0" aria-label="'+tr('Fresque de la crèche : faites glisser pour la parcourir, pincez ou utilisez la molette pour zoomer')+'"><div class="tous-taille" id="tousTaille" style="width:'+W+'px;height:'+H+'px"><div class="tous-scene" id="tousScene" style="width:'+W+'px;height:'+H+'px">';
-    // ciel : une case par étoile, réparties au hasard (mais toujours au même endroit pour une même étoile)
-    var cols=Math.floor(W/64), lignes=5, cases=[];
-    for(var r=0;r<lignes;r++) for(var q=0;q<cols;q++) cases.push([q,r]);
-    cases.sort(function(a,b){return hash('c'+a[0]+'-'+a[1])-hash('c'+b[0]+'-'+b[1])});
+    // ciel : les étoiles sont éparpillées (voir placesCiel) ; une même étoile garde sa place tant que la scène ne change pas de largeur
+    var ciel=placesCiel(E.length,W);
     E.forEach(function(e,i){
-      var k=cases[i%cases.length], tour=Math.floor(i/cases.length), hh=hash(e.id);
-      var x=k[0]*64+12+(hh%40)+(tour*17)%30, y=34+k[1]*46+((hh>>8)%26)+(tour*11)%20;
-      if(Math.abs(x-W/2)<115&&y<165) y+=120;   // l'étoile de Bethléem et le compte à rebours gardent leur place
-      var t=(hh>>4)%3===0?14:10;
+      if(!ciel.length) return;
+      var k=ciel[i%ciel.length], tour=Math.floor(i/ciel.length), hh=hash(String(e.id));
+      /* ciel plein : le tour suivant se glisse entre les étoiles du précédent (décalage d'une demi-case) */
+      var x=k[0]+(hh%25)+(tour%2)*32+((tour>>1)*9)%20, y=k[1]+((hh>>>8)%15)+(tour%2)*23+((tour>>1)*7)%14;
+      var t=(hh>>>4)%3===0?14:10;
       h+='<button type="button" class="tous-etoile'+(i===choixEtoile?' choisie':'')+'" data-e="'+i+'" style="left:'+x+'px;top:'+y+'px;--t:'+t+'px;--d:'+(2+(hh%28)/10)+'s" aria-label="'+tr('Étoile de {0}',esc(e.signature||tr('Anonyme')))+'"><span></span></button>';
     });
     h+='<div class="tous-bethleem" aria-hidden="true"><i></i><b></b></div>'+compteNoel()+'<div class="tous-sol" aria-hidden="true"></div>';
@@ -310,14 +333,30 @@
     // glisser à la souris
     f.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'||e.button!==0) return; glisse={f:f,x:e.clientX,y:e.clientY,sl:f.scrollLeft,st:f.scrollTop,b:false}; });
     f.addEventListener('click',function(e){ if(glisse&&glisse.b){e.preventDefault();e.stopPropagation()} },true);
-    f.querySelectorAll('.tous-etoile').forEach(function(b){
-      b.addEventListener('click',function(){
-        choixEtoile=+b.dataset.e; var e=donnees.etoiles[choixEtoile];
-        f.querySelectorAll('.tous-etoile.choisie').forEach(function(x){x.classList.remove('choisie')}); b.classList.add('choisie');
-        document.getElementById('intention').innerHTML='<small>'+tr('Étoile allumée par {0}',esc(e.signature||tr('Anonyme')))+'</small><p>'+citer(esc(e.texte))+'</p>';
-        var aide=document.getElementById('tousPleinAide');
-        if(aide) aide.innerHTML='<i>'+citer(esc(e.texte))+'</i> — '+esc(e.signature||tr('Anonyme'));
+    /* Clic sur une étoile : on prend celle dont le centre est le plus proche du pointeur. Les zones de toucher
+       (44 px) de deux étoiles voisines peuvent se recouvrir ; sans cela, c'est la dernière allumée qui gagnait. */
+    var etoiles=[].slice.call(f.querySelectorAll('.tous-etoile'));
+    function choisir(b){
+      choixEtoile=+b.dataset.e; var e=donnees.etoiles[choixEtoile]; if(!e) return;
+      f.querySelectorAll('.tous-etoile.choisie').forEach(function(x){x.classList.remove('choisie')}); b.classList.add('choisie');
+      document.getElementById('intention').innerHTML='<small>'+tr('Étoile allumée par {0}',esc(e.signature||tr('Anonyme')))+'</small><p>'+citer(esc(e.texte))+'</p>';
+      var aide=document.getElementById('tousPleinAide');
+      if(aide) aide.innerHTML='<i>'+citer(esc(e.texte))+'</i> — '+esc(e.signature||tr('Anonyme'));
+    }
+    function plusProche(px,py,rayon){
+      var mieux=null, dmin=rayon;
+      etoiles.forEach(function(b){
+        var r=b.getBoundingClientRect(), d=Math.hypot(px-(r.left+r.width/2),py-(r.top+r.height/2));
+        if(d<dmin){dmin=d;mieux=b}
       });
+      return mieux;
+    }
+    f.addEventListener('click',function(e){
+      var sur=e.target.closest&&e.target.closest('.tous-etoile');
+      if(e.detail===0){ if(sur) choisir(sur); return; }            // clavier : l'étoile qui a le focus
+      if(e.target.closest&&e.target.closest('.tous-perso')) return;
+      var b=plusProche(e.clientX,e.clientY,sur?Infinity:24);       // à côté d'une étoile (24 px) : ça compte aussi
+      if(b) choisir(b);
     });
   }
 

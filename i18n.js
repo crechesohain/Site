@@ -34,7 +34,7 @@
     return String(p==null?'':p).split(' · ').map(function(x){return window.tr(x)}).join(' · ');
   };
   /* guillemets autour d'un texte déjà échappé */
-  window.citer=function(t){return LANGUE==='fr'?'«&nbsp;'+t+'&nbsp;»':'“'+t+'”'};
+  window.citer=function(t){return window.LANGUE==='fr'?'«&nbsp;'+t+'&nbsp;»':'“'+t+'”'};
 
   window.changerLangue=function(l){
     if(!valide(l)) return;
@@ -42,6 +42,12 @@
     /* on recharge la même page (même #), sans le ?lang= de l'adresse, qui sinon reprendrait la main */
     var q=location.search.replace(/^\?/,'').split('&').filter(function(x){return x&&!/^lang=/i.test(x)}).join('&');
     q=q?'?'+q:'';
+    /* app.js sait changer de langue sans recharger la page (fondu) ; sinon, on recharge comme avant */
+    if(window.appliquerLangue){
+      if(q!==location.search){try{history.replaceState(history.state,'',location.pathname+q+location.hash)}catch(e){}}
+      if(l!==window.LANGUE) window.appliquerLangue(l);
+      return;
+    }
     if(q!==location.search) location.replace(location.pathname+q+location.hash);
     else if(l!==LANGUE) location.reload();
   };
