@@ -1,0 +1,6 @@
+# Bethléem à Ohain – tout le site public peut être référencé.
+# Les pages privées (bénévoles, relecture, statistiques) portent leur propre « noindex ».
+User-agent: *
+Allow: /
+
+Sitemap: https://creches-ohain.be/sitemap.xml
