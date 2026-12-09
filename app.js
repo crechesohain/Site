@@ -163,7 +163,7 @@ function majEtoile(y, max) {
 
   /* ---------- pages ---------- */
   function accueil(){
-    document.title=tr('Bethléem à Ohain · Église Saint-Étienne d\'Ohain');
+    document.title=tr('Exposition de crèches de Noël à Ohain (Lasne) · Bethléem à Ohain');
     document.getElementById('numero').textContent='';
     document.getElementById('expo').style.visibility='hidden';
     var h='<div class="hero"><h1>'+tr('Bethléem à Ohain')+'</h1><div class="lieu">'+tr('Église Saint-Étienne d\'Ohain')+'</div>';
