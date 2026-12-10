@@ -131,7 +131,7 @@ function majEtoile(y, max) {
     return 'Origine à préciser';
   }
   function vignette(c,num){
-    return '<a class="vignette" href="#'+c.id+'"><img src="/mini/'+c.photo+'" alt="" width="92" height="92" decoding="async">'+(num?'<i>'+num+'</i>':'')+'<div><b>'+esc(c.titre)+'</b><span>'+(c.type==='ambiance'?tr('Mise en ambiance')+' · ':'')+esc(c.pays)+'</span></div></a>';
+    return '<a class="vignette" href="#'+c.id+'"><img src="/mini/'+c.photo+'" alt="" width="92" height="92" loading="lazy" decoding="async">'+(num?'<i>'+num+'</i>':'')+'<div><b>'+esc(c.titre)+'</b><span>'+(c.type==='ambiance'?tr('Mise en ambiance')+' · ':'')+esc(c.pays)+'</span></div></a>';
   }
   function carte(h){return '<article class="carte"><div class="contenu texte">'+h+'</div></article>'}
   function titre(t,sous){
@@ -735,7 +735,8 @@ function majEtoile(y, max) {
       if(bande){
         if(m&&m.bande) visio.scrollLeft=Math.max(0,m.fx*st.w-dispo/2);
         if(aide&&!aide.dataset.bande){aide.dataset.bande='1';aide.textContent=tr('Faites glisser la photo sur le côté pour voir la suite. Touchez un numéro pour en savoir plus.');typo(aide)}
-        hd(img);
+        /* photo HD (2,5 à 3 Mo) seulement si la photo normale serait floue à cette taille sur cet écran */
+        if(st.w*(window.devicePixelRatio||1)>img.naturalWidth*1.25) hd(img);
       }
       majFleches();
     }
@@ -881,15 +882,13 @@ function majEtoile(y, max) {
     });
   }
 
-  /* ---------- galerie : les vignettes apparaissent toutes ensemble ---------- */
-  var prechargees=[];
-  function precharger(){
-    creches.forEach(function(c){var i=new Image();i.decoding='async';i.src='/mini/'+c.photo;prechargees.push(i)});
-    sections.forEach(function(s){var i=new Image();i.src='/mini/'+s.photo;prechargees.push(i)});
-  }
+  /* ---------- galerie : les vignettes du premier écran apparaissent ensemble ----------
+     les vignettes ne sont plus préchargées à l'ouverture du site (4 Mo) : chacune se charge
+     quand elle arrive à l'écran ; on n'attend que celles qui sont déjà visibles */
   function fondu(){
     document.querySelectorAll('.liste').forEach(function(l){
-      var imgs=[].slice.call(l.querySelectorAll('img'));
+      var bas=window.innerHeight*1.2;
+      var imgs=[].slice.call(l.querySelectorAll('img')).filter(function(i){var r=i.getBoundingClientRect();return r.top<bas&&r.bottom>0});
       if(!imgs.length||imgs.every(function(i){return i.complete})) return;
       l.classList.add('attente');
       var fini=false;
@@ -1035,7 +1034,6 @@ function majEtoile(y, max) {
 
   fichiers(LANGUE).then(function(d){
     installer(LANGUE,d); rendre(); montrerPage();
-    (window.requestIdleCallback||setTimeout)(precharger);
   });
   setTimeout(montrerPage,4000); /* filet de sécurité : la page ne reste jamais invisible */
   addEventListener('hashchange',changerPage);
