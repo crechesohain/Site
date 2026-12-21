@@ -4,6 +4,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--nuit);overflow:hidden}
 body{font:500 19px/1.4 Fredoka,system-ui,sans-serif;color:var(--ivoire)}
+a{color:inherit;text-decoration:none}
 button,label{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 #vue:focus{outline:none}
@@ -86,6 +87,7 @@ h1{font-weight:600;font-size:clamp(28px,8.4vw,38px);line-height:1.12}
 @keyframes lueur{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 .panneau{position:relative;width:100%;padding:10px 20px max(18px,env(safe-area-inset-bottom));background:linear-gradient(#1a2b4f,#0f1a2e)}
 .panneau h2{font-size:17px;font-weight:600;color:var(--or-doux);margin-bottom:4px}
+.panneau h2 small{display:block;font-size:13px;font-weight:500;color:#b9c6e4}
 .panneau .dit{min-height:5.6em;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
 .points{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
 .points i{width:11px;height:11px;border-radius:50%;background:#ffffff33;transition:.4s}
@@ -146,5 +148,6 @@ h1{font-weight:600;font-size:clamp(28px,8.4vw,38px);line-height:1.12}
 #etincelles{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
 #etincelles svg{position:absolute;width:22px;height:22px;margin:-11px;fill:#ffe6a3;animation:jaillit 1.3s cubic-bezier(.1,.7,.4,1) both}
 @keyframes jaillit{0%{transform:scale(0)}25%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(var(--e));opacity:0}}
-@media(max-height:640px){.hautmasc{height:38px}.cherche{gap:9px}.cherche button{padding:7px 10px}.cherche .vig{width:56px}[data-ecran=accueil] h1{font-size:25px}.bulle{font-size:19px;padding:12px 18px}body{font-size:17px}.gros{min-height:54px;font-size:19px}.dit{font-size:19px}.panneau .dit{min-height:4.2em}.cmd button.p{width:64px;height:64px}.cmd button{width:54px;height:54px}}
+@media(max-height:640px){.hautmasc{height:38px}.cherche{gap:9px}.cherche button{padding:7px 10px}.cherche .vig{width:56px}[data-ecran=accueil] h1{font-size:25px}.bulle{font-size:19px;padding:12px 18px}body{font-size:17px}.gros{min-height:54px;font-size:19px}.dit{font-size:19px}.panneau h2 small{display:block;font-size:13px;font-weight:500;color:#b9c6e4}
+.panneau .dit{min-height:4.2em}.cmd button.p{width:64px;height:64px}.cmd button{width:54px;height:54px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}.plan div{transition:none}#mascotte{transition-duration:.3s}#mascotte.parle .ouverte{transform:none}}
