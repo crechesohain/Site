@@ -64,7 +64,8 @@
     2:{x:273,y:872,d:'M222 792 Q250 812 264 842'},
     3:{x:96,y:420,d:'M262 842 Q262 706 200 694 Q92 690 92 600 L95 456'},
     4:{x:441,y:420,d:'M128 414 Q273 372 406 414'}};
-  var LIENS={perso:'https://creches-ohain.be/#creer',etoile:'https://creches-ohain.be/#etoile'};
+  var LIENS={perso:'#creer',etoile:'#etoile'};
+  function lien(a){return 'https://creches-ohain.be/?lang='+E.lang+a}
   function photo(f){return f.charAt(0)==='@'?'enfants/img/'+f.slice(1)+'.jpg':PHOTO+f+'.jpg'}
 
   var $=function(s,r){return (r||document).querySelector(s)};
@@ -76,7 +77,7 @@
   function T(){return window.PARCOURS_TEXTES[E.lang]}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   /* espaces insécables devant la ponctuation double (français) */
-  function typo(s){return esc(s).replace(/ ([!?:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')}
+  function typo(s){return E.lang!=='fr'?esc(s):esc(s).replace(/ ([!?:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')}
   function garder(){try{localStorage.setItem('enfants',JSON.stringify({lang:E.lang,etape:E.etape,ecran:E.ecran,scene:E.scene,branches:E.branches,court:E.court,t:Date.now()}))}catch(e){}}
   function lireGarde(){try{var g=JSON.parse(localStorage.getItem('enfants'));return g&&Date.now()-g.t<6*3600e3&&window.PARCOURS_TEXTES[g.lang]?g:null}catch(e){return null}}
 
@@ -206,7 +207,7 @@
   /* attend que toutes les voix d'une étape soient là ; montre l'avancement dans el */
   function quandPret(e,el,suite){
     var l=charger(e), t=tour, depuis=Date.now();
-    function part(){return l.filter(function(x){return x.fini}).length/(l.length||1)}
+    function part(){return l.length?l.filter(function(x){return x.fini}).length/l.length:1}
     if(part()>=1) return suite();
     el.innerHTML='<span class="attente"><b>'+typo(T().ui.attente)+'</b><i><u></u></i><button type="button" class="petit" hidden>'+T().ui.quandMeme+'</button></span>';
     var b=$('button',el), h=setInterval(function(){
@@ -292,12 +293,12 @@
     E.ecran=nom; app.dataset.ecran=nom; document.documentElement.lang=E.lang;
     var vieux=$('.ecran:not(.sort)',vue); if(vieux){vieux.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});vieux.classList.add('sort');setTimeout(function(){vieux.remove()},320)}
     var d=document.createElement('section'); d.className='ecran'; d.innerHTML=html; vue.appendChild(d);
-    $('#btnLangue').textContent=E.lang.toUpperCase(); $('#btnLangue').setAttribute('aria-label',T().ui.langue);
+    document.title=T().ui.titre+' · '+T().ui.nom; $('#btnLangue').textContent=E.lang.toUpperCase(); $('#btnLangue').setAttribute('aria-label',T().ui.langue);
     $('#hautTitre').textContent=nom==='accueil'?'':T().etapes[E.etape].titre;
     progres(); if(nom!=='langue'&&nom!=='accueil') garder();
     vue.focus({preventScroll:true}); return d;
   }
-  function phraseDans(el){return function(i,t,qui){el.innerHTML='<span'+(qui?' class="perso"':'')+'>'+(qui?'<b>'+esc(T().personnages[qui])+'</b>':'')+typo(qui?'« '+t+' »':t)+'</span>'}}
+  function phraseDans(el){return function(i,t,qui){el.innerHTML='<span'+(qui?' class="perso"':'')+'>'+(qui?'<b>'+esc(T().personnages[qui])+'</b>':'')+typo(qui?(E.lang==='fr'?'« '+t+' »':'“'+t+'”'):t)+'</span>'}}
   function clic(el,f){if(el) el.addEventListener('click',f)}
 
   function langue(){
@@ -538,7 +539,7 @@
   }
   function choix(c){E.court=c;oublier(c?/\/2-\d|s-01-|rameaux/:/\/2c-/);charger(2);route()}
   function fin(){
-    var u=T().ui, d=ecran('fin','<div style="height:31dvh;flex:none"></div><h1 style="font-size:clamp(24px,7vw,31px)">'+typo(u.fin)+'</h1><p class="dit" aria-live="polite" style="margin:12px 0"></p><div class="pousse"></div><a class="gros" href="'+LIENS.perso+'">'+u.perso+IC.suite+'</a><a class="gros doux" href="'+LIENS.etoile+'">'+u.etoile+'</a><button type="button" class="petit" id="re">'+u.recommencer+'</button>');
+    var u=T().ui, d=ecran('fin','<div style="height:31dvh;flex:none"></div><h1 style="font-size:clamp(24px,7vw,31px)">'+typo(u.fin)+'</h1><p class="dit" aria-live="polite" style="margin:12px 0"></p><div class="pousse"></div><a class="gros" href="'+lien(LIENS.perso)+'">'+u.perso+IC.suite+'</a><a class="gros doux" href="'+lien(LIENS.etoile)+'">'+u.etoile+'</a><button type="button" class="petit" id="re">'+u.recommencer+'</button>');
     $('#hautTitre').textContent=u.titre;
     place(L()/2,H()*.24,1.05); plusTard(function(){fete();etincelles(L()/2,H()*.24,34);carillon()},700);
     plusTard(function(){dire('5-fin',{phrase:phraseDans($('.dit',d))})},1900);
@@ -565,5 +566,7 @@
   });
   addEventListener('pagehide',taire);
   charger(0); /* dès l'ouverture de la page des enfants, pendant le choix de la langue */
-  langue();
+  /* arrivée depuis le site (bandeau de l'accueil) : ?lang=nl ouvre directement dans la bonne langue */
+  var dem=/[?&]lang=(fr|nl|en)(?:&|$)/i.exec(location.search);
+  if(dem&&window.PARCOURS_TEXTES[dem[1].toLowerCase()]){E.lang=dem[1].toLowerCase();accueil()} else langue();
 })();

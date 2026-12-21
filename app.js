@@ -170,10 +170,26 @@ function majEtoile(y, max) {
     var dates=champSite('dates'), horaires=champSite('horaires');
     if(dates) h+='<div class="dates">'+esc(dates)+'</div>';
     if(horaires&&horaires.length) h+='<div class="horaires">'+[].concat(horaires).map(function(l){return '<div>'+esc(l)+'</div>'}).join('')+'</div>';
-    h+='</div>';
+    h+='</div>'+bandeauEnfants();
     h+='<p class="intro">'+tr('Plus de trois cents crèches venues des quatre coins du monde racontent la naissance de Jésus avec les couleurs, les matières et les visages de chaque peuple. Scannez le QR code de chaque section, puis touchez une crèche pour découvrir son histoire.')+'</p>';
     h+=temoignage();
     return h;
+  }
+
+  /* ---------- invitation à la visite des enfants (page à part : enfants.html) ----------
+     Un simple lien et un dessin : rien de la visite (voix, photos, police) n'est chargé ici. */
+  function bandeauEnfants(){
+    var br='M74 80 Q90 62 94 16 Q100 2 106 16 Q110 62 126 80 Q100 104 74 80Z', b='', i;
+    for(i=0;i<4;i++) b+='<path d="'+br+'" transform="rotate('+i*90+' 100 100)" fill="url(#beB)"/>';
+    return '<a class="b-enfants" href="/enfants.html?lang='+LANGUE+'"><svg class="b-etoile" viewBox="0 0 200 200" aria-hidden="true"><defs>'+
+      '<radialGradient id="beB" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="96"><stop offset=".3" stop-color="#ffe08a"/><stop offset="1" stop-color="#dca945"/></radialGradient>'+
+      '<radialGradient id="beC" cx=".42" cy=".34" r=".75"><stop offset="0" stop-color="#fff6d2"/><stop offset=".55" stop-color="#ffdf85"/><stop offset="1" stop-color="#f3bf52"/></radialGradient>'+
+      '<linearGradient id="beQ" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="-22" y2="196"><stop offset="0" stop-color="#ffe6a3" stop-opacity=".8"/><stop offset="1" stop-color="#ffe6a3" stop-opacity="0"/></linearGradient></defs>'+
+      '<g fill="url(#beQ)"><path d="M84 78 Q30 116 -34 142 Q36 142 92 108Z"/><path d="M88 88 Q40 150 -12 196 Q62 162 108 116Z"/><path d="M98 98 Q74 160 40 218 Q100 170 122 112Z"/></g>'+b+
+      '<circle cx="100" cy="100" r="43" fill="url(#beC)"/><g fill="#ff9d7a" opacity=".55"><ellipse cx="72" cy="109" rx="8" ry="5.5"/><ellipse cx="128" cy="109" rx="8" ry="5.5"/></g>'+
+      '<g class="b-yeux"><g fill="#33260f"><ellipse cx="84" cy="93" rx="7.5" ry="10"/><ellipse cx="116" cy="93" rx="7.5" ry="10"/></g><g fill="#fff"><circle cx="86.5" cy="89" r="3.2"/><circle cx="118.5" cy="89" r="3.2"/></g></g>'+
+      '<path d="M87 109 Q100 113 113 109 Q113 128 100 128 Q87 128 87 109Z" fill="#6b2a1c"/><path d="M93 123 Q100 116 107 123 Q104 128 100 128 Q96 128 93 123Z" fill="#ff8f7a"/></svg>'+
+      '<span class="b-texte"><span class="b-pour">'+tr('Pour les enfants')+'</span><span class="b-titre">'+tr('Suis l\'étoile&nbsp;!')+'</span><span class="b-quoi">'+tr('Une visite guidée à regarder et à écouter, racontée par l\'étoile des Rois mages.')+'</span><span class="b-bouton">'+tr('Commencer la visite')+'</span></span></a>';
   }
 
   var filtre='';
