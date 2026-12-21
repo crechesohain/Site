@@ -386,19 +386,58 @@
   }
   function scan(){
     var u=T().ui;
-    var d=ecran('scan','<h1 style="font-size:clamp(23px,6.6vw,29px)">'+u.cherche+'</h1><div class="viseur"><div class="fant">'+carte()+'</div><video playsinline muted></video><div class="halo"></div><div class="coin"></div></div><p class="info" aria-live="polite"></p>'+
+    var d=ecran('scan','<h1 style="font-size:clamp(23px,6.6vw,29px)">'+u.cherche+'</h1><div class="viseur"><div class="fant">'+carte()+'</div><video playsinline muted></video><div class="halo"></div><div class="coin"></div><svg class="vu" aria-hidden="true"><path/></svg><b class="consigne" aria-live="polite"></b></div><p class="info" aria-live="polite"></p>'+
       '<label class="gros" id="lPhoto" hidden style="display:none">'+IC.photo+u.photo+'<input type="file" accept="image/*" capture="environment" id="fPhoto" style="position:absolute;opacity:0;width:1px;height:1px"></label>'+
       '<button type="button" class="petit" id="sans" style="visibility:hidden">'+u.sans+'</button>'+(APERCU?'<button type="button" class="petit" id="simu">'+u.simuler+'</button>':''));
-    var info=$('.info',d), video=$('video',d), dernier='', fini=false;
+    var info=$('.info',d), video=$('video',d), vis=$('.viseur',d), con=$('.consigne',d), dernier='', fini=false, mauvais=0;
     plusTard(function(){var r=$('.viseur',d).getBoundingClientRect(),z=app.getBoundingClientRect();place(r.right-z.left-18,r.top-z.top+14,.5,'cherche-mode')},80);
-    function trouve(txt){
+    function trouve(txt,coins){
       if(fini) return; var n=lire(txt);
-      if(n===E.etape){fini=true;return bravo()}
+      if(n===E.etape){fini=true;return coins?attrape(coins):bravo()}
+      mauvais=Date.now();
       if(txt===dernier) return; dernier=txt; setTimeout(function(){dernier=''},6000);
       dire(n?'autreEtape':'autreCode',{phrase:function(i,t){info.innerHTML=typo(V.phrases.slice(0,i+1).map(function(p){return p.t}).join(' '))}});
     }
+    /* le QR code est lu : l'image se fige, un halo vert l'entoure, puis « Bravo ! » */
+    function attrape(c){
+      var W=vis.clientWidth,H2=vis.clientHeight,k=Math.max(W/video.videoWidth,H2/video.videoHeight),mx=0,my=0;
+      var q=c.map(function(p){return [(p.x-video.videoWidth/2)*k+W/2,(p.y-video.videoHeight/2)*k+H2/2]});
+      q.forEach(function(p){mx+=p[0]/4;my+=p[1]/4});
+      q=q.map(function(p){return ((p[0]-mx)*1.16+mx).toFixed(1)+' '+((p[1]-my)*1.16+my).toFixed(1)});
+      var v=$('.vu',d); v.setAttribute('viewBox','0 0 '+W+' '+H2); $('path',v).setAttribute('d','M'+q.join('L')+'Z');
+      video.pause(); vis.classList.add('ok'); con.textContent=u.tenu; ding(3); if(navigator.vibrate) navigator.vibrate(60);
+      taire(); info.textContent=''; plusTard(bravo,1100);
+    }
+    /* consignes en direct, d'après ce que voit la caméra */
+    function guide(){
+      var w=300,h=Math.round(w*vis.clientHeight/vis.clientWidth),c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),t=tour,vu='',fois=0,change=0,rien=Date.now();
+      c.width=w;c.height=h;
+      /* deuxième lecture, à plusieurs tailles : de très près, le grain du papier plastifié gêne la première */
+      var tailles=[300,200,420,150], tour2=0, occupe=false, moteur=QrScanner.createQrEngine();
+      function relire(lw,lh){
+        if(occupe||fini) return; occupe=true;
+        var z=tailles[tour2++%tailles.length],b=document.createElement('canvas'),k=z/lw; b.width=z;b.height=Math.round(lh*k);
+        b.getContext('2d').drawImage(video,(video.videoWidth-lw)/2,(video.videoHeight-lh)/2,lw,lh,0,0,b.width,b.height);
+        moteur.then(function(q){return QrScanner.scanImage(b,{returnDetailedScanResult:true,qrEngine:q})}).then(function(q){
+          if(t===tour) trouve(q.data,q.cornerPoints.map(function(p){return {x:p.x/k+(video.videoWidth-lw)/2,y:p.y/k+(video.videoHeight-lh)/2}}));
+        }).catch(function(){}).then(function(){occupe=false});
+      }
+      var hor=setInterval(function(){
+        if(t!==tour||fini) return clearInterval(hor);
+        if(!video.videoWidth) return;
+        var k=Math.max(w/video.videoWidth,h/video.videoHeight),lw=w/k,lh=h/k;
+        relire(lw,lh);
+        x.drawImage(video,(video.videoWidth-lw)/2,(video.videoHeight-lh)/2,lw,lh,0,0,w,h);
+        var px=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h); for(var i=0,j=0;i<g.length;i++,j+=4) g[i]=(px[j]*77+px[j+1]*150+px[j+2]*29)>>8;
+        var m=PARCOURS_VISEUR.consigne(PARCOURS_VISEUR.repere(g,w,h),w), n=Date.now();
+        if(m!=='vise') rien=n; else if(n-rien>5000&&(n-rien)%8000>4000) m='cherche'; /* rien en vue depuis un moment */
+        if(n-mauvais<3500) m='';
+        fois=m===vu?fois+1:1; vu=m;
+        if(fois>=2&&con.dataset.m!==m&&n-change>700){change=n;con.dataset.m=m;con.textContent=m?u.guide[m]:'';vis.classList.toggle('presque',m==='stable')}
+      },200);
+    }
     function sansCamera(){
-      if(fini) return; fermerCamera(); video.remove(); $('.halo',d).remove(); $('.fant',d).style.opacity=1;
+      if(fini) return; fermerCamera(); video.remove(); con.remove(); $('.halo',d).remove(); $('.fant',d).style.opacity=1;
       info.textContent=u.sansCamera; $('#lPhoto').style.display=''; $('#sans').style.visibility='';
     }
     clic($('#sans'),function(){fini=true;bravo()}); clic($('#simu'),function(){fini=true;bravo()});
@@ -409,9 +448,9 @@
     });
     if(!window.QrScanner||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return sansCamera();
     var t=tour;
-    lecteur=new QrScanner(video,function(r){trouve(r.data)},{returnDetailedScanResult:true,preferredCamera:'environment',maxScansPerSecond:8,
+    lecteur=new QrScanner(video,function(r){trouve(r.data,r.cornerPoints)},{returnDetailedScanResult:true,preferredCamera:'environment',maxScansPerSecond:8,
       calculateScanRegion:function(v){var w=v.videoWidth,h=v.videoHeight,c=Math.round(Math.min(w,h)*.96);return{x:Math.round((w-c)/2),y:Math.round((h-c)/2),width:c,height:c,downScaledWidth:560,downScaledHeight:560}},onDecodeError:function(){}});
-    lecteur.start().then(function(){if(t!==tour) return; $('.fant',d).style.opacity=0}).catch(function(){if(t===tour) sansCamera()});
+    lecteur.start().then(function(){if(t!==tour) return; $('.fant',d).style.opacity=0; guide()}).catch(function(){if(t===tour) sansCamera()});
     plusTard(function(){ if(!fini&&$('#lPhoto').style.display==='none'){$('#sans').style.visibility='';dire('aide',{phrase:function(i,t){info.innerHTML=typo(t)}})}},30000);
   }
 
