@@ -38,6 +38,7 @@ h1{font-weight:600;font-size:clamp(28px,8.4vw,38px);line-height:1.12}
 .gros svg{width:28px;height:28px;flex:none}
 .petit{min-height:46px;margin-top:12px;padding:8px 18px;border-radius:23px;font-size:16px;color:var(--or-doux);text-decoration:underline;text-underline-offset:4px}
 
+.gros small{display:block;font-size:15px;font-weight:500;line-height:1.25}
 /* langue */
 .langues{width:100%;display:flex;flex-direction:column;align-items:center}
 .langues .gros{min-height:70px;font-size:25px}
@@ -154,3 +155,6 @@ h1{font-weight:600;font-size:clamp(28px,8.4vw,38px);line-height:1.12}
 @media(max-height:640px){.hautmasc{height:38px}.cherche{gap:9px}.cherche button{padding:7px 10px}.cherche .vig{width:56px}[data-ecran=accueil] h1{font-size:25px}.bulle{font-size:19px;padding:12px 18px}body{font-size:17px}.gros{min-height:54px;font-size:19px}.dit{font-size:19px}.panneau h2 small{display:block;font-size:13px;font-weight:500;color:#b9c6e4}
 .panneau .dit{min-height:4.2em}.cmd button.p{width:64px;height:64px}.cmd button{width:54px;height:54px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}.plan div{transition:none}#mascotte{transition-duration:.3s}#mascotte.parle .ouverte{transform:none}}
+
+[data-ecran=fin] .dit{min-height:0;flex:0 1 auto}
+@media(max-height:640px){[data-ecran=fin] .gros+.gros{margin-top:11px}[data-ecran=fin] .petit{min-height:34px;margin-top:8px;padding:4px 18px}[data-ecran=avant] h1{font-size:24px}}

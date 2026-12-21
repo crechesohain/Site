@@ -51,6 +51,8 @@
     [{f:'s-14-6',x:45,y:45,z:1.15,p:0},{f:'s-14-j1',x:65,y:64,z:1.45,p:2},{f:'s-14-j2',x:58,y:82,z:1.4,p:3},{f:'s-14-j3',x:30,y:62,z:1.5,p:4},{f:'s-14-6',x:40,y:60,z:1.3,p:5},{f:'s-14-j1',x:65,y:68,z:1.8,p:7}],
     [{f:'s-14-3',x:62,y:68,z:1.4,p:0},{f:'s-14-j1',x:65,y:68,z:1.5,p:2}]
   ]};
+  /* version courte et douce de la vie de Jésus : aucune image de la croix */
+  var COURT=[SCENES[2][0],SCENES[2][2],SCENES[2][5],SCENES[2][6],SCENES[2][8],SCENES[2][10],SCENES[2][12],SCENES[2][21],[{f:'s-01-22',x:50,y:45,z:1.3,p:0},{f:'s-01-23',x:60,y:45,z:1.3,p:3}]];
   /* étape longue : première scène de chaque partie ; une respiration entre deux parties */
   var PARTIES={2:[0,2,4,10,17,21]};
   var INDICES={1:[['s-02-3',33,93,4.2],['s-02-5',31,58,4],['s-02-4',30,9,4.6]],
@@ -67,12 +69,15 @@
 
   var $=function(s,r){return (r||document).querySelector(s)};
   var app=$('#app'), vue=$('#vue'), masc=$('#mascotte');
-  var E={lang:'fr',etape:1,ecran:'langue',scene:0,trouves:[],branches:0};
+  var E={lang:'fr',etape:1,ecran:'langue',scene:0,trouves:[],branches:0,court:null};
+  function court(){return E.etape===2&&E.court===true}
+  function lesScenes(){return court()?COURT:SCENES[E.etape]}
+  function prefixe(){return E.etape+(court()?'c':'')}
   function T(){return window.PARCOURS_TEXTES[E.lang]}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   /* espaces insécables devant la ponctuation double (français) */
   function typo(s){return esc(s).replace(/ ([!?:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')}
-  function garder(){try{localStorage.setItem('enfants',JSON.stringify({lang:E.lang,etape:E.etape,ecran:E.ecran,scene:E.scene,branches:E.branches,t:Date.now()}))}catch(e){}}
+  function garder(){try{localStorage.setItem('enfants',JSON.stringify({lang:E.lang,etape:E.etape,ecran:E.ecran,scene:E.scene,branches:E.branches,court:E.court,t:Date.now()}))}catch(e){}}
   function lireGarde(){try{var g=JSON.parse(localStorage.getItem('enfants'));return g&&Date.now()-g.t<6*3600e3&&window.PARCOURS_TEXTES[g.lang]?g:null}catch(e){return null}}
 
   /* ---------- dessins ---------- */
@@ -92,7 +97,7 @@
       '<radialGradient id="gBr" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="96"><stop offset=".3" stop-color="#ffd978"/><stop offset="1" stop-color="#d9a441"/></radialGradient>'+
       '<radialGradient id="gOn" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="96"><stop offset=".3" stop-color="#ffe9a8"/><stop offset="1" stop-color="#fffbe6"/></radialGradient>'+
       '<radialGradient id="gCo" cx=".42" cy=".34" r=".75"><stop offset="0" stop-color="#fff6d2"/><stop offset=".55" stop-color="#ffdf85"/><stop offset="1" stop-color="#f3bf52"/></radialGradient>'+
-      '<radialGradient id="gAu"><stop offset="0" stop-color="#ffe6a3" stop-opacity=".6"/><stop offset="1" stop-color="#ffe6a3" stop-opacity="0"/></radialGradient>'+
+      '<radialGradient id="gAu"><stop offset="0" stop-color="#ffe6a3" stop-opacity=".6"/><stop offset=".35" stop-color="#ffe6a3" stop-opacity=".27"/><stop offset=".68" stop-color="#ffe6a3" stop-opacity="0"/></radialGradient>'+
       '<linearGradient id="gQu" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="-22" y2="196"><stop offset="0" stop-color="#ffe6a3" stop-opacity=".85"/><stop offset="1" stop-color="#ffe6a3" stop-opacity="0"/></linearGradient></defs>'+
       '<circle class="aura" cx="100" cy="100" r="128" fill="url(#gAu)"/>'+
       '<g class="queue" fill="url(#gQu)"><path d="M84 78 Q30 116 -34 142 Q36 142 92 108Z"/><path d="M88 88 Q40 150 -12 196 Q62 162 108 116Z"/><path d="M98 98 Q74 160 40 218 Q100 170 122 112Z"/></g>'+
@@ -166,7 +171,7 @@
     var x=STOCK[adr];
     if(x&&x.rate){x=null}
     if(!x){
-      x=STOCK[adr]={go:function(){return insiste(function(){
+      x=STOCK[adr]={adr:adr,go:function(){return insiste(function(){
         if(/\.jpg$/.test(adr)) return new Promise(function(ok,non){var im=new Image();im.onload=ok;im.onerror=non;im.src=adr;x.im=im});
         var ab=window.AbortController?new AbortController():null, t=setTimeout(function(){if(ab)ab.abort()},60000);
         return fetch(adr,ab?{signal:ab.signal}:{}).then(function(q){if(!q.ok)throw 0;return q.blob()}).then(function(b){clearTimeout(t);x.url=URL.createObjectURL(b.type.indexOf('audio')===0?b:new Blob([b],{type:'audio/mpeg'}))},function(e){clearTimeout(t);throw e});
@@ -177,17 +182,27 @@
     return x;
   }
   function clesVoix(e){ /* 0 : accueil et petites phrases ; 1 à 4 : une crèche et le chemin vers la suivante */
-    return Object.keys((window.PARCOURS_VOIX||{})[E.lang]||{}).filter(function(c){
-      var n=/^(\d)-(.+)$/.exec(c);
-      return e===0?!n||c==='1-route':n&&(+n[1]===e&&n[2]!=='route'||+n[1]===e+1&&(n[2]==='route'||n[2]==='fin'));
+    var l=Object.keys((window.PARCOURS_VOIX||{})[E.lang]||{}).filter(function(c){
+      var n=/^(\d)(c?)-(.+)$/.exec(c), chemin=n&&/^(route|avant|age|fin)$/.test(n[3]);
+      if(e===0) return !n||c==='1-route';
+      if(!n) return false;
+      if(chemin) return +n[1]===e+1;
+      if(+n[1]!==e) return false;
+      if(e!==2||E.court===null) return true;            /* vie de Jésus, version pas encore choisie : les deux */
+      return E.court?!!n[2]||n[3]==='chercher':!n[2];
     });
+    function rang(c){return /-(route|avant|age)$/.test(c)?0:/^2c/.test(c)?1:2}
+    return e===2||e===1?l.map(function(c,i){return [rang(c),i,c]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(x){return x[2]}):l;
   }
   function charger(e){ /* la première photo et toutes les voix d'abord, puis les autres photos */
     if(e>4) return [];
-    var v=(e?SCENES[e][0]:[]).map(function(q){return prendre(photo(q.f))}).concat(clesVoix(e).map(function(c){return prendre(adresse(c))}));
-    if(e) SCENES[e].forEach(function(sc){sc.forEach(function(q){prendre(photo(q.f))})});
+    var sc=e===2&&E.court?COURT:SCENES[e];
+    var v=(e?sc[0]:[]).map(function(q){return prendre(photo(q.f))}).concat(clesVoix(e).map(function(c){return prendre(adresse(c))}));
+    if(e) sc.forEach(function(x){x.forEach(function(q){prendre(photo(q.f))})});
     return v;
   }
+  /* retire de la file ce qui ne servira plus (crèche passée, autre version) */
+  function oublier(re){file=file.filter(function(x){if(!re.test(x.adr)) return true;delete STOCK[x.adr];return false})}
   /* attend que toutes les voix d'une étape soient là ; montre l'avancement dans el */
   function quandPret(e,el,suite){
     var l=charger(e), t=tour, depuis=Date.now();
@@ -296,7 +311,7 @@
   }
 
   function accueil(){
-    var u=T().ui, g=lireGarde(), peut=g&&g.lang===E.lang&&(g.etape>1||['route','scan','recit','souffle','chercher','priere','fin'].indexOf(g.ecran)>=0);
+    var u=T().ui, g=lireGarde(), peut=g&&g.lang===E.lang&&(g.etape>1||['avant','age','route','scan','recit','souffle','chercher','priere','fin'].indexOf(g.ecran)>=0);
     var d=ecran('accueil','<p class="nomexpo">'+u.nom+'</p><h1>'+u.titre+'</h1><div class="sousmasc"><div class="bulle" aria-live="polite">'+typo(u.bulle)+'</div></div><div class="pousse"></div><div class="actions" style="width:100%;display:flex;flex-direction:column;align-items:center"></div>');
     charger(0); charger(peut?g.etape:1);
     var bulle=$('.bulle',d), act=$('.actions',d);
@@ -307,15 +322,15 @@
       if(!act.children.length) plusTard(function(){
         quandPret(0,act,function(){
         act.innerHTML='<button type="button" class="gros" id="go">'+u.commencer+IC.suite+'</button>'+(peut?'<button type="button" class="petit" id="rep">'+u.reprendre+'</button>':'');
-        clic($('#go'),bienvenue); clic($('#rep'),function(){E.etape=g.etape;E.scene=g.scene||0;E.branches=g.branches||0;reprise(g.ecran)});
+        clic($('#go'),bienvenue); clic($('#rep'),function(){E.etape=g.etape;E.scene=g.scene||0;E.branches=g.branches||0;E.court=g.court===undefined?null:g.court;reprise(g.ecran)});
         });
       },900);
     };
   }
-  function reprise(e){ if(e==='recit') recit(E.scene); else if(e==='souffle') recit(E.scene); else if(e==='chercher') chercher(); else if(e==='priere') apresCherche(); else if(e==='fin') fin(); else route(); }
+  function reprise(e){ if(e==='recit') recit(E.scene); else if(e==='souffle') recit(E.scene); else if(e==='chercher') chercher(); else if(e==='priere') apresCherche(); else if(e==='fin') fin(); else if(e==='avant'||e==='age') avant(); else route(); }
 
   function bienvenue(){
-    masc.onclick=null; E.etape=1;E.scene=0;E.branches=0;
+    masc.onclick=null; E.etape=1;E.scene=0;E.branches=0;E.court=null;
     var u=T().ui, d=ecran('bienvenue','<div style="height:44dvh;flex:none"></div><p class="dit" aria-live="polite"></p><div class="pousse"></div><button type="button" class="gros" id="ok">'+u.suivant+IC.suite+'</button>');
     $('#hautTitre').textContent=u.titre;
     place(L()/2,H()*.31,1.35);
@@ -386,18 +401,18 @@
     place(L()/2,H()*.36,1.55); carillon();
     plusTard(function(){etincelles(L()/2,H()*.36,34);fete()},premiere?500:200);
     plusTard(function(){dire('bonne',{phrase:phraseDans($('.dit',d)),fin:function(){plusTard(function(){recit(0)},400)}})},900);
-    SCENES[E.etape][0].forEach(function(p){new Image().src=photo(p.f)});
+    lesScenes()[0].forEach(function(p){new Image().src=photo(p.f)});
   }
 
   /* ---------- récit ---------- */
   function recit(n){
-    E.scene=n; var u=T().ui, et=T().etapes[E.etape], sc=SCENES[E.etape][n], cle=E.etape+'-'+(n+1), nb=SCENES[E.etape].length, pa=PARTIES[E.etape], np=0, deb=0, finp=nb;
+    E.scene=n; var u=T().ui, et=T().etapes[E.etape], S=lesScenes(), sc=S[n], cle=prefixe()+'-'+(n+1), nb=S.length, pa=court()?null:PARTIES[E.etape], np=0, deb=0, finp=nb;
     if(pa){pa.forEach(function(x,k){if(n>=x){np=k;deb=x;finp=k+1<pa.length?pa[k+1]:nb}})}
     var nph=0; T().voix[cle].split('||').forEach(function(m){nph+=decoupe(m).length});
     if(sc.length===1&&nph>4) sc=[sc[0],Object.assign({},sc[0],{z:sc[0].z*1.3,p:Math.ceil(nph/2)})];
-    if(SCENES[E.etape][n+1]) SCENES[E.etape][n+1].forEach(function(p){new Image().src=photo(p.f)});
+    if(S[n+1]) S[n+1].forEach(function(p){new Image().src=photo(p.f)});
     var d=ecran('recit','<div class="photo">'+sc.map(function(p){return '<div class="plan" style="--x:'+p.x+';--y:'+p.y+';--z:'+p.z+';--gx:'+(p.gx||p.x)+';--gy:'+(p.gy||p.y)+'"><div><img src="'+photo(p.f)+'" alt=""><i></i></div></div>'}).join('')+'</div>'+
-      '<div class="panneau"><h2>'+(pa?'<small>'+u.partie.replace('{0}',np+1).replace('{1}',pa.length)+'</small>':'')+et.scenes[n]+'</h2><p class="dit" aria-live="polite"></p><div class="points" aria-label="'+(n+1)+' / '+nb+'">'+sc0(finp-deb,n-deb)+'</div>'+
+      '<div class="panneau"><h2>'+(pa?'<small>'+u.partie.replace('{0}',np+1).replace('{1}',pa.length)+'</small>':'')+(court()?et.scenesCourt:et.scenes)[n]+'</h2><p class="dit" aria-live="polite"></p><div class="points" aria-label="'+(n+1)+' / '+nb+'">'+sc0(finp-deb,n-deb)+'</div>'+
       '<div class="cmd"><button type="button" id="enc" aria-label="'+u.encore+'">'+IC.encore+'</button><button type="button" class="p" id="pp" aria-label="'+u.pause+'">'+IC.pause+'</button><button type="button" id="suiv" aria-label="'+u.suivant+'">'+IC.suite+'</button></div></div>');
     var plans=d.querySelectorAll('.plan'), pp=$('#pp'), dit=phraseDans($('.dit',d));
     plusTard(function(){var r=$('.panneau',d).getBoundingClientRect(),z=app.getBoundingClientRect();place(54,r.top-z.top-26,.5)},40);
@@ -440,19 +455,45 @@
     place(L()/2,H()*.33,1.3); clic($('#pr'),priere); clic($('#co'),etapeSuivante);
   }
   function priere(){
-    var u=T().ui, k=0, d=ecran('priere','<div style="height:25dvh;flex:none"></div><div class="grandtexte">'+T().voix[E.etape+'-priere'].split('||').map(function(m){return '<p>'+decoupe(m).map(function(p){return '<span data-p="'+(k++)+'">'+typo(p.t)+'</span>'}).join(' ')+'</p>'}).join('')+'</div><div class="pousse"></div><button type="button" class="gros" id="co">'+u.continuer+IC.suite+'</button>');
+    var u=T().ui, k=0, d=ecran('priere','<div style="height:25dvh;flex:none"></div><div class="grandtexte">'+T().voix[prefixe()+'-priere'].split('||').map(function(m){return '<p>'+decoupe(m).map(function(p){return '<span data-p="'+(k++)+'">'+typo(p.t)+'</span>'}).join(' ')+'</p>'}).join('')+'</div><div class="pousse"></div><button type="button" class="gros" id="co">'+u.continuer+IC.suite+'</button>');
     place(L()/2,H()*.21,.86,'prie');
-    plusTard(function(){dire(E.etape+'-priere',{phrase:function(i){d.querySelectorAll('[data-p]').forEach(function(x){x.classList.toggle('on',+x.dataset.p<=i)})}})},900); clic($('#co'),etapeSuivante);
+    plusTard(function(){dire(prefixe()+'-priere',{phrase:function(i){d.querySelectorAll('[data-p]').forEach(function(x){x.classList.toggle('on',+x.dataset.p<=i)})}})},900); clic($('#co'),etapeSuivante);
   }
-  function etapeSuivante(){ if(E.etape<4){E.etape++;E.scene=0;route()} else fin(); }
+  function etapeSuivante(){ if(E.etape<4){E.etape++;E.scene=0;if(E.etape===2) avant(); else route()} else fin(); }
+
+  /* ---------- la vie de Jésus : prévenir que c'est long, puis choisir la version ---------- */
+  function question(nom,titre,b1,s1,b2,s2,f1,f2){
+    function bt(id,cl,b,x){return '<button type="button" class="gros'+cl+'" id="'+id+'"><span>'+b+(x?'<small>'+x+'</small>':'')+'</span></button>'}
+    var d=ecran(nom,'<div style="height:30dvh;flex:none"></div><h1>'+typo(titre)+'</h1><p class="dit" aria-live="polite" style="margin:12px 0"></p><div class="pousse"></div>'+bt('q1','',b1,s1)+bt('q2',' doux',b2,s2));
+    place(L()/2,H()*.235,1);
+    plusTard(function(){dire('2-'+nom,{phrase:phraseDans($('.dit',d))})},500);
+    clic($('#q1'),f1); clic($('#q2'),f2);
+  }
+  function avant(){
+    var u=T().ui; E.etape=2;E.scene=0;E.court=null;
+    question('avant',u.avantTitre,u.ecouter,'',u.passer,'',age,function(){oublier(/\/2c?-|s-01-|@|rameaux/);E.etape=3;charger(3);route()});
+  }
+  function age(){
+    var u=T().ui;
+    question('age',u.ageTitre,u.ageOui,u.complete,u.ageNon,u.courte,function(){choix(false)},function(){choix(true)});
+  }
+  function choix(c){E.court=c;oublier(c?/\/2-\d|s-01-|rameaux/:/\/2c-/);charger(2);route()}
   function fin(){
-    var u=T().ui, d=ecran('fin','<div style="height:42dvh;flex:none"></div><h1 style="font-size:clamp(24px,7vw,31px)">'+typo(u.fin)+'</h1><p class="dit" aria-live="polite" style="margin-top:12px"></p><div class="pousse"></div><a class="gros" href="'+LIENS.perso+'">'+u.perso+IC.suite+'</a><a class="gros doux" href="'+LIENS.etoile+'">'+u.etoile+'</a><button type="button" class="petit" id="re">'+u.recommencer+'</button>');
+    var u=T().ui, d=ecran('fin','<div style="height:31dvh;flex:none"></div><h1 style="font-size:clamp(24px,7vw,31px)">'+typo(u.fin)+'</h1><p class="dit" aria-live="polite" style="margin:12px 0"></p><div class="pousse"></div><a class="gros" href="'+LIENS.perso+'">'+u.perso+IC.suite+'</a><a class="gros doux" href="'+LIENS.etoile+'">'+u.etoile+'</a><button type="button" class="petit" id="re">'+u.recommencer+'</button>');
     $('#hautTitre').textContent=u.titre;
-    place(L()/2,H()*.29,1.35); plusTard(function(){fete();etincelles(L()/2,H()*.29,34);carillon()},700);
+    place(L()/2,H()*.24,1.05); plusTard(function(){fete();etincelles(L()/2,H()*.24,34);carillon()},700);
     plusTard(function(){dire('5-fin',{phrase:phraseDans($('.dit',d))})},1900);
     clic($('#re'),function(){try{localStorage.removeItem('enfants')}catch(e){} E.branches=0;E.etape=1;langue()});
   }
 
+  /* un sous-titre ne déborde jamais sur la suite : s'il est trop long pour sa place, il s'écrit plus petit */
+  function ajuste(){
+    vue.querySelectorAll('.ecran:not(.sort) .dit').forEach(function(el){
+      el.style.fontSize=''; var s=el.firstElementChild, f=parseFloat(getComputedStyle(el).fontSize);
+      while(s&&f>14&&(s.offsetHeight>el.clientHeight+1)) el.style.fontSize=(--f)+'px';
+    });
+  }
+  new MutationObserver(ajuste).observe(vue,{childList:true,subtree:true}); addEventListener('resize',ajuste);
   [app,vue].forEach(function(e){e.addEventListener('scroll',function(){e.scrollTop=0;e.scrollLeft=0})});
   /* ---------- démarrage ---------- */
   $('.flotte',masc).innerHTML=mascotte();
