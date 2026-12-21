@@ -18,6 +18,10 @@ button,label{font:inherit;color:inherit;border:0;background:none;cursor:pointer;
 #haut{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;transition:opacity .4s}
 #haut b{font-weight:600;font-size:17px;text-align:center;text-shadow:0 1px 8px #0f1a2e}
 [data-ecran=langue] #btnLangue,[data-ecran=langue] #progres,[data-ecran=langue] #hautTitre,[data-ecran=accueil] #hautTitre{opacity:0;pointer-events:none}
+#btnSite,#btnLangue{width:56px;height:56px;font-size:18px}
+#btnSite svg{width:30px;height:30px}
+#haut{gap:8px}
+@media(max-width:350px){#btnSite,#btnLangue{width:48px;height:48px;font-size:16px}#haut b{font-size:15px}}
 #btnSite{display:grid;place-items:center;color:#fff8ea}
 #hautTitre{flex:1;line-height:1.12;text-wrap:balance}
 .rond{width:46px;height:46px;border-radius:50%;background:#0f1a2ecc;border:2px solid #f0c75e88;font-size:15px;font-weight:600;flex:none}
