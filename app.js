@@ -528,11 +528,11 @@ function majEtoile(y, max) {
     var h='<h1>'+tr('Soutenir l\'église Saint-Étienne')+'</h1>';
     h+='<p>'+tr('L\'exposition est libre d\'accès. Si elle vous a touché, vous pouvez soutenir l\'église Saint-Étienne d\'Ohain par un don, petit ou grand. Merci&nbsp;!')+'</p>';
     if(d.payconiq){
-      h+='<div class="payconiq"><h2>'+tr('Avec Payconiq')+'</h2>';
-      h+='<a class="bouton" href="'+esc(d.payconiq)+'" rel="noopener">'+tr('Ouvrir Payconiq')+'</a>';
-      h+='<p class="note sur-mobile">'+tr('Le bouton ouvre l\'application Payconiq ou celle de votre banque&nbsp;: choisissez le montant, c\'est tout.')+'</p>';
-      h+='<img class="qr-payconiq" src="payconiq-qr.svg" width="200" height="200" alt="'+tr('QR code Payconiq de l\'église Saint-Étienne d\'Ohain')+'">';
-      h+='<p class="note sur-ordi">'+tr('Scannez ce code avec l\'application Payconiq ou celle de votre banque. Le même code est affiché dans l\'église.')+'</p></div>';
+      h+='<div class="payconiq"><h2>'+tr('Avec votre téléphone')+'</h2>';
+      h+='<a class="bouton" href="'+esc(d.payconiq)+'" rel="noopener">'+tr('Faire un don')+'</a>';
+      h+='<p class="note sur-mobile">'+tr('Le bouton ouvre l\'application de votre banque ou Bancontact&nbsp;Pay. Choisissez le montant et confirmez.')+'<br>'+tr('Rien ne s\'ouvre&nbsp;? Faites un virement, juste en dessous.')+'</p>';
+      h+='<img class="qr-payconiq" src="payconiq-qr.svg" width="200" height="200" alt="'+tr('QR code de paiement de l\'église Saint-Étienne d\'Ohain')+'">';
+      h+='<p class="note sur-ordi">'+tr('Scannez ce code avec l\'application de votre banque ou Bancontact&nbsp;Pay, pas avec l\'appareil photo.')+'</p></div>';
     }
     if(d.iban){
       if(d.payconiq) h+='<h2>'+tr('Par virement')+'</h2>';
@@ -542,7 +542,7 @@ function majEtoile(y, max) {
       if(d.bic) h+='<dt>BIC</dt><dd>'+esc(d.bic)+'</dd>';
       if(d.communication) h+='<dt>'+tr('Communication')+'</dt><dd>'+esc(d.communication)+'</dd>';
       h+='</dl><button type="button" class="bouton" id="copier">'+tr('Copier l\'IBAN')+'</button>';
-      h+='<p class="note">'+tr('Sur place, un QR code de virement est affiché à l\'entrée de l\'église : scannez-le avec l\'application de votre banque.')+'</p>';
+      h+='<p class="note">'+tr('Dans l\'application de votre banque, choisissez «&nbsp;Virement&nbsp;», collez l\'IBAN, puis indiquez le montant de votre choix.')+'</p>';
     } else if(!d.payconiq){
       h+='<p class="note">'+tr('Les coordonnées bancaires seront publiées très prochainement.')+'</p>';
     }
