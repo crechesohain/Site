@@ -158,7 +158,7 @@ function majEtoile(y, max) {
     return '<a class="retour" href="#'+cible+'" data-retour="'+esc(cible)+'"><span aria-hidden="true">←</span> '+esc(libelle)+'</a>';
   }
 
-  /* dates et horaires : site.json peut donner « dates_nl », « horaires_en »… ; sinon le champ français */
+  /* dates et horaires (une ligne par élément) : site.json peut donner « dates_nl », « horaires_en »… ; sinon le champ français */
   function champSite(k){return site[k+'_'+LANGUE]||site[k]}
 
   /* ---------- pages ---------- */
@@ -168,7 +168,8 @@ function majEtoile(y, max) {
     document.getElementById('expo').style.visibility='hidden';
     var h='<div class="hero"><h1>'+tr('Bethléem à Ohain')+'</h1><div class="lieu">'+tr('Église Saint-Étienne d\'Ohain')+'</div>';
     var dates=champSite('dates'), horaires=champSite('horaires');
-    if(dates) h+='<div class="dates">'+esc(dates)+(horaires?' · '+esc(horaires):'')+'</div>';
+    if(dates) h+='<div class="dates">'+esc(dates)+'</div>';
+    if(horaires&&horaires.length) h+='<div class="horaires">'+[].concat(horaires).map(function(l){return '<div>'+esc(l)+'</div>'}).join('')+'</div>';
     h+='</div>';
     h+='<p class="intro">'+tr('Plus de trois cents crèches venues des quatre coins du monde racontent la naissance de Jésus avec les couleurs, les matières et les visages de chaque peuple. Scannez le QR code de chaque section, puis touchez une crèche pour découvrir son histoire.')+'</p>';
     h+=temoignage();

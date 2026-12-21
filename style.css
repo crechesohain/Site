@@ -140,6 +140,7 @@
 .hero h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.6rem;line-height:1.05;color:var(--ivoire)}
 .hero .lieu{margin-top:10px;color:var(--or);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase}
 .hero .dates{margin-top:8px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--or-doux)}
+.hero .horaires{margin-top:6px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;line-height:1.35;color:var(--ivoire)}
 .temoignage{margin:4px 0 8px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .temoignage-photo{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:26px auto 0;border:2px solid var(--or)}
 .temoignage-video{display:block;width:100%;aspect-ratio:16/9;background:#0b1322}
