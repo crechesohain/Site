@@ -17,6 +17,7 @@ window.PARCOURS_TEXTES.fr={
     priere:'Une petite prière', continuer:'Continuer la visite',
     fin:'Mes quatre branches brillent !', perso:'Créer mon personnage', etoile:'Confier une intention',
     onContinue:'On continue', plusLoin:'Passer à la suite', partie:'Partie {0} sur {1}', pret:'On continue l\'histoire ?',
+    attente:'Je prépare mon histoire…', quandMeme:'Commencer quand même',
     recommencer:'Recommencer', langue:'Changer de langue', plan:'Plan de l\'église', entree:'Entrée'
   },
   personnages:{empereur:'L\'empereur Auguste',joseph:'Joseph',aubergiste:'L\'aubergiste',ange:'L\'ange',marie:'Marie',jesus:'Jésus',jesusenfant:'Jésus, douze ans',pere:'La voix du ciel',aveugle:'L\'aveugle',foule:'La foule',servante:'La servante',pierre:'Pierre',francois:'Saint François'},

@@ -103,40 +103,7 @@
       '<path class="fermee" d="M88 112 Q100 124 112 112" fill="none" stroke="#33260f" stroke-width="4" stroke-linecap="round"/>'+
       '<g class="ouverte"><path d="M87 109 Q100 113 113 109 Q113 128 100 128 Q87 128 87 109Z" fill="#6b2a1c"/><path d="M93 123 Q100 116 107 123 Q104 128 100 128 Q96 128 93 123Z" fill="#ff8f7a"/></g></svg>';
   }
-  /* petite carte à trouver : la lanterne (même dessin que la carte imprimée, sans QR code) */
-  function cadre(f,c){return '<svg viewBox="0 0 148 210" aria-hidden="true"><rect width="148" height="210" rx="8" fill="'+f+'"/><svg x="4" y="4" width="140" height="202" viewBox="4 4 140 202" overflow="hidden">'+c+'</svg><rect x="4" y="4" width="140" height="202" rx="6" fill="none" stroke="#f0c75e" stroke-width="1.600"/><g transform="translate(62 9)" fill="#ffe6a3"><path d="'+ETOILE4+'"/></g></svg>'}
-  /* zone claire du QR code : x 37-111, y 82-160 sur toutes les cartes */
-  function soleil(code){
-    var r='';for(var i=0;i<16;i++)r+='<path d="M68 '+(i%2?56:62)+' L74 '+(i%2?36:46)+' L80 '+(i%2?56:62)+'Z" transform="rotate('+i*22.5+' 74 121)"/>';
-    return cadre('#7a3b2e','<circle cx="74" cy="121" r="78" fill="#a8542f" opacity=".6"/><g fill="#f5b83d">'+r+'</g><circle cx="74" cy="121" r="59" fill="#ffd45e"/><circle cx="74" cy="121" r="55" fill="#fff8ea"/>'+(code||'<g fill="#7a3b2e"><ellipse cx="57" cy="114" rx="5" ry="7"/><ellipse cx="91" cy="114" rx="5" ry="7"/></g><path d="M54 132q20 20 40 0" fill="none" stroke="#7a3b2e" stroke-width="5" stroke-linecap="round"/><g fill="#ff9d7a" opacity=".6"><circle cx="45" cy="127" r="6"/><circle cx="103" cy="127" r="6"/></g>'));
-  }
-  function cerf(code){
-    var n='';[[20,40],[36,66],[122,44],[112,70],[22,96],[128,104],[18,140],[130,140],[48,36],[98,30]].forEach(function(p){n+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.800"/>'});
-    return cadre('#2b4a78','<g fill="#fff" opacity=".9">'+n+'</g><path d="M4 168 Q40 156 74 164 T144 160 V198 Q144 206 136 206 H12 Q4 206 4 198Z" fill="#fff"/>'+
-      '<g fill="none" stroke="#c98f52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 74 Q44 66 42 46 M47 62 Q36 60 30 50 M88 74 Q104 66 106 46 M101 62 Q112 60 118 50"/></g>'+
-      '<rect x="37" y="80" width="74" height="82" rx="10" fill="#fff8ea" stroke="#8a5a34" stroke-width="4"/>'+
-      (code||'<path d="M50 96 Q74 82 98 96 L90 134 Q74 156 58 134Z" fill="#a86f42"/><path d="M50 98 Q38 90 36 100 Q42 108 54 106Z M98 98 Q110 90 112 100 Q106 108 94 106Z" fill="#8a5a34"/><g fill="#2a1a10"><circle cx="64" cy="112" r="4"/><circle cx="84" cy="112" r="4"/><ellipse cx="74" cy="138" rx="7" ry="5"/></g>')+
-      '<g transform="translate(0 164)"><path fill="#2f5d4a" d="M20 24 L30 0 L40 24Z M108 24 L118 0 L128 24Z"/></g>');
-  }
-  function pain(code){
-    return cadre('#5a3a24','<circle cx="74" cy="118" r="74" fill="#8a5a30" opacity=".6"/><path d="M22 92 Q22 52 74 52 Q126 52 126 92 Q126 104 118 106 V160 Q118 170 108 170 H40 Q30 170 30 160 V106 Q22 104 22 92Z" fill="#d8954a"/><path d="M28 90 Q30 58 74 58 Q118 58 120 90 Q120 98 112 100 V158 Q112 164 106 164 H42 Q36 164 36 158 V100 Q28 98 28 90Z" fill="#f0b968"/><g stroke="#b8752f" stroke-width="3.500" stroke-linecap="round"><path d="M52 66l10 8M70 63l10 8M88 65l10 8"/></g><rect x="37" y="82" width="74" height="78" rx="3" fill="#fff8ea"/>'+
-      (code||'<g fill="none" stroke="#c98f35" stroke-width="4" stroke-linecap="round"><path d="M74 152V98"/></g><g fill="#e0a640"><ellipse cx="74" cy="94" rx="5" ry="9"/><g id="b"><ellipse cx="62" cy="106" rx="5" ry="9" transform="rotate(-35 62 106)"/><ellipse cx="86" cy="106" rx="5" ry="9" transform="rotate(35 86 106)"/><ellipse cx="62" cy="122" rx="5" ry="9" transform="rotate(-35 62 122)"/><ellipse cx="86" cy="122" rx="5" ry="9" transform="rotate(35 86 122)"/></g></g>')+
-      '<path d="M16 172 H132 L122 196 H26Z" fill="#a0703c"/><path d="M14 168h120v8H14z" fill="#c08a4c"/>');
-  }
-  function lanterne(code){
-    return '<svg viewBox="0 0 148 210" aria-hidden="true"><defs><radialGradient id="lH" cx=".5" cy=".56" r=".6"><stop offset="0" stop-color="#ffcf70"/><stop offset=".45" stop-color="#7a5a4a"/><stop offset="1" stop-color="#14213f"/></radialGradient></defs>'+
-      '<rect width="148" height="210" rx="8" fill="url(#lH)"/><rect x="4" y="4" width="140" height="202" rx="6" fill="none" stroke="#f0c75e" stroke-width="1.600"/>'+
-      '<g transform="translate(62 9)" fill="#ffe6a3"><path d="'+ETOILE4+'"/></g>'+
-      '<g fill="#ffe6a3" opacity=".7"><circle cx="22" cy="30" r="1.400"/><circle cx="122" cy="24" r="1.200"/><circle cx="32" cy="58" r="1"/><circle cx="116" cy="54" r="1.500"/></g>'+
-      '<path d="M54 60 Q54 36 74 36 Q94 36 94 60" fill="none" stroke="#c98f35" stroke-width="5"/>'+
-      '<path d="M46 74 L58 56 H90 L102 74Z" fill="#c98f35"/><path d="M58 56h32l3 4.500H55z" fill="#e8b551"/><rect x="33" y="73" width="82" height="9" rx="3" fill="#e8b551"/>'+
-      '<rect x="37" y="82" width="74" height="78" fill="#fff8ea"/>'+(code||'<path d="M74 98c12 16 17 24 17 33a17 17 0 0 1-34 0c0-9 5-17 17-33z" fill="#f5a63c"/><path d="M74 116c6 8 8 13 8 18a8 8 0 0 1-16 0c0-5 2-10 8-18z" fill="#ffe6a3"/>')+
-      '<rect x="33" y="82" width="5" height="78" fill="#c98f35"/><rect x="110" y="82" width="5" height="78" fill="#c98f35"/><rect x="29" y="160" width="90" height="10" rx="3" fill="#e8b551"/><path d="M36 170h76l5 9H31z" fill="#c98f35"/>'+
-      '<path d="M0 196 Q40 182 74 188 T148 186 V202 Q148 210 140 210 H8 Q0 210 0 202Z" fill="#0c1529"/></svg>';
-  }
-  var DESSINS=[null,lanterne,soleil,cerf,pain];
-  function carte(){return DESSINS[E.etape]()}
-  window.PARCOURS_CARTES={lanterne:lanterne,soleil:soleil,cerf:cerf,pain:pain}; /* sert aussi à fabriquer la carte à imprimer */
+  function carte(){return window.PARCOURS_OBJETS.svg(E.etape)} /* l'objet à trouver : même dessin que celui à imprimer (objets.js) */
   function progres(){
     var h=''; for(var i=0;i<4;i++) h+='<path class="'+(i<E.branches?'on':'')+'" transform="rotate('+i*90+')" d="M-12 -11 Q-4 -20 0 -46 Q4 -20 12 -11 L0 0Z"/>';
     $('#progres').innerHTML=h; $('#progres').setAttribute('aria-label',E.branches+' / 4');
@@ -184,10 +151,64 @@
   }
   function voixPrete(){var v=(window.PARCOURS_VOIX||{})[E.lang];return v&&v[V.cle]}
   var horloge;
+  /* ---------- chargement d'avance ----------
+     Chaque voix est téléchargée en entier avant d'être lue : une connexion lente ne peut pas la couper au milieu.
+     Tout se passe dans cette page : le reste du site ne charge rien de tout ceci. */
+  var STOCK={}, file=[], enCours=0;
+  function adresse(cle){return 'enfants/voix/'+E.lang+'/'+cle+'.mp3'}
+  function pousse(){
+    while(enCours<3&&file.length) (function(x){
+      enCours++; x.go().then(function(v){x.fini=true;x.ok(v)},function(){x.fini=true;x.rate=true;x.non()}).then(function(){enCours--;pousse()});
+    })(file.shift());
+  }
+  function insiste(f,n){return f().catch(function(e){if(n<=0)throw e;return new Promise(function(ok){setTimeout(ok,1500)}).then(function(){return insiste(f,n-1)})})}
+  function prendre(adr,vite){ /* renvoie {fini,rate,url,p} ; vite : passe devant les autres */
+    var x=STOCK[adr];
+    if(x&&x.rate){x=null}
+    if(!x){
+      x=STOCK[adr]={go:function(){return insiste(function(){
+        if(/\.jpg$/.test(adr)) return new Promise(function(ok,non){var im=new Image();im.onload=ok;im.onerror=non;im.src=adr;x.im=im});
+        var ab=window.AbortController?new AbortController():null, t=setTimeout(function(){if(ab)ab.abort()},60000);
+        return fetch(adr,ab?{signal:ab.signal}:{}).then(function(q){if(!q.ok)throw 0;return q.blob()}).then(function(b){clearTimeout(t);x.url=URL.createObjectURL(b.type.indexOf('audio')===0?b:new Blob([b],{type:'audio/mpeg'}))},function(e){clearTimeout(t);throw e});
+      },3)}};
+      x.p=new Promise(function(ok,non){x.ok=ok;x.non=non}); x.p.catch(function(){});
+      file[vite?'unshift':'push'](x); pousse();
+    } else if(vite&&file.indexOf(x)>0){file.splice(file.indexOf(x),1);file.unshift(x)}
+    return x;
+  }
+  function clesVoix(e){ /* 0 : accueil et petites phrases ; 1 à 4 : une crèche et le chemin vers la suivante */
+    return Object.keys((window.PARCOURS_VOIX||{})[E.lang]||{}).filter(function(c){
+      var n=/^(\d)-(.+)$/.exec(c);
+      return e===0?!n||c==='1-route':n&&(+n[1]===e&&n[2]!=='route'||+n[1]===e+1&&(n[2]==='route'||n[2]==='fin'));
+    });
+  }
+  function charger(e){ /* la première photo et toutes les voix d'abord, puis les autres photos */
+    if(e>4) return [];
+    var v=(e?SCENES[e][0]:[]).map(function(q){return prendre(photo(q.f))}).concat(clesVoix(e).map(function(c){return prendre(adresse(c))}));
+    if(e) SCENES[e].forEach(function(sc){sc.forEach(function(q){prendre(photo(q.f))})});
+    return v;
+  }
+  /* attend que toutes les voix d'une étape soient là ; montre l'avancement dans el */
+  function quandPret(e,el,suite){
+    var l=charger(e), t=tour, depuis=Date.now();
+    function part(){return l.filter(function(x){return x.fini}).length/(l.length||1)}
+    if(part()>=1) return suite();
+    el.innerHTML='<span class="attente"><b>'+typo(T().ui.attente)+'</b><i><u></u></i><button type="button" class="petit" hidden>'+T().ui.quandMeme+'</button></span>';
+    var b=$('button',el), h=setInterval(function(){
+      if(t!==tour) return clearInterval(h);
+      $('u',el).style.width=Math.round(part()*100)+'%'; if(Date.now()-depuis>12000) b.hidden=false;
+      if(part()>=1) go();
+    },150);
+    function go(){clearInterval(h);el.innerHTML='';suite()}
+    clic(b,go);
+  }
   function jouerFichier(j,r){ /* r : repères fabriqués avec le MP3 (t : débuts de phrases, b : moments où l'étoile parle) */
-    var adr='enfants/voix/'+E.lang+'/'+V.cle+'.mp3';
-    if(son.getAttribute('src')!==adr) son.src=adr;
-    if(V.i===0){try{son.currentTime=0}catch(e){}}
+    var adr=adresse(V.cle), x=prendre(adr,true);
+    if(!x.url&&V.cle!=='test'){ /* le test du son doit partir pendant le toucher : lui seul peut être lu sans attendre */
+      x.p.then(function(){if(j===V.jeton)jouerFichier(j,r)},function(){if(j===V.jeton)phraseSuivante(j)}); return;
+    }
+    var src=x.url||adr;
+    if(son.getAttribute('src')!==src) son.src=src; else if(V.i===0){try{son.currentTime=0}catch(e){}}
     montre(); clearInterval(horloge);
     horloge=setInterval(function(){
       if(j!==V.jeton) return clearInterval(horloge);
@@ -224,6 +245,13 @@
   function carillon(){
     try{ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); ctx.resume();
       [784,988,1175,1568].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.11;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1)});
+    }catch(e){}
+  }
+  /* petit « ding » quand l'enfant a trouvé un détail : plus aigu à chaque fois (n = 1, 2, 3…) */
+  function ding(n){
+    try{ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); ctx.resume();
+      var f=[659,784,988][(n-1)%3], t0=ctx.currentTime+.01;
+      [[f,0,.2],[f*1.5,.09,.2],[f*3,.09,.05]].forEach(function(q){var o=ctx.createOscillator(),g=ctx.createGain(),t=t0+q[1];o.type='triangle';o.frequency.value=q[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(q[2],t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.55);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.6)});
     }catch(e){}
   }
   function etincelles(x,y,n){
@@ -270,14 +298,17 @@
   function accueil(){
     var u=T().ui, g=lireGarde(), peut=g&&g.lang===E.lang&&(g.etape>1||['route','scan','recit','souffle','chercher','priere','fin'].indexOf(g.ecran)>=0);
     var d=ecran('accueil','<p class="nomexpo">'+u.nom+'</p><h1>'+u.titre+'</h1><div class="sousmasc"><div class="bulle" aria-live="polite">'+typo(u.bulle)+'</div></div><div class="pousse"></div><div class="actions" style="width:100%;display:flex;flex-direction:column;align-items:center"></div>');
+    charger(0); charger(peut?g.etape:1);
     var bulle=$('.bulle',d), act=$('.actions',d);
     var yE=132+(H()*.44-20)/2; place(L()/2,yE,Math.min(1.25,(H()*.44-20)/222)/Math.min(1,H()/740),'touche'); masc.setAttribute('aria-label',u.bulle);
     masc.onclick=function(){
       fete(); etincelles(L()/2,yE,12);
       dire('test',{phrase:function(i,t){bulle.innerHTML=typo(t)}});
       if(!act.children.length) plusTard(function(){
+        quandPret(0,act,function(){
         act.innerHTML='<button type="button" class="gros" id="go">'+u.commencer+IC.suite+'</button>'+(peut?'<button type="button" class="petit" id="rep">'+u.reprendre+'</button>':'');
         clic($('#go'),bienvenue); clic($('#rep'),function(){E.etape=g.etape;E.scene=g.scene||0;E.branches=g.branches||0;reprise(g.ecran)});
+        });
       },900);
     };
   }
@@ -354,7 +385,7 @@
     var d=ecran('bravo','<div style="height:50dvh;flex:none"></div><h1>'+u.trouvee+'</h1><p class="dit" aria-live="polite" style="margin-top:12px"></p>');
     place(L()/2,H()*.36,1.55); carillon();
     plusTard(function(){etincelles(L()/2,H()*.36,34);fete()},premiere?500:200);
-    plusTard(function(){dire('bonne',{phrase:phraseDans($('.dit',d)),fin:function(){plusTard(function(){recit(0)},500)}})},900);
+    plusTard(function(){dire('bonne',{phrase:phraseDans($('.dit',d)),fin:function(){plusTard(function(){recit(0)},400)}})},900);
     SCENES[E.etape][0].forEach(function(p){new Image().src=photo(p.f)});
   }
 
@@ -374,7 +405,8 @@
     function bouton(){pp.innerHTML=V.enPause?IC.joue:IC.pause;pp.setAttribute('aria-label',V.enPause?u.lire:u.pause)}
     function lance(){dire(cle,{phrase:phrase,fin:function(){pp.innerHTML=IC.joue;pp.setAttribute('aria-label',u.encore);$('#suiv').classList.add('appel');plusTard(suite,1500)}});bouton()}
     function suite(){ if(n+1>=nb) chercher(); else if(pa&&pa.indexOf(n+1)>0) souffle(n+1,pa.indexOf(n+1)); else recit(n+1); }
-    plusTard(lance,650);
+    charger(E.etape); charger(E.etape+1); pp.disabled=true; $('#enc').disabled=true;
+    plusTard(function(){quandPret(E.etape,$('.dit',d),function(){pp.disabled=false;$('#enc').disabled=false;lance()})},650);
     clic($('#enc'),function(){minuteurs.forEach(clearTimeout);$('#suiv').classList.remove('appel');lance()});
     clic($('#suiv'),suite);
     clic(pp,function(){ if(V.enPause){reprendre();bouton()} else if(V.actif){pause();bouton()} else {minuteurs.forEach(clearTimeout);lance()} });
@@ -396,9 +428,9 @@
     var dit=$('.dit',d);
     dire(E.etape+'-chercher',{phrase:function(i,t){dit.innerHTML='<span>'+typo(t)+'</span>'}});
     d.querySelectorAll('[data-i]').forEach(function(b){clic(b,function(){
-      if(b.classList.contains('ok')) return; b.classList.add('ok'); b.setAttribute('aria-pressed','true'); E.trouves.push(b.dataset.i);
+      if(b.classList.contains('ok')) return; b.classList.add('ok'); b.setAttribute('aria-pressed','true'); E.trouves.push(b.dataset.i); ding(E.trouves.length);
       var r=$('.coche',b).getBoundingClientRect(),z=app.getBoundingClientRect(); etincelles(r.left-z.left+22,r.top-z.top+22,9);
-      if(E.trouves.length===et.chercher.length){taire();carillon();fete();dit.innerHTML='<span>'+typo(u.toutTrouve)+'</span>';plusTard(apresCherche,1700)}
+      if(E.trouves.length===et.chercher.length){taire();plusTard(carillon,350);fete();dit.innerHTML='<span>'+typo(u.toutTrouve)+'</span>';plusTard(apresCherche,1700)}
     })});
     clic($('#passe'),apresCherche);
   }
@@ -432,5 +464,6 @@
     else if(V.enPause&&E.ecran!=='recit') reprendre();
   });
   addEventListener('pagehide',taire);
+  charger(0); /* dès l'ouverture de la page des enfants, pendant le choix de la langue */
   langue();
 })();

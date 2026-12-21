@@ -61,14 +61,14 @@ h1{font-weight:600;font-size:clamp(28px,8.4vw,38px);line-height:1.12}
 .but{fill:none;stroke:var(--or);stroke-width:5;transform-box:fill-box;transform-origin:center;animation:onde 1.6s ease-out infinite}
 @keyframes onde{from{transform:scale(.5);opacity:1}to{transform:scale(1.7);opacity:0}}
 .arrivee{display:flex;align-items:center;gap:14px;text-align:left;width:100%;max-width:400px;margin-bottom:14px}
-.arrivee svg{width:84px;height:auto;flex:none;border-radius:10px;box-shadow:0 6px 18px #0007;transform:rotate(-4deg)}
+.arrivee svg{width:84px;height:auto;flex:none;filter:drop-shadow(0 6px 10px #0007);transform:rotate(-4deg)}
 .arrivee .dit{min-height:4em;font-size:19px;flex:1;text-wrap:wrap}
 
 /* scan */
 .viseur{position:relative;width:min(100%,46dvh);aspect-ratio:3/4;margin:6px auto 14px;border-radius:30px;overflow:hidden;background:#0a1220;flex:0 1 auto;min-height:0}
 .viseur video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .viseur .coin{position:absolute;inset:14px;border-radius:20px;border:5px dashed #ffe6a3aa}
-.viseur .fant{position:absolute;inset:20%;opacity:.45}
+.viseur .fant{position:absolute;inset:13%;opacity:.45}
 .viseur .fant svg{width:100%;height:100%}
 .viseur .halo{position:absolute;left:0;right:0;height:26%;background:linear-gradient(#ffe6a300,#ffe6a355);animation:balaye 2.2s ease-in-out infinite alternate}
 @keyframes balaye{from{top:-26%}to{top:100%}}
@@ -148,6 +148,9 @@ h1{font-weight:600;font-size:clamp(28px,8.4vw,38px);line-height:1.12}
 #etincelles{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
 #etincelles svg{position:absolute;width:22px;height:22px;margin:-11px;fill:#ffe6a3;animation:jaillit 1.3s cubic-bezier(.1,.7,.4,1) both}
 @keyframes jaillit{0%{transform:scale(0)}25%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(var(--e));opacity:0}}
+.attente{display:block;width:100%;max-width:300px;margin:auto;text-align:center}.attente b{display:block;font-weight:500;margin-bottom:12px}
+.attente i{display:block;height:12px;border-radius:6px;background:#ffffff2b;overflow:hidden}.attente u{display:block;width:0;height:100%;border-radius:6px;background:var(--or);transition:width .3s}
+.cmd button:disabled{opacity:.45}
 @media(max-height:640px){.hautmasc{height:38px}.cherche{gap:9px}.cherche button{padding:7px 10px}.cherche .vig{width:56px}[data-ecran=accueil] h1{font-size:25px}.bulle{font-size:19px;padding:12px 18px}body{font-size:17px}.gros{min-height:54px;font-size:19px}.dit{font-size:19px}.panneau h2 small{display:block;font-size:13px;font-weight:500;color:#b9c6e4}
 .panneau .dit{min-height:4.2em}.cmd button.p{width:64px;height:64px}.cmd button{width:54px;height:54px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}.plan div{transition:none}#mascotte{transition-duration:.3s}#mascotte.parle .ouverte{transform:none}}
