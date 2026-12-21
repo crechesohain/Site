@@ -9,7 +9,7 @@ window.PARCOURS_TEXTES.fr={
     bulle:'Coucou ! Touche-moi et vérifie que tu m\'entends.', commencer:'Commencer la visite',
     reprendre:'Reprendre ma visite', scanner:'Scanner la carte', carteA:'La carte à trouver',
     cherche:'Montre la carte à ton téléphone', photo:'Prendre la carte en photo',
-    sans:'Continuer sans la carte', simuler:'Aperçu : faire comme si la carte était trouvée',
+    sans:'Écouter sans scanner', surTitre:'Vraiment sans chercher ?', surTexte:'Dans l\'église, un objet est caché près de la crèche : c\'est amusant de le trouver ! Si tu es à la maison, tu peux écouter l\'histoire tout de suite.', surNon:'Non, je cherche', surOui:'Oui, je veux écouter', simuler:'Aperçu : faire comme si la carte était trouvée',
     sansCamera:'L\'appareil photo ne s\'ouvre pas ici. Tu peux prendre la carte en photo.',
     guide:{vise:'Approche-toi du petit carré noir et blanc',cherche:'Trouve la carte, puis vise-la',pres:'Un peu plus près…',recule:'Recule un peu…',centre:'Mets-le bien au milieu',stable:'Parfait, ne bouge plus !',sombre:'Il fait trop sombre ici'}, tenu:'Je l\'ai !',
     regarde:'Je regarde ta photo…',

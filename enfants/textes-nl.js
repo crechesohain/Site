@@ -7,7 +7,7 @@ window.PARCOURS_TEXTES.nl={
     bulle:"Hallo! Raak me aan en kijk of je me hoort.", commencer:"Start de route",
     reprendre:"Ga verder met mijn route", scanner:"Scan de kaart", carteA:"De kaart die je zoekt",
     cherche:"Toon de kaart aan je telefoon", photo:"Neem een foto van de kaart",
-    sans:"Verder zonder kaart", simuler:"Voorbeeld: doe alsof de kaart gevonden is",
+    sans:'Luisteren zonder te scannen', surTitre:'Wil je dit echt overslaan?', surTexte:'In de kerk is er bij de kerststal een voorwerp verstopt: het is leuk om het te zoeken! Ben je thuis? Dan kun je meteen naar het verhaal luisteren.', surNon:'Nee, ik zoek verder', surOui:'Ja, ik wil luisteren', simuler:"Voorbeeld: doe alsof de kaart gevonden is",
     sansCamera:"De camera gaat hier niet open. Je kunt een foto van de kaart nemen.",
     guide:{vise:"Ga dichter bij het zwart-witte vierkantje",cherche:"Zoek de kaart en richt erop",pres:"Nog een beetje dichter…",recule:"Een beetje achteruit…",centre:"Hou het mooi in het midden",stable:"Perfect, niet meer bewegen!",sombre:"Het is hier te donker"}, tenu:"Ik heb het!",
     regarde:"Ik bekijk je foto…",

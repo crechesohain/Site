@@ -7,7 +7,7 @@ window.PARCOURS_TEXTES.en={
     bulle:"Hello! Touch me and check that you can hear me.", commencer:"Start the tour",
     reprendre:"Carry on with my tour", scanner:"Scan the card", carteA:"The card to find",
     cherche:"Show the card to your phone", photo:"Take a photo of the card",
-    sans:"Carry on without the card", simuler:"Preview: pretend the card has been found",
+    sans:'Listen without scanning', surTitre:'Are you sure you want to skip this?', surTexte:'In the church, an object is hidden near the nativity scene: it is fun to find it! If you are at home, you can listen to the story straight away.', surNon:'No, I\'ll keep looking', surOui:'Yes, I want to listen', simuler:"Preview: pretend the card has been found",
     sansCamera:"The camera won't open here. You can take a photo of the card.",
     guide:{vise:"Move closer to the black and white square",cherche:"Find the card, then point at it",pres:"A little closer…",recule:"Back a little…",centre:"Keep it right in the middle",stable:"Perfect, hold still!",sombre:"It's too dark here"}, tenu:"Got it!",
     regarde:"I'm looking at your photo…",

@@ -291,7 +291,7 @@
   function ecran(nom,html){
     tour++; minuteurs.forEach(clearTimeout); minuteurs=[]; taire(); fermerCamera();
     E.ecran=nom; app.dataset.ecran=nom; document.documentElement.lang=E.lang;
-    var vieux=$('.ecran:not(.sort)',vue); if(vieux){vieux.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});vieux.classList.add('sort');setTimeout(function(){vieux.remove()},320)}
+    fermerDemande(); var vieux=$('.ecran:not(.sort)',vue); if(vieux){vieux.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});vieux.classList.add('sort');setTimeout(function(){vieux.remove()},320)}
     var d=document.createElement('section'); d.className='ecran'; d.innerHTML=html; vue.appendChild(d);
     document.title=T().ui.titre+' · '+T().ui.nom; $('#btnSite').href='https://creches-ohain.be/?lang='+E.lang; $('#btnSite').setAttribute('aria-label',T().ui.site); $('#btnLangue').textContent=E.lang.toUpperCase(); $('#btnLangue').setAttribute('aria-label',T().ui.langue);
     $('#hautTitre').textContent=nom==='accueil'?'':T().etapes[E.etape].titre;
@@ -351,12 +351,29 @@
   }
   function route(){
     var u=T().ui, et=T().etapes[E.etape];
-    var d=ecran('route','<h1 style="font-size:clamp(24px,7vw,31px)">'+et.ou+'</h1><div class="planeglise">'+plan()+'</div><div class="arrivee">'+carte()+'<p class="dit" aria-live="polite"></p></div><button type="button" class="gros" id="scan">'+IC.photo+u.scanner+'</button>');
-    function vers(sel,dx,dy){var a=$(sel,d);if(!a)return;var r=a.getBoundingClientRect(),z=app.getBoundingClientRect();place(r.left-z.left+r.width/2+dx,r.top-z.top+r.height/2+dy,.42)}
+    var d=ecran('route','<h1 style="font-size:clamp(24px,7vw,31px)">'+et.ou+'</h1><div class="planeglise">'+plan()+'</div><div class="arrivee">'+carte()+'<p class="dit" aria-live="polite"></p></div><button type="button" class="gros" id="scan">'+IC.photo+u.scanner+'</button><button type="button" class="petit" id="sans">'+u.sans+'</button>');
+    clic($('#sans'),sansScanner);
+    function vers(sel,dx,dy){var a=$(sel,d);if(!a)return;var r=a.getBoundingClientRect(),z=app.getBoundingClientRect();var k=H()<640?.62:1;place(r.left-z.left+r.width/2+dx*k,r.top-z.top+r.height/2+dy*k,.42*k)}
     plusTard(function(){vers(E.etape===1?'#porte rect':'#pt'+(E.etape-1),E.etape===1?0:20,-14)},60);
     plusTard(function(){vers('#but',E.etape===4?-34:34,-44)},1700);
     dire(E.etape+'-route',{phrase:phraseDans($('.dit',d))});
     clic($('#scan'),scan);
+  }
+
+  /* ---------- écouter sans scanner (à la maison, ou si l'objet reste introuvable) : on demande d'abord confirmation ---------- */
+  function fermerDemande(){var x=$('.demande');if(x)x.remove()}
+  function sansScanner(){
+    var u=T().ui, retour=document.activeElement, x=document.createElement('div'); fermerDemande();
+    x.className='demande'; x.innerHTML='<div role="alertdialog" aria-modal="true" aria-labelledby="dmT" aria-describedby="dmP"><h2 id="dmT">'+u.surTitre+'</h2><p id="dmP">'+u.surTexte+'</p><button type="button" class="gros" id="dmNon">'+u.surNon+'</button><button type="button" class="gros doux" id="dmOui">'+u.surOui+'</button></div>';
+    app.appendChild(x);
+    function non(){fermerDemande();if(retour&&retour.focus)retour.focus({preventScroll:true})}
+    clic($('#dmNon'),non); clic(x,function(e){if(e.target===x)non()});
+    x.addEventListener('keydown',function(e){
+      if(e.key==='Escape') non();
+      if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('#dmNon')?$('#dmOui'):$('#dmNon')).focus()}
+    });
+    clic($('#dmOui'),function(){E.branches=Math.max(E.branches,E.etape);E.trouves=[];recit(0)});
+    $('#dmNon').focus({preventScroll:true});
   }
 
   /* ---------- scan ---------- */
@@ -389,7 +406,7 @@
     var u=T().ui;
     var d=ecran('scan','<h1 style="font-size:clamp(23px,6.6vw,29px)">'+u.cherche+'</h1><div class="viseur"><div class="fant">'+carte()+'</div><video playsinline muted></video><div class="halo"></div><div class="coin"></div><svg class="vu" aria-hidden="true"><path/></svg><b class="consigne" aria-live="polite"></b></div><p class="info" aria-live="polite"></p>'+
       '<label class="gros" id="lPhoto" hidden style="display:none">'+IC.photo+u.photo+'<input type="file" accept="image/*" capture="environment" id="fPhoto" style="position:absolute;opacity:0;width:1px;height:1px"></label>'+
-      '<button type="button" class="petit" id="sans" style="visibility:hidden">'+u.sans+'</button>'+(APERCU?'<button type="button" class="petit" id="simu">'+u.simuler+'</button>':''));
+      '<button type="button" class="petit" id="sans">'+u.sans+'</button>'+(APERCU?'<button type="button" class="petit" id="simu">'+u.simuler+'</button>':''));
     var info=$('.info',d), video=$('video',d), vis=$('.viseur',d), con=$('.consigne',d), dernier='', fini=false, mauvais=0;
     plusTard(function(){var r=$('.viseur',d).getBoundingClientRect(),z=app.getBoundingClientRect();place(r.right-z.left-18,r.top-z.top+14,.5,'cherche-mode')},80);
     function trouve(txt,coins){
@@ -439,9 +456,9 @@
     }
     function sansCamera(){
       if(fini) return; fermerCamera(); video.remove(); con.remove(); $('.halo',d).remove(); $('.fant',d).style.opacity=1;
-      info.textContent=u.sansCamera; $('#lPhoto').style.display=''; $('#sans').style.visibility='';
+      info.textContent=u.sansCamera; $('#lPhoto').style.display='';
     }
-    clic($('#sans'),function(){fini=true;bravo()}); clic($('#simu'),function(){fini=true;bravo()});
+    clic($('#sans'),sansScanner); clic($('#simu'),function(){fini=true;bravo()});
     $('#fPhoto').addEventListener('change',function(ev){
       var f=ev.target.files[0]; ev.target.value=''; if(!f) return;
       info.textContent=u.regarde;
@@ -452,7 +469,7 @@
     lecteur=new QrScanner(video,function(r){trouve(r.data,r.cornerPoints)},{returnDetailedScanResult:true,preferredCamera:'environment',maxScansPerSecond:8,
       calculateScanRegion:function(v){var w=v.videoWidth,h=v.videoHeight,c=Math.round(Math.min(w,h)*.96);return{x:Math.round((w-c)/2),y:Math.round((h-c)/2),width:c,height:c,downScaledWidth:560,downScaledHeight:560}},onDecodeError:function(){}});
     lecteur.start().then(function(){if(t!==tour) return; $('.fant',d).style.opacity=0; guide()}).catch(function(){if(t===tour) sansCamera()});
-    plusTard(function(){ if(!fini&&$('#lPhoto').style.display==='none'){$('#sans').style.visibility='';dire('aide',{phrase:function(i,t){info.innerHTML=typo(t)}})}},30000);
+    plusTard(function(){ if(!fini&&!$('.demande')&&$('#lPhoto').style.display==='none'){dire('aide',{phrase:function(i,t){info.innerHTML=typo(t)}})}},30000);
   }
 
   function bravo(){

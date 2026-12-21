@@ -176,3 +176,11 @@ h1{font-weight:600;font-size:clamp(28px,8.4vw,38px);line-height:1.12}
 .viseur.ok .halo{display:none}.viseur.ok .coin{border:5px solid #4ade80}
 .viseur.ok .consigne{background:#4ade80;color:#0c2a17}
 @keyframes vu{0%{opacity:0}30%{opacity:1}55%{opacity:.55}100%{opacity:1}}
+
+/* confirmation avant d'écouter sans scanner */
+.demande{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:#0a1122cc;animation:dmF .2s}
+.demande>div{width:100%;max-width:380px;max-height:100%;overflow:auto;padding:26px 22px 28px;border-radius:28px;background:#fff8ea;color:#24304a;text-align:center;box-shadow:0 20px 60px #000a}
+.demande h2{margin:0 0 10px;font-size:26px;line-height:1.15;font-weight:600;color:inherit}
+.demande p{margin:0 0 22px;font-size:18px;line-height:1.4}
+@keyframes dmF{from{opacity:0}}
+@media(max-height:640px){[data-ecran=route] .petit,[data-ecran=scan] .petit{margin-top:6px;min-height:40px;padding:4px 18px}[data-ecran=route] h1{font-size:22px!important}[data-ecran=route] .arrivee{margin-bottom:8px}}
