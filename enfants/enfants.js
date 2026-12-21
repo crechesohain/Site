@@ -308,7 +308,7 @@
       var ok=!!window.PARCOURS_TEXTES[l[0]];
       return '<button type="button" class="gros'+(ok?'':' doux')+'" lang="'+l[0]+'" data-l="'+l[0]+'"'+(ok?'':' disabled')+'>'+l[1]+(ok?'':' <small>'+({nl:'binnenkort',en:'coming soon'})[l[0]]+'</small>')+'</button>'}).join('')+'</div><div class="pousse"></div>');
     place(L()/2,H()*.25,1.05);
-    d.querySelectorAll('[data-l]').forEach(function(b){clic(b,function(){E.lang=b.dataset.l;accueil()})});
+    d.querySelectorAll('[data-l]').forEach(function(b){clic(b,function(){var l=b.dataset.l;if(l!==E.lang){E.lang=l;oublier(/enfants\/voix\//)}accueil()})});
   }
 
   function accueil(){
@@ -565,8 +565,10 @@
     else if(V.enPause&&E.ecran!=='recit') reprendre();
   });
   addEventListener('pagehide',taire);
-  charger(0); /* dès l'ouverture de la page des enfants, pendant le choix de la langue */
   /* arrivée depuis le site (bandeau de l'accueil) : ?lang=nl ouvre directement dans la bonne langue */
   var dem=/[?&]lang=(fr|nl|en)(?:&|$)/i.exec(location.search);
+  /* dès l'ouverture, pendant le choix de la langue : les voix de la langue la plus probable (lien, dernière visite, téléphone) */
+  var prob=[dem&&dem[1],(lireGarde()||{}).lang,(navigator.language||'').slice(0,2),'fr'].filter(function(l){return l&&window.PARCOURS_TEXTES[l.toLowerCase()]})[0];
+  E.lang=prob.toLowerCase(); charger(0);
   if(dem&&window.PARCOURS_TEXTES[dem[1].toLowerCase()]){E.lang=dem[1].toLowerCase();accueil()} else langue();
 })();

@@ -600,11 +600,11 @@ body.langue-change .barre nav{opacity:0}
 .b-enfants{position:relative;display:flex;align-items:center;gap:20px;max-width:620px;margin:34px auto 30px;padding:20px 24px 22px 14px;border:1px solid var(--or);border-radius:6px;background:linear-gradient(120deg,#22396a,#16243d);color:var(--ivoire);text-decoration:none;text-align:left;box-shadow:0 10px 30px #0005}
 .b-etoile{flex:none;width:clamp(116px,31vw,164px);height:auto;margin:-26px 0 -14px;overflow:visible;transform-origin:50% 50%;animation:b-flotte 4.5s ease-in-out infinite}
 .b-yeux{transform-box:fill-box;transform-origin:center;animation:b-cligne 5s infinite}
-.b-texte{display:block;min-width:0}
+.b-texte{display:block;flex:1;min-width:0;text-align:center}
 .b-pour{display:block;color:var(--or-doux);font-size:.95rem}
 .b-titre{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.1rem;line-height:1.05;margin:2px 0 6px}
 .b-quoi{display:block;font-size:1.05rem;line-height:1.45;margin-bottom:14px}
-.b-bouton{display:inline-block;min-height:48px;padding:12px 22px;border-radius:24px;background:var(--or-doux);color:#0f1a2e;font-weight:700;font-size:1.05rem;line-height:24px}
+.b-bouton{display:inline-block;min-height:48px;padding:12px 18px;border-radius:24px;text-align:center;background:var(--or-doux);color:#0f1a2e;font-weight:700;font-size:1.05rem;line-height:24px}
 .b-enfants:hover .b-bouton,.b-enfants:focus-visible .b-bouton{background:#fff3c9}
 @keyframes b-flotte{0%,100%{transform:translateY(3px) rotate(-3deg)}50%{transform:translateY(-6px) rotate(4deg)}}
 @keyframes b-cligne{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
