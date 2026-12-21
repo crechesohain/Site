@@ -22,7 +22,7 @@ window.PARCOURS_TEXTES.fr={
     attente:'Je prépare mon histoire…', quandMeme:'Commencer quand même',
     avantTitre:'Une longue histoire : environ 10 minutes', ecouter:'Je veux l\'écouter', passer:'Passer cette crèche',
     ageTitre:'As-tu plus de 8 ans ?', ageOui:'Oui', ageNon:'Non', complete:'L\'histoire complète, 10 minutes', courte:'Une histoire courte et douce, 3 minutes',
-    recommencer:'Recommencer', langue:'Changer de langue', plan:'Plan de l\'église', entree:'Entrée'
+    recommencer:'Recommencer', site:'Retour à l\'accueil du site', langue:'Changer de langue', plan:'Plan de l\'église', entree:'Entrée'
   },
   personnages:{empereur:'L\'empereur Auguste',joseph:'Joseph',aubergiste:'L\'aubergiste',ange:'L\'ange',marie:'Marie',jesus:'Jésus',jesusenfant:'Jésus, douze ans',pere:'La voix du ciel',aveugle:'L\'aveugle',foule:'La foule',servante:'La servante',pierre:'Pierre',francois:'Saint François'},
   voix:{

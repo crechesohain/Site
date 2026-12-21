@@ -20,7 +20,7 @@ window.PARCOURS_TEXTES.nl={
     attente:"Ik maak mijn verhaal klaar…", quandMeme:"Toch beginnen",
     avantTitre:"Een lang verhaal: ongeveer 10 minuten", ecouter:"Ik wil het horen", passer:"Sla deze kerststal over",
     ageTitre:"Ben je ouder dan 8 jaar?", ageOui:"Ja", ageNon:"Nee", complete:"Het volledige verhaal, 10 minuten", courte:"Een kort en zacht verhaal, 3 minuten",
-    recommencer:"Opnieuw beginnen", langue:"Andere taal kiezen", plan:"Plattegrond van de kerk", entree:"Ingang"
+    recommencer:"Opnieuw beginnen", site:'Terug naar de startpagina van de site', langue:"Andere taal kiezen", plan:"Plattegrond van de kerk", entree:"Ingang"
   },
   personnages:{empereur:"Keizer Augustus",joseph:"Jozef",aubergiste:"De herbergier",ange:"De engel",marie:"Maria",jesus:"Jezus",jesusenfant:"Jezus, twaalf jaar",pere:"De stem uit de hemel",aveugle:"De blinde man",foule:"De menigte",servante:"De dienares",pierre:"Petrus",francois:"Sint-Franciscus"},
   voix:{

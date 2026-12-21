@@ -16,8 +16,10 @@ button,label{font:inherit;color:inherit;border:0;background:none;cursor:pointer;
 [data-ecran=route] .decor,[data-ecran=scan] .decor,[data-ecran=recit] .decor,[data-ecran=chercher] .decor{transform:translateY(100%);opacity:0}
 
 #haut{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;transition:opacity .4s}
-#haut b{font-weight:600;font-size:18px;text-align:center;text-shadow:0 1px 8px #0f1a2e}
-[data-ecran=langue] #haut,[data-ecran=accueil] #hautTitre{opacity:0;pointer-events:none}
+#haut b{font-weight:600;font-size:17px;text-align:center;text-shadow:0 1px 8px #0f1a2e}
+[data-ecran=langue] #btnLangue,[data-ecran=langue] #progres,[data-ecran=langue] #hautTitre,[data-ecran=accueil] #hautTitre{opacity:0;pointer-events:none}
+#btnSite{display:grid;place-items:center;color:#fff8ea}
+#hautTitre{flex:1;line-height:1.12;text-wrap:balance}
 .rond{width:46px;height:46px;border-radius:50%;background:#0f1a2ecc;border:2px solid #f0c75e88;font-size:15px;font-weight:600;flex:none}
 #progres{width:46px;height:46px;flex:none;overflow:visible}
 #progres path{fill:#0f1a2ecc;stroke:#f0c75e;stroke-width:3;stroke-linejoin:round;transition:fill .8s}

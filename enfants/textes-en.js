@@ -20,7 +20,7 @@ window.PARCOURS_TEXTES.en={
     attente:"I'm getting my story ready…", quandMeme:"Start anyway",
     avantTitre:"A long story: about 10 minutes", ecouter:"I want to listen", passer:"Skip this nativity scene",
     ageTitre:"Are you older than 8?", ageOui:"Yes", ageNon:"No", complete:"The whole story, 10 minutes", courte:"A short and gentle story, 3 minutes",
-    recommencer:"Start again", langue:"Change language", plan:"Map of the church", entree:"Entrance"
+    recommencer:"Start again", site:'Back to the website home page', langue:"Change language", plan:"Map of the church", entree:"Entrance"
   },
   personnages:{empereur:"Emperor Augustus",joseph:"Joseph",aubergiste:"The innkeeper",ange:"The angel",marie:"Mary",jesus:"Jesus",jesusenfant:"Jesus, aged twelve",pere:"The voice from heaven",aveugle:"The blind man",foule:"The crowd",servante:"The servant girl",pierre:"Peter",francois:"Saint Francis"},
   voix:{

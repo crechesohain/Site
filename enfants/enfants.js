@@ -293,7 +293,7 @@
     E.ecran=nom; app.dataset.ecran=nom; document.documentElement.lang=E.lang;
     var vieux=$('.ecran:not(.sort)',vue); if(vieux){vieux.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});vieux.classList.add('sort');setTimeout(function(){vieux.remove()},320)}
     var d=document.createElement('section'); d.className='ecran'; d.innerHTML=html; vue.appendChild(d);
-    document.title=T().ui.titre+' · '+T().ui.nom; $('#btnLangue').textContent=E.lang.toUpperCase(); $('#btnLangue').setAttribute('aria-label',T().ui.langue);
+    document.title=T().ui.titre+' · '+T().ui.nom; $('#btnSite').href='https://creches-ohain.be/?lang='+E.lang; $('#btnSite').setAttribute('aria-label',T().ui.site); $('#btnLangue').textContent=E.lang.toUpperCase(); $('#btnLangue').setAttribute('aria-label',T().ui.langue);
     $('#hautTitre').textContent=nom==='accueil'?'':T().etapes[E.etape].titre;
     progres(); if(nom!=='langue'&&nom!=='accueil') garder();
     vue.focus({preventScroll:true}); return d;
