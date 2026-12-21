@@ -11,6 +11,7 @@ window.PARCOURS_TEXTES.fr={
     cherche:'Montre la carte à ton téléphone', photo:'Prendre la carte en photo',
     sans:'Continuer sans la carte', simuler:'Aperçu : faire comme si la carte était trouvée',
     sansCamera:'L\'appareil photo ne s\'ouvre pas ici. Tu peux prendre la carte en photo.',
+    regarde:'Je regarde ta photo…',
     illisible:'Je ne vois pas bien la carte. Essaie de plus près !',
     trouvee:'Bravo !', pause:'Pause', lire:'Écouter', encore:'Réécouter', suivant:'Suivant', retour:'Retour',
     chercher:'À toi de chercher !', trouve:'Trouvé !', toutTrouve:'Tu as tout trouvé !',

@@ -365,6 +365,25 @@
     var m=/(?:^|\/)e\/([a-z]+)\/?(?:[?#].*)?$/i.exec(String(texte).trim());
     return m&&CARTES[m[1].toLowerCase()]?CARTES[m[1].toLowerCase()]:null;
   }
+  /* Une photo de téléphone est trop grande et trop détaillée : le grain du papier ou les reflets du plastique perdent le lecteur.
+     On la relit donc en petit, à plusieurs tailles, puis en se rapprochant du centre. */
+  function lirePhoto(f){
+    return new Promise(function(ok,non){
+      var adr=URL.createObjectURL(f), im=new Image();
+      im.onerror=function(){URL.revokeObjectURL(adr);non()};
+      im.onload=function(){
+        var essais=[[1,900],[1,600],[1,1300],[1,400],[.6,800],[.6,500],[.35,700],[1,1800]], W=im.naturalWidth, H=im.naturalHeight;
+        (function suivant(){
+          var e=essais.shift(); if(!e){URL.revokeObjectURL(adr);return non()}
+          var w=W*e[0], h=H*e[0], k=Math.min(1,e[1]/Math.max(w,h)), c=document.createElement('canvas');
+          c.width=Math.round(w*k); c.height=Math.round(h*k);
+          var x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(im,(W-w)/2,(H-h)/2,w,h,0,0,c.width,c.height);
+          QrScanner.scanImage(c,{returnDetailedScanResult:true}).then(function(q){URL.revokeObjectURL(adr);ok(q.data)},suivant);
+        })();
+      };
+      im.src=adr;
+    });
+  }
   function scan(){
     var u=T().ui;
     var d=ecran('scan','<h1 style="font-size:clamp(23px,6.6vw,29px)">'+u.cherche+'</h1><div class="viseur"><div class="fant">'+carte()+'</div><video playsinline muted></video><div class="halo"></div><div class="coin"></div></div><p class="info" aria-live="polite"></p>'+
@@ -385,7 +404,8 @@
     clic($('#sans'),function(){fini=true;bravo()}); clic($('#simu'),function(){fini=true;bravo()});
     $('#fPhoto').addEventListener('change',function(ev){
       var f=ev.target.files[0]; ev.target.value=''; if(!f) return;
-      QrScanner.scanImage(f,{returnDetailedScanResult:true}).then(function(r){trouve(r.data)}).catch(function(){info.textContent=u.illisible});
+      info.textContent=u.regarde;
+      lirePhoto(f).then(function(t){info.textContent='';trouve(t)},function(){info.textContent=u.illisible});
     });
     if(!window.QrScanner||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return sansCamera();
     var t=tour;
