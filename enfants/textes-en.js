@@ -27,8 +27,11 @@ window.PARCOURS_TEXTES.en={
     test:"Hello, it's me, the star! If you can hear me well, tap “Start the tour”. If you can't hear me, turn up the sound on the phone, then touch me again.",
     accueil:"Hello! I am the star of Bethlehem. A very long time ago, I guided the Three Kings to Jesus. And today, I'm guiding you! We are going to see four big nativity scenes. Near each one, there is a card to find. Show it to your phone, and I will tell you its story. With each card, one of my points lights up. Oh, and in a church, we walk slowly and we talk very quietly. Shall we go? Follow me!",
     bonne:"Oh, you found it! Well done! Now listen.",
-    autreEtape:"What a lovely card! But that one is for another part of the tour. Keep looking!",
-    autreCode:"Hmm, that isn't one of my cards. Look for a card with a golden star!",
+    /* code inconnu : la carte à chercher dépend de l'étape */
+    'autreCode-1':"Hmm, that isn't one of my cards. Look for the lantern card!",
+    'autreCode-2':"Hmm, that isn't one of my cards. Find the sun card!",
+    'autreCode-3':"Hmm, that isn't one of my cards. Look for the deer card!",
+    'autreCode-4':"Hmm, that isn't one of my cards. Look for the bread card!",
     aide:"Can't you find it? Ask a grown-up to help you, or tap the button at the bottom of the screen.",
     retour:"There you are again! Shall we go on?",
     '1-route':"The first nativity scene is by the entrance, on the left. It's a big village under a bright blue sky. Look for the lantern card!",

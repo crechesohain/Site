@@ -70,7 +70,7 @@
 
   var $=function(s,r){return (r||document).querySelector(s)};
   var app=$('#app'), vue=$('#vue'), masc=$('#mascotte');
-  var E={lang:'fr',etape:1,ecran:'langue',scene:0,trouves:[],branches:0,court:null};
+  var E={lang:'fr',etape:1,ecran:'langue',scene:0,trouves:[],branches:0,court:null,faites:[],passees:[]}; /* faites : crèches trouvées ; passees : crèches passées, on y revient en scannant leur carte */
   function court(){return E.etape===2&&E.court===true}
   function lesScenes(){return court()?COURT:SCENES[E.etape]}
   function prefixe(){return E.etape+(court()?'c':'')}
@@ -78,7 +78,7 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   /* espaces insécables devant la ponctuation double (français) */
   function typo(s){return E.lang!=='fr'?esc(s):esc(s).replace(/ ([!?:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')}
-  function garder(){try{localStorage.setItem('enfants',JSON.stringify({lang:E.lang,etape:E.etape,ecran:E.ecran,scene:E.scene,branches:E.branches,court:E.court,t:Date.now()}))}catch(e){}}
+  function garder(){try{localStorage.setItem('enfants',JSON.stringify({lang:E.lang,etape:E.etape,ecran:E.ecran,scene:E.scene,branches:E.branches,court:E.court,faites:E.faites,passees:E.passees,t:Date.now()}))}catch(e){}}
   function lireGarde(){try{var g=JSON.parse(localStorage.getItem('enfants'));return g&&Date.now()-g.t<6*3600e3&&window.PARCOURS_TEXTES[g.lang]?g:null}catch(e){return null}}
 
   /* ---------- dessins ---------- */
@@ -323,7 +323,7 @@
       if(!act.children.length) plusTard(function(){
         quandPret(0,act,function(){
         act.innerHTML='<button type="button" class="gros" id="go">'+u.commencer+IC.suite+'</button>'+(peut?'<button type="button" class="petit" id="rep">'+u.reprendre+'</button>':'');
-        clic($('#go'),bienvenue); clic($('#rep'),function(){E.etape=g.etape;E.scene=g.scene||0;E.branches=g.branches||0;E.court=g.court===undefined?null:g.court;reprise(g.ecran)});
+        clic($('#go'),bienvenue); clic($('#rep'),function(){E.etape=g.etape;E.scene=g.scene||0;E.branches=g.branches||0;E.court=g.court===undefined?null:g.court;E.faites=g.faites||[1,2,3,4].slice(0,g.branches||0);E.passees=g.passees||[];reprise(g.ecran)});
         });
       },900);
     };
@@ -331,7 +331,7 @@
   function reprise(e){ if(e==='recit') recit(E.scene); else if(e==='souffle') recit(E.scene); else if(e==='chercher') chercher(); else if(e==='priere') apresCherche(); else if(e==='fin') fin(); else if(e==='avant'||e==='age') avant(); else route(); }
 
   function bienvenue(){
-    masc.onclick=null; E.etape=1;E.scene=0;E.branches=0;E.court=null;
+    masc.onclick=null; E.etape=1;E.scene=0;E.branches=0;E.court=null;E.faites=[];E.passees=[];
     var u=T().ui, d=ecran('bienvenue','<div style="height:44dvh;flex:none"></div><p class="dit" aria-live="polite"></p><div class="pousse"></div><button type="button" class="gros" id="ok">'+u.suivant+IC.suite+'</button>');
     $('#hautTitre').textContent=u.titre;
     place(L()/2,H()*.31,1.35);
@@ -372,7 +372,7 @@
       if(e.key==='Escape') non();
       if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('#dmNon')?$('#dmOui'):$('#dmNon')).focus()}
     });
-    clic($('#dmOui'),function(){E.branches=Math.max(E.branches,E.etape);E.trouves=[];recit(0)});
+    clic($('#dmOui'),function(){faite();E.trouves=[];recit(0)});
     $('#dmNon').focus({preventScroll:true});
   }
 
@@ -411,11 +411,14 @@
     plusTard(function(){var r=$('.viseur',d).getBoundingClientRect(),z=app.getBoundingClientRect();place(r.right-z.left-18,r.top-z.top+14,.5,'cherche-mode')},80);
     function trouve(txt,coins){
       if(fini) return; var n=lire(txt);
-      if(n===E.etape){fini=true;return coins?attrape(coins):bravo()}
+      /* la carte d'une autre crèche (passée, déjà vue ou trouvée en avance) : on y va tout de suite */
+      if(n&&n!==E.etape){E.etape=n;E.scene=0;if(n===2)E.court=null}
+      if(n===E.etape){fini=true;return coins?attrape(coins):gagne()}
       mauvais=Date.now();
       if(txt===dernier) return; dernier=txt; setTimeout(function(){dernier=''},6000);
-      dire(n?'autreEtape':'autreCode',{phrase:function(i,t){info.innerHTML=typo(V.phrases.slice(0,i+1).map(function(p){return p.t}).join(' '))}});
+      dire('autreCode-'+E.etape,{phrase:function(i,t){info.innerHTML=typo(V.phrases.slice(0,i+1).map(function(p){return p.t}).join(' '))}});
     }
+    function gagne(){ if(E.etape===2&&E.court===null) age(bravo); else bravo() } /* vie de Jésus trouvée en avance : d'abord la question de l'âge */
     /* le QR code est lu : l'image se fige, un halo vert l'entoure, puis « Bravo ! » */
     function attrape(c){
       var W=vis.clientWidth,H2=vis.clientHeight,k=Math.max(W/video.videoWidth,H2/video.videoHeight),mx=0,my=0;
@@ -424,7 +427,7 @@
       q=q.map(function(p){return ((p[0]-mx)*1.16+mx).toFixed(1)+' '+((p[1]-my)*1.16+my).toFixed(1)});
       var v=$('.vu',d); v.setAttribute('viewBox','0 0 '+W+' '+H2); $('path',v).setAttribute('d','M'+q.join('L')+'Z');
       video.pause(); vis.classList.add('ok'); con.textContent=u.tenu; ding(3); if(navigator.vibrate) navigator.vibrate(60);
-      taire(); info.textContent=''; plusTard(bravo,1100);
+      taire(); info.textContent=''; plusTard(gagne,1100);
     }
     /* consignes en direct, d'après ce que voit la caméra */
     function guide(){
@@ -472,8 +475,10 @@
     plusTard(function(){ if(!fini&&!$('.demande')&&$('#lPhoto').style.display==='none'){dire('aide',{phrase:function(i,t){info.innerHTML=typo(t)}})}},30000);
   }
 
+  /* une branche s'allume par crèche trouvée, dans n'importe quel ordre */
+  function faite(){ if(E.faites.indexOf(E.etape)>=0) return false; E.faites.push(E.etape); E.branches=Math.max(E.branches,E.faites.length); return true }
   function bravo(){
-    var u=T().ui, premiere=E.branches<E.etape; E.branches=Math.max(E.branches,E.etape); E.scene=0; E.trouves=[];
+    var u=T().ui, premiere=faite(); E.scene=0; E.trouves=[];
     var d=ecran('bravo','<div style="height:50dvh;flex:none"></div><h1>'+u.trouvee+'</h1><p class="dit" aria-live="polite" style="margin-top:12px"></p>');
     place(L()/2,H()*.36,1.55); carillon();
     plusTard(function(){etincelles(L()/2,H()*.36,34);fete()},premiere?500:200);
@@ -536,7 +541,11 @@
     place(L()/2,H()*.21,.86,'prie');
     plusTard(function(){dire(prefixe()+'-priere',{phrase:function(i){d.querySelectorAll('[data-p]').forEach(function(x){x.classList.toggle('on',+x.dataset.p<=i)})}})},900); clic($('#co'),etapeSuivante);
   }
-  function etapeSuivante(){ if(E.etape<4){E.etape++;E.scene=0;if(E.etape===2) avant(); else route()} else fin(); }
+  /* la crèche suivante ni vue ni passée : d'abord plus loin dans la visite, puis celles d'avant */
+  function etapeSuivante(){
+    var l=[1,2,3,4].filter(function(n){return E.faites.indexOf(n)<0&&E.passees.indexOf(n)<0}), n=l.filter(function(x){return x>E.etape})[0]||l[0];
+    if(!n) return fin(); E.etape=n;E.scene=0; if(n===2) avant(); else route();
+  }
 
   /* ---------- la vie de Jésus : prévenir que c'est long, puis choisir la version ---------- */
   function question(nom,titre,b1,s1,b2,s2,f1,f2){
@@ -548,19 +557,19 @@
   }
   function avant(){
     var u=T().ui; E.etape=2;E.scene=0;E.court=null;
-    question('avant',u.avantTitre,u.ecouter,'',u.passer,'',age,function(){oublier(/\/2c?-|s-01-|@|rameaux/);E.etape=3;charger(3);route()});
+    question('avant',u.avantTitre,u.ecouter,'',u.passer,'',function(){age()},function(){oublier(/\/2c?-|s-01-|@|rameaux/);if(E.passees.indexOf(2)<0)E.passees.push(2);etapeSuivante()});
   }
-  function age(){
+  function age(suite){
     var u=T().ui;
-    question('age',u.ageTitre,u.ageOui,u.complete,u.ageNon,u.courte,function(){choix(false)},function(){choix(true)});
+    question('age',u.ageTitre,u.ageOui,u.complete,u.ageNon,u.courte,function(){choix(false,suite)},function(){choix(true,suite)});
   }
-  function choix(c){E.court=c;oublier(c?/\/2-\d|s-01-|rameaux/:/\/2c-/);charger(2);route()}
+  function choix(c,suite){E.court=c;oublier(c?/\/2-\d|s-01-|rameaux/:/\/2c-/);charger(2);(suite||route)()}
   function fin(){
-    var u=T().ui, d=ecran('fin','<div style="height:31dvh;flex:none"></div><h1 style="font-size:clamp(24px,7vw,31px)">'+typo(u.fin)+'</h1><p class="dit" aria-live="polite" style="margin:12px 0"></p><div class="pousse"></div><a class="gros" href="'+lien(LIENS.perso)+'">'+u.perso+IC.suite+'</a><a class="gros doux" href="'+lien(LIENS.etoile)+'">'+u.etoile+'</a><button type="button" class="petit" id="re">'+u.recommencer+'</button>');
+    E.etape=4;E.branches=4; var u=T().ui, d=ecran('fin','<div style="height:31dvh;flex:none"></div><h1 style="font-size:clamp(24px,7vw,31px)">'+typo(u.fin)+'</h1><p class="dit" aria-live="polite" style="margin:12px 0"></p><div class="pousse"></div><a class="gros" href="'+lien(LIENS.perso)+'">'+u.perso+IC.suite+'</a><a class="gros doux" href="'+lien(LIENS.etoile)+'">'+u.etoile+'</a><button type="button" class="petit" id="re">'+u.recommencer+'</button>');
     $('#hautTitre').textContent=u.titre;
     place(L()/2,H()*.24,1.05); plusTard(function(){fete();etincelles(L()/2,H()*.24,34);carillon()},700);
     plusTard(function(){dire('5-fin',{phrase:phraseDans($('.dit',d))})},1900);
-    clic($('#re'),function(){try{localStorage.removeItem('enfants')}catch(e){} E.branches=0;E.etape=1;langue()});
+    clic($('#re'),function(){try{localStorage.removeItem('enfants')}catch(e){} E.branches=0;E.etape=1;E.faites=[];E.passees=[];langue()});
   }
 
   /* un sous-titre ne déborde jamais sur la suite : s'il est trop long pour sa place, il s'écrit plus petit */

@@ -27,8 +27,11 @@ window.PARCOURS_TEXTES.nl={
     test:"Hallo, ik ben het, de ster! Hoor je me goed? Tik dan op “Start de route”. Hoor je me niet? Zet het geluid van de telefoon harder, en raak me nog eens aan.",
     accueil:"Dag! Ik ben de ster van Betlehem. Heel lang geleden heb ik de Drie Koningen naar Jezus geleid. En vandaag leid ik jou! We gaan vier grote kerststallen bekijken. Bij elke kerststal moet je een kaart zoeken. Toon ze aan je telefoon, en ik vertel je het verhaal. Bij elke kaart gaat een van mijn punten stralen. O ja, en in een kerk stappen we rustig en praten we heel stil. Gaan we? Volg mij!",
     bonne:"O, je hebt ze gevonden! Bravo! Luister goed.",
-    autreEtape:"Mooie kaart! Maar die is voor een ander moment van de route. Zoek nog even verder!",
-    autreCode:"Hm, dat is geen kaart van mij. Zoek een kaart met een gouden ster!",
+    /* code inconnu : la carte à chercher dépend de l'étape */
+    'autreCode-1':"Hm, dat is geen kaart van mij. Zoek de kaart met de lantaarn!",
+    'autreCode-2':"Hm, dat is geen kaart van mij. Zoek de kaart met de zon!",
+    'autreCode-3':"Hm, dat is geen kaart van mij. Zoek de kaart met het hert!",
+    'autreCode-4':"Hm, dat is geen kaart van mij. Zoek de kaart met het brood!",
     aide:"Vind je ze niet? Vraag hulp aan een volwassene, of tik op de knop onderaan het scherm.",
     retour:"Daar ben je weer! Gaan we verder?",
     '1-route':"De eerste kerststal staat bij de ingang, links. Het is een groot dorp onder een helderblauwe hemel. Zoek de kaart met de lantaarn!",

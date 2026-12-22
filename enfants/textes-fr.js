@@ -29,8 +29,11 @@ window.PARCOURS_TEXTES.fr={
     test:'Coucou, c\'est moi, l\'étoile ! Si tu m\'entends bien, touche « Commencer la visite ». Si tu ne m\'entends pas, monte le son du téléphone, puis touche-moi encore.',
     accueil:'Bonjour ! Je suis l\'étoile de Bethléem. Il y a très longtemps, j\'ai guidé les Rois mages jusqu\'à Jésus. Aujourd\'hui, c\'est toi que je guide ! Nous allons voir quatre grandes crèches. Près de chacune, il y a une carte à trouver. Montre-la à ton téléphone, et je te raconterai son histoire. À chaque carte, une de mes branches s\'allume. Ah, et dans une église, on marche doucement et on parle tout bas. On y va ? Suis-moi !',
     bonne:'Oh, tu l\'as trouvée ! Bravo ! Écoute bien.',
-    autreEtape:'Jolie carte ! Mais celle-là, c\'est pour un autre moment de la visite. Cherche encore !',
-    autreCode:'Hum, ce n\'est pas une de mes cartes. Cherche une carte avec une étoile dorée !',
+    /* code inconnu : la carte à chercher dépend de l'étape */
+    'autreCode-1':"Hum, ce n'est pas une de mes cartes. Cherche la carte de la lanterne !",
+    'autreCode-2':"Hum, ce n'est pas une de mes cartes. Trouve la carte du soleil !",
+    'autreCode-3':"Hum, ce n'est pas une de mes cartes. Cherche la carte du cerf !",
+    'autreCode-4':"Hum, ce n'est pas une de mes cartes. Cherche la carte du pain !",
     aide:'Tu ne trouves pas ? Demande de l\'aide à une grande personne, ou touche le bouton en bas de l\'écran.',
     retour:'Te revoilà ! On continue ?',
     '1-route':'La première crèche est à l\'entrée, à gauche. C\'est un grand village sous un ciel tout bleu. Cherche la carte de la lanterne !',
