@@ -3,7 +3,9 @@
    - Ne mesure que sur creches-ohain.be (pas sur les aperçus), jamais les robots, ni les navigateurs qui demandent à ne pas être suivis.
    - Envoie : la page ouverte, le temps passé sur la page précédente et, à l'ouverture, d'où l'on vient (QR, lien, site),
      le fuseau horaire, la langue du navigateur et le type d'appareil. Reçu par la fonction creches.mesure de Supabase, qui vérifie tout.
-   Ce fichier ne dépend pas de app.js : il lit seulement l'adresse (#...). Configuration : tous-config.js. */
+   Ce fichier ne dépend pas de app.js : il lit seulement l'adresse (#...).
+   Exception, la visite des enfants (enfants.html) : enfants.js annonce l'étape en cours avec MESURE_ENFANTS('enfants-1').
+   Configuration : tous-config.js. */
 (function(){
   var CFG=window.TOUS_CONFIG||{}, nav=navigator;
   if(!CFG.url||!CFG.cle||!window.fetch||!window.crypto) return;
@@ -24,7 +26,7 @@
     var r=document.referrer; if(!r) return 'direct';
     try{
       var u=new URL(r);
-      if(u.hostname===location.hostname) return /^\/(c|s)\//i.test(u.pathname)?'qr':'direct'; /* adresse courte d'un QR (voir 404.html) */
+      if(u.hostname===location.hostname) return /^\/(c|s|e)\//i.test(u.pathname)?'qr':'direct'; /* adresse courte d'un QR (voir 404.html) */
       return u.hostname.replace(/^www\./,'').toLowerCase().slice(0,60);
     }catch(e){return 'direct'}
   }
@@ -34,7 +36,9 @@
   }
   function fuseau(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||null}catch(e){return null}}
   /* nom de la page d'après l'adresse ; null = page inconnue, non comptée */
+  var ENFANTS=/^\/enfants(\.html|\/)?$/.test(location.pathname), etape='enfants';
   function page(){
+    if(ENFANTS) return etape;
     var h=location.hash.replace(/^#/,''); if(!h) return 'accueil';
     var b=h.split('/')[0];
     if(/^(creche-de-tous|creer|etoile)$/.test(b)) return b;
@@ -50,8 +54,8 @@
     try{fetch(CFG.url+'/rest/v1/rpc/mesure',{method:'POST',keepalive:true,headers:{'apikey':CFG.cle,'Content-Type':'application/json','Content-Profile':'creches'},body:JSON.stringify(b)}).catch(function(){})}catch(e){}
   }
   function duree(){ if(cur) envoi({p_v:V,p_n:n,p_s:ecoule()}) }
-  function vue(){
-    var p=page();
+  function vue(q){
+    var p=typeof q==='string'?q:page();
     if(p===cur) return;
     if(!p){ duree(); cur=null; t0=0; acc=0; return; }
     if(n>=300) return;
@@ -66,5 +70,11 @@
   });
   addEventListener('pagehide',function(){ if(t0) pause() });
   addEventListener('hashchange',vue);
+  if(ENFANTS) window.MESURE_ENFANTS=function(p){ if(/^enfants(-[1-4]|-marche|-fin)?$/.test(p)){etape=p;vue()} };
+  /* page de don : appui sur « Faire un don » ou « Copier l'IBAN » (on ne sait jamais si le don a été fait) */
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('.payconiq a.bouton,#copier');
+    if(t&&page()==='don') vue(t.id==='copier'?'don-iban':'don-bouton');
+  },true);
   vue();
 })();

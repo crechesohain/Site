@@ -288,9 +288,14 @@
   /* ---------- écrans ---------- */
   var tour=0, minuteurs=[];
   function plusTard(f,ms){var t=tour;minuteurs.push(setTimeout(function(){if(t===tour)f()},ms))}
+  /* statistiques anonymes (mesure.js) : page ouverte, en chemin, dans l'histoire d'une crèche (1 à 4), arrivé au bout */
+  function mesurer(nom){
+    if(!window.MESURE_ENFANTS) return;
+    MESURE_ENFANTS(/^(langue|accueil)$/.test(nom)?'enfants':nom==='fin'?'enfants-fin':/^(recit|souffle|chercher|choix|priere)$/.test(nom)?'enfants-'+E.etape:'enfants-marche');
+  }
   function ecran(nom,html){
     tour++; minuteurs.forEach(clearTimeout); minuteurs=[]; taire(); fermerCamera();
-    E.ecran=nom; app.dataset.ecran=nom; document.documentElement.lang=E.lang;
+    mesurer(nom); E.ecran=nom; app.dataset.ecran=nom; document.documentElement.lang=E.lang;
     fermerDemande(); var vieux=$('.ecran:not(.sort)',vue); if(vieux){vieux.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});vieux.classList.add('sort');setTimeout(function(){vieux.remove()},320)}
     var d=document.createElement('section'); d.className='ecran'; d.innerHTML=html; vue.appendChild(d);
     document.title=T().ui.titre+' · '+T().ui.nom; $('#btnSite').href='https://creches-ohain.be/?lang='+E.lang; $('#btnSite').setAttribute('aria-label',T().ui.site); $('#btnLangue').textContent=E.lang.toUpperCase(); $('#btnLangue').setAttribute('aria-label',T().ui.langue);

@@ -142,7 +142,7 @@ table.t-table{width:100%;border-collapse:collapse;font-size:1.05rem}
       d[1].forEach(function(s){NOMS[s.id]={t:s.titre,s:'Section '+s.id.slice(2)}});
     });
   }
-  var PAGES={accueil:'Accueil',creches:'Liste des crèches',carte:'Carte de l\'église',don:'Faire un don',contact:'Contact','a-propos':'À propos','mentions-legales':'Mentions légales','creche-de-tous':'La crèche de tous',creer:'Créer son personnage',etoile:'Allumer une étoile'};
+  var PAGES={accueil:'Accueil',creches:'Liste des crèches',carte:'Carte de l\'église',don:'Faire un don',contact:'Contact','a-propos':'À propos','mentions-legales':'Mentions légales','creche-de-tous':'La crèche de tous',creer:'Créer son personnage',etoile:'Allumer une étoile',enfants:'La visite des enfants','enfants-marche':'Visite des enfants : en chemin','enfants-1':'Visite des enfants : Bethléem','enfants-2':'Visite des enfants : la vie de Jésus','enfants-3':'Visite des enfants : le village des neiges','enfants-4':'Visite des enfants : la crèche napolitaine','enfants-fin':'Visite des enfants : la fin','don-bouton':'Bouton « Faire un don »','don-iban':'Bouton « Copier l\'IBAN »'};
   function nomPage(p){return NOMS[p]?NOMS[p].t:(PAGES[p]||p)}
   var PAYS={'Europe/Brussels':'Belgique','Europe/Paris':'France','Europe/Amsterdam':'Pays-Bas','Europe/Luxembourg':'Luxembourg','Europe/Berlin':'Allemagne','Europe/Busingen':'Allemagne','Europe/London':'Royaume-Uni','Europe/Dublin':'Irlande','Europe/Madrid':'Espagne','Atlantic/Canary':'Espagne','Europe/Lisbon':'Portugal','Europe/Rome':'Italie','Europe/Vatican':'Vatican','Europe/Zurich':'Suisse','Europe/Vienna':'Autriche','Europe/Warsaw':'Pologne','Europe/Prague':'Tchéquie','Europe/Budapest':'Hongrie','Europe/Bucharest':'Roumanie','Europe/Athens':'Grèce','Europe/Stockholm':'Suède','Europe/Oslo':'Norvège','Europe/Copenhagen':'Danemark','Europe/Helsinki':'Finlande','Europe/Kyiv':'Ukraine','Europe/Kiev':'Ukraine','Europe/Istanbul':'Turquie','Europe/Monaco':'Monaco','Africa/Kinshasa':'RD Congo','Africa/Lubumbashi':'RD Congo','Africa/Kigali':'Rwanda','Africa/Bujumbura':'Burundi','Africa/Casablanca':'Maroc','Africa/Algiers':'Algérie','Africa/Tunis':'Tunisie','Africa/Dakar':'Sénégal','Africa/Abidjan':'Côte d\'Ivoire','Africa/Douala':'Cameroun','Africa/Kampala':'Ouganda','Africa/Nairobi':'Kenya','Africa/Johannesburg':'Afrique du Sud','Asia/Ho_Chi_Minh':'Vietnam','Asia/Saigon':'Vietnam','Asia/Manila':'Philippines','Asia/Tokyo':'Japon','Asia/Seoul':'Corée du Sud','Asia/Shanghai':'Chine','Asia/Kolkata':'Inde','Asia/Calcutta':'Inde','Asia/Jerusalem':'Israël','Asia/Beirut':'Liban','Asia/Dubai':'Émirats arabes unis','Asia/Singapore':'Singapour','Asia/Bangkok':'Thaïlande','Australia/Sydney':'Australie','Australia/Melbourne':'Australie','Pacific/Auckland':'Nouvelle-Zélande','America/Toronto':'Canada','America/Montreal':'Canada','America/Vancouver':'Canada','America/Edmonton':'Canada','America/Winnipeg':'Canada','America/Halifax':'Canada','America/New_York':'États-Unis','America/Chicago':'États-Unis','America/Denver':'États-Unis','America/Phoenix':'États-Unis','America/Los_Angeles':'États-Unis','America/Mexico_City':'Mexique','America/Bogota':'Colombie','America/Lima':'Pérou','America/Santiago':'Chili','America/Sao_Paulo':'Brésil','America/Argentina/Buenos_Aires':'Argentine','America/Guatemala':'Guatemala','America/La_Paz':'Bolivie','America/Guayaquil':'Équateur'};
   function nomPays(f){ if(f==='inconnu') return 'Inconnu'; return PAYS[f]||f.split('/').pop().replace(/_/g,' ')+' (fuseau horaire)'; }
@@ -211,9 +211,27 @@ table.t-table{width:100%;border-collapse:collapse;font-size:1.05rem}
     if(limite&&lignes.length>limite) h+='<button type="button" class="t-btn second t-plus" data-tout="'+cle+'">'+(tout[cle]?'Montrer seulement les '+limite+' premières':'Voir toute la liste ('+lignes.length+')')+'</button>';
     return h;
   }
+  /* visite guidée des enfants (enfants.html) : combien l'ouvrent, la commencent, écoutent chaque histoire, vont au bout */
+  function enfants(pages){
+    var P={}; pages.forEach(function(x){if(/^enfants/.test(x.page))P[x.page]=x});
+    var h='<section class="t-bloc large"><h2>La visite des enfants</h2>';
+    if(!Object.keys(P).length) return h+'<p class="t-vide">Pas encore de données.</p></section>';
+    function v(p){return P[p]?+P[p].visites:0}
+    h+='<div class="t-chiffres">'+[['enfants','ont ouvert la visite'],['enfants-marche','l\'ont commencée'],['enfants-fin','sont allés jusqu\'au bout']].map(function(x){return '<div class="t-chiffre"><b>'+nb(v(x[0]))+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>';
+    h+='<div class="t-defile"><table class="t-table"><thead><tr><th>Histoire</th><th class="n">Commencée par</th><th class="n">Temps moyen</th></tr></thead><tbody>';
+    [['enfants-1','Bethléem'],['enfants-2','La vie de Jésus'],['enfants-3','Le village des neiges'],['enfants-4','La crèche napolitaine']].forEach(function(x){
+      var p=P[x[0]]; h+='<tr><td>'+x[1]+'</td><td class="n">'+nb(v(x[0]))+'</td><td class="n">'+(p&&p.m>0?duree(p.d/p.m):'–')+'</td></tr>';
+    });
+    return h+'</tbody></table></div><p class="t-aide" style="margin:12px 0 0">On compte les téléphones, pas les enfants : un groupe avec un seul téléphone compte pour un. Mesuré depuis le 23 décembre.</p></section>';
+  }
+  function dons(pages){
+    var P={}; pages.forEach(function(x){P[x.page]=+x.visites});
+    return '<section class="t-bloc large"><h2>Les dons</h2><div class="t-chiffres">'+[['don','ont ouvert la page de don'],['don-bouton','ont appuyé sur « Faire un don »'],['don-iban','ont copié l\'IBAN']].map(function(x){return '<div class="t-chiffre"><b>'+nb(P[x[0]])+'</b><span>'+x[1]+'</span></div>'}).join('')+
+      '</div><p class="t-aide" style="margin:0">Le site ne sait pas si le don a vraiment été fait : seul le compte bancaire de l\'église le montre. Les dons faits en scannant un QR de paiement avec l\'appli de la banque ne passent pas par le site. Les deux boutons sont comptés depuis le 23 décembre.</p></section>';
+  }
   function dessiner(d,b){
     var r=d.resume||{}, dims=d.dims||{}, pages=d.pages||[];
-    var fiches=pages.filter(function(x){return /^C-/.test(x.page)}), secs=pages.filter(function(x){return /^s-/.test(x.page)}), autres=pages.filter(function(x){return !/^(C-|s-)/.test(x.page)});
+    var fiches=pages.filter(function(x){return /^C-/.test(x.page)}), secs=pages.filter(function(x){return /^s-/.test(x.page)}), autres=pages.filter(function(x){return !/^(C-|s-|enfants|don$|don-)/.test(x.page)});
     var h='<div class="t-zone"><div class="t-periode">';
     [['jour','Aujourd\'hui'],['semaine','7 derniers jours'],['tout','Toute l\'exposition']].forEach(function(x){h+='<button type="button" data-p="'+x[0]+'" aria-pressed="'+(periode===x[0])+'">'+x[1]+'</button>'});
     h+='<button type="button" class="t-btn second" id="actualiser">Actualiser</button></div>';
@@ -236,6 +254,7 @@ table.t-table{width:100%;border-collapse:collapse;font-size:1.05rem}
     var parHeure={}; (dims.heure||[]).forEach(function(x){parHeure[+x.k]=+x.n});
     var hs=[]; for(var i=0;i<=23;i++) hs.push({k:i+' h',n:parHeure[i]||0,titre:'De '+i+' h à '+(i+1)+' h',genre:'h',id:i});
     h+='<section class="t-bloc large"><h2>Heures de visite</h2><p class="t-aide">Nombre de visites commencées à chaque heure (heure belge). Cliquez sur une heure pour ne voir que ces visites-là.</p>'+colonnes(hs,'Visites par heure',fHeure)+'</section>';
+    h+=enfants(pages)+dons(pages);
     h+='<section class="t-bloc large"><h2>Les crèches les plus regardées</h2><p class="t-aide">Le temps moyen est celui où la fiche est restée à l\'écran.</p>'+tableau(fiches,'creches',15)+'</section>';
     h+='<section class="t-bloc large"><h2>Les sections les plus regardées</h2>'+tableau(secs,'sections',10)+'</section>';
     h+='<section class="t-bloc"><h2>Les autres pages</h2>'+tableau(autres,'autres')+'</section>';
