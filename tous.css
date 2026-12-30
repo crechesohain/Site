@@ -10,8 +10,8 @@
 .tous-fresque:focus-visible{outline:2px solid var(--or-doux);outline-offset:-2px}
 .tous-scene{position:relative;background:radial-gradient(ellipse at 50% 30%,#1f3256 0%,#16243d 40%,#0f1a2e 100%);overflow:hidden;user-select:none;-webkit-user-select:none}
 .tous-scene svg{overflow:visible}
-.tous-sol{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,#2a2a35 0%,#1d1b24 100%);border-top:1px solid rgba(201,165,76,.35)}
-.tous-bethleem{position:absolute;left:50%;top:38px;width:0;height:0}
+.tous-sol{position:absolute;left:0;right:0;bottom:0;top:calc(var(--pied) - 77px);background:linear-gradient(180deg,#2a2a35 0%,#1d1b24 100%);border-top:1px solid rgba(201,165,76,.35)}
+.tous-bethleem{position:absolute;left:50%;top:calc(38px + var(--bas));width:0;height:0}
 .tous-bethleem i{position:absolute;left:-70px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(227,207,150,.55) 0%,rgba(227,207,150,0) 70%)}
 .tous-bethleem b{position:absolute;left:-28px;top:12px;width:56px;height:56px;background:#f6f1e6;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
 .tous-compteur{position:absolute;left:18px;top:14px;display:flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or-doux);opacity:.8;z-index:6;pointer-events:none}
@@ -21,8 +21,11 @@
 .tous-etoile.choisie span{width:22px;height:22px;background:var(--ivoire);filter:drop-shadow(0 0 8px var(--or-doux));animation:none}
 .tous-etoile:focus-visible{outline:2px solid var(--or-doux);border-radius:50%}
 @keyframes tous-scintille{0%,100%{opacity:.55}50%{opacity:1}}
-.tous-mages{position:absolute;left:calc(50% - 500px);top:79%;width:290px;height:160px;transform:translateY(-100%);z-index:70}
-.tous-etable{position:absolute;left:50%;bottom:22%;width:380px;height:280px;margin-left:-190px;z-index:75}
+.tous-mages{position:absolute;left:calc(50% - 500px);top:calc(var(--pied) + 6px);width:290px;height:160px;transform:translateY(-100%);z-index:70}
+.tous-etable{position:absolute;left:50%;top:calc(var(--pied) - 280px);width:380px;height:280px;margin-left:-190px;z-index:75}
+.tous-scene.haute .tous-mages{left:calc(50% - 418px);transform:translateY(-100%) scale(.78);transform-origin:50% 100%}
+.tous-plein .tous-fresque{display:flex}
+.tous-plein .tous-taille{margin:auto;flex:none}
 .tous-perso{position:absolute;transform:translate(-50%,-100%);padding:0;border:0;background:transparent;cursor:pointer}
 .tous-perso svg{display:block}
 .tous-perso .tip{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;white-space:nowrap;background:var(--ivoire);color:var(--encre);border-top:2px solid var(--or);border-radius:4px;padding:4px 10px;font:700 .8rem 'Lato',sans-serif;letter-spacing:0;opacity:0;pointer-events:none;transition:opacity .2s;z-index:200}

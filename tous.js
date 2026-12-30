@@ -153,29 +153,37 @@
   }
 
   /* ---------- la fresque ---------- */
-  var H=640;                                   // hauteur de la scène en px
+  var H=640;                                   // hauteur de la scène en px (calculée par places())
   function hash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-  function largeurDispo(){ var p=document.querySelector('.page'); var w=p?p.clientWidth-38:innerWidth-38; return Math.max(1100,Math.floor(w)); }
+  function etroit(){ return innerWidth<700; }   // téléphone tenu droit : scène en hauteur
+  function largeurDispo(){ if(etroit()) return 860; var p=document.querySelector('.page'); var w=p?p.clientWidth-38:innerWidth-38; return Math.max(1100,Math.floor(w)); }
   function places(n){
-    /* emplacements au sol, du plus proche de l'étable au plus éloigné ; la scène s'élargit avec le nombre de personnages */
+    /* La foule se rassemble devant l'étable, en rangs, du centre vers les bords. Quand elle grandit, la scène
+       gagne des rangs (hauteur) et de la largeur en gardant ses proportions, au lieu de s'étirer en bande. */
     // peu de monde : grands personnages ; beaucoup de monde : ils rapetissent pour tous tenir
-    var f=n<=12?1.7:(n<=30?1.45:(n<=60?1.2:1));
-    var rangs=[[0.81,48*f,74*f],[0.89,54*f,70*f],[0.97,60*f,66*f]];   // y (fraction), largeur du personnage, pas entre deux
-    var W=largeurDispo(), liste;
+    var f=n<=12?1.7:(n<=30?1.45:(n<=60?1.2:1)), haut=etroit(), max=haut?1.48:0.56, W=largeurDispo(), PIED=499;
     for(;;){
-      liste=[]; var cx=W/2;
-      rangs.forEach(function(r,i){
-        for(var x=30+(i%2?r[2]/2:0);x<W-30;x+=r[2]){
-          if(i===0&&x>cx-520&&x<cx+215) continue;   // devant les mages et l'étable : on laisse voir la scène
-          if(i===1&&x>cx-60*f&&x<cx+60*f) continue;     // l'axe de la mangeoire reste dégagé
-          liste.push({x:x,y:r[0],w:Math.round(r[1]),d:Math.abs(x-cx)+i*28*f});
+      var liste=[], y=PIED+12, cx=W/2, rang=0;
+      while(liste.length<n*1.08||rang<2){
+        var w=Math.min(68,52+rang*1.6)*f, pas=w*1.12;             // les rangs de devant sont un peu plus grands
+        y+=rang?w*0.98:w*1.43;
+        for(var k=0;;k++){
+          var dx=(k+(rang%2?0.5:0))*pas; if(dx>W/2-w*0.6) break;
+          var d=Math.hypot(dx,rang*w*1.5);
+          liste.push({x:cx+dx,y:y,w:Math.round(w),r:rang,d:d});
+          if(dx) liste.push({x:cx-dx,y:y,w:Math.round(w),r:rang,d:d+1});
         }
-      });
-      if(liste.length>=n||W>40000) break;
-      W+=600;
+        rang++;
+      }
+      H=Math.round(y+26);
+      if(H/W<=max||W>40000) break;
+      W+=haut?40:80;
     }
     liste.sort(function(a,b){return a.d-b.d});
-    return {W:W,liste:liste};
+    // téléphone : le ciel prend la hauteur qui reste, pour remplir l'écran
+    var plus=haut?Math.max(0,Math.round(W*max)-H):0;
+    H+=plus; liste.forEach(function(s){s.y+=plus});
+    return {W:W,liste:liste,plus:plus,pied:PIED+plus};
   }
   function jourDeNoel(){
     if(/[?&]noel\b/.test(location.search)) return true;
@@ -200,13 +208,13 @@
      loin des étoiles déjà posées et proche du centre : les premières entourent l'étoile de Bethléem, bien en vue,
      sans se coller, puis le ciel se remplit vers les bords. Les cases qui toucheraient l'étoile de Bethléem, le compte à rebours ou le toit
      de l'étable sont écartées. Renvoie les coins des cases [x, y] ; fresque() y ajoute un petit décalage par étoile. */
-  function placesCiel(n,W){
-    var PX=64, PY=46, cols=Math.max(1,Math.floor((W-70)/PX)), cases=[], cx=W/2;
-    for(var r=0;r<7;r++) for(var q=0;q<cols;q++){
+  function placesCiel(n,W,plus){
+    var PX=64, PY=46, cols=Math.max(1,Math.floor((W-70)/PX)), cases=[], cx=W/2, bas=Math.round(plus*0.45), rangs=7+Math.floor(plus/PY);   // bas : descente de l'étoile de Bethléem
+    for(var r=0;r<rangs;r++) for(var q=0;q<cols;q++){
       var x=14+q*PX+(r%2?PX/2:0), y=30+r*PY, mx=x+12, my=y+7;
-      if(Math.abs(mx-cx)<130&&my<175) continue;   // étoile de Bethléem et compte à rebours
-      if(Math.abs(mx-cx)<205&&my>195) continue;   // toit de l'étable
-      cases.push({x:x,y:y,h:hash('ciel'+q+'x'+r),d:Infinity,c:Math.hypot(mx-cx,(my-150)*1.6)});   // c : distance au centre du ciel
+      if(Math.abs(mx-cx)<130&&my>bas-10&&my<175+bas) continue;   // étoile de Bethléem et compte à rebours
+      if(Math.abs(mx-cx)<205&&my>195+plus) continue;   // toit de l'étable
+      cases.push({x:x,y:y,h:hash('ciel'+q+'x'+r),d:Infinity,c:Math.hypot(mx-cx,(my-150-bas)*1.6)});   // c : distance au centre du ciel
     }
     var ordre=[], reste=cases.slice(), total=Math.min(n,cases.length);
     while(ordre.length<total){
@@ -229,9 +237,9 @@
     var P=donnees.perso, E=donnees.etoiles, pl=places(P.length), W=pl.W;
     var h=titreH+intro+boutons;
     h+='<div class="tous-cadre">';
-    h+='<div class="tous-fresque" id="fresque" tabindex="0" aria-label="'+tr('Fresque de la crèche : faites glisser pour la parcourir, pincez ou utilisez la molette pour zoomer')+'"><div class="tous-taille" id="tousTaille" style="width:'+W+'px;height:'+H+'px"><div class="tous-scene" id="tousScene" style="width:'+W+'px;height:'+H+'px">';
+    h+='<div class="tous-fresque" id="fresque" tabindex="0" aria-label="'+tr('Fresque de la crèche : faites glisser pour la parcourir, pincez ou utilisez la molette pour zoomer')+'"><div class="tous-taille" id="tousTaille" style="width:'+W+'px;height:'+H+'px"><div class="tous-scene'+(etroit()?' haute':'')+'" id="tousScene" style="width:'+W+'px;height:'+H+'px;--pied:'+pl.pied+'px;--bas:'+Math.round(pl.plus*0.45)+'px">';
     // ciel : les étoiles sont éparpillées (voir placesCiel) ; une même étoile garde sa place tant que la scène ne change pas de largeur
-    var ciel=placesCiel(E.length,W);
+    var ciel=placesCiel(E.length,W,pl.plus);
     E.forEach(function(e,i){
       if(!ciel.length) return;
       var k=ciel[i%ciel.length], tour=Math.floor(i/ciel.length), hh=hash(String(e.id));
@@ -246,7 +254,7 @@
     P.forEach(function(p,i){
       var s=pl.liste[i]; if(!s) return;
       var nom=p.nom||tr('Un visiteur'), hh=Math.round(s.w*200/140);
-      h+='<button type="button" class="tous-perso" style="left:'+s.x+'px;top:'+(s.y*H)+'px;width:'+s.w+'px;height:'+hh+'px;z-index:'+Math.round(s.y*100)+'" aria-label="'+esc(nom)+'">'+personnage(p.config,s.w)+'<span class="tip">'+esc(nom)+'</span></button>';
+      h+='<button type="button" class="tous-perso" style="left:'+s.x+'px;top:'+Math.round(s.y)+'px;width:'+s.w+'px;height:'+hh+'px;z-index:'+Math.min(149,80+s.r)+'" aria-label="'+esc(nom)+'">'+personnage(p.config,s.w)+'<span class="tip">'+esc(nom)+'</span></button>';
     });
     h+='</div></div></div><button type="button" class="tous-voir-tout" id="tousVoirTout" hidden>'+tr('Voir toute la crèche')+'</button></div>';
     var e=E[choixEtoile];
@@ -257,7 +265,7 @@
   addEventListener('resize',function(){
     clearTimeout(minuteur);
     minuteur=setTimeout(function(){
-      if(/^#creche-de-tous/.test(location.hash)&&document.getElementById('fresque')&&Math.abs(largeurDispo()-largeurRendue)>40) window.TOUS_rendre();
+      if(/^#creche-de-tous/.test(location.hash)&&document.getElementById('fresque')&&!document.querySelector('.tous-plein')&&Math.abs(largeurDispo()-largeurRendue)>40) window.TOUS_rendre();
     },250);
   });
   /* glisser à la souris : un seul jeu d'écouteurs pour toute la page */
@@ -274,7 +282,7 @@
     var tactile=matchMedia('(hover:none)').matches;
     // dans la page : toute la crèche tient dans la largeur ; en plein écran (téléphone) : elle remplit la hauteur
     function cadrer(){
-      if(plein){ f.style.height=''; zmin=Math.min(1,f.clientWidth/W); var zh=f.clientHeight/H; zoomer(Math.max(zmin,zh),0,0,false,true); }
+      if(plein){ f.style.height=''; zmin=Math.min(1,f.clientWidth/W); var zh=f.clientHeight/H; zmin=Math.min(zmin,zh); zoomer(etroit()?zmin:Math.max(f.clientWidth/W,zh),0,0,false,true); }
       else { zmin=Math.min(1,cadre.clientWidth/W); f.style.height=Math.round(H*zmin)+'px'; zoomer(zmin,0,0,false,true); }
       f.scrollLeft=(f.scrollWidth-f.clientWidth)/2; f.scrollTop=f.scrollHeight-f.clientHeight;
     }
